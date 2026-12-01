@@ -1,0 +1,112 @@
+<!-- THIS IS TOOL GENERATED SESSION FILE. PLEASE DO NOT MODIFY THIS -->
+<!DOCTYPE visualizer_session>
+<session skip_do_file="0" version="3">
+ <app argc="7">
+  <argv pos="0" value="visualizer"/>
+  <argv pos="1" value="-designfile"/>
+  <argv pos="2" value="D:\University\Digital_Verification\UCIe_GP\git\ucie-phy-dv\verification\SB_TX\ip_level\fsm_sbtx\sim\sim_runs\design.bin"/>
+  <argv pos="3" value="-wavefile"/>
+  <argv pos="4" value="D:\University\Digital_Verification\UCIe_GP\git\ucie-phy-dv\verification\SB_TX\ip_level\fsm_sbtx\sim\sim_runs\sbtx_soft_reentry_reset_sbinit_test_seed601\waveform.qdb"/>
+  <argv pos="5" value="-do"/>
+  <argv pos="6" value="D:\University\Digital_Verification\UCIe_GP\git\ucie-phy-dv\verification\SB_TX\ip_level\fsm_sbtx\sim\dump.do"/>
+ </app>
+ <window_config>
+  <dockareas left="300" top="0" right="450" bottom="273"/>
+  <taborder left="structure+" bottom="transcript+"/>
+  <activetab left="structure" bottom="transcript" activewindow="wave"/>
+  <window visible="1" y="0" x="0" dock_location="left" type="structure" undocked="0"/>
+  <window visible="1" y="0" x="0" dock_location="bottom" type="transcript" undocked="0"/>
+  <window visible="1" y="1" x="9" type="rtl" undocked="0" width="1900" height="971"/>
+  <window visible="0" y="0" x="0" dock_location="left" type="testbench" undocked="0"/>
+  <window visible="1" y="-9" x="1927" dock_location="bottom" type="wave" undocked="1" width="1920" height="991"/>
+  <window path="D:/University/Digital_Verification/UCIe_GP/git/ucie-phy-dv/verification/SB_TX/ip_level/fsm_sbtx/tb/tb_top.sv" visible="0" y="0" x="0" firstVisibleLine="1" dock_location="center" type="source" undocked="0"/>
+  <window path="D:/University/Digital_Verification/UCIe_GP/git/ucie-phy-dv/verification/SB_TX/ip_level/fsm_sbtx/interfaces/fsm_sbtx_if.sv" visible="1" id="1" y="0" x="0" firstVisibleLine="1" dock_location="center" type="source" undocked="0"/>
+ </window_config>
+ <wave_file_mgr>
+  <waveFile waveType="0" tagName="F0" fileName="D:\University\Digital_Verification\UCIe_GP\git\ucie-phy-dv\verification\SB_TX\ip_level\fsm_sbtx\sim\sim_runs\sbtx_soft_reentry_reset_sbinit_test_seed601\waveform.qdb"/>
+ </wave_file_mgr>
+ <gui>
+  <main_window visible="1">
+   <srcbrowser filepath="D:/University/Digital_Verification/UCIe_GP/git/ucie-phy-dv/verification/SB_TX/ip_level/fsm_sbtx/tb/tb_top.sv" instancename="tb_top"/>
+   <sourcetclcommands>
+    <tcl command="src activate source"/>
+    <tcl command="src top 2"/>
+   </sourcetclcommands>
+   <srcbrowser primary="true" filepath="D:/University/Digital_Verification/UCIe_GP/git/ucie-phy-dv/verification/SB_TX/ip_level/fsm_sbtx/interfaces/fsm_sbtx_if.sv" instancename="tb_top.fsm_sbtx_if_inst"/>
+   <sourcetclcommands>
+    <tcl command="src activate source1"/>
+    <tcl command="src top 2"/>
+   </sourcetclcommands>
+   <edge_gui cur_selection="AnyEdge"/>
+  </main_window>
+  <watchTower_cur_setting curDisplayTimeUnit="-12" curDisplayTimeUnitStr="1ps" curActiveWaveFile="F0" curRadix="8" customDisplayTimeUnitListStr="">
+   <curTime hightime="0" lowtime="3294331"/>
+  </watchTower_cur_setting>
+  <structure selection="tb_top.fsm_sbtx_if_inst"/>
+  <transcript/>
+  <wave name="Wave0">
+   <timeunit value="14"/>
+   <frequnit value="2"/>
+   <showdiff value="0"/>
+  </wave>
+ </gui>
+ <wave_mgr sync_time_range="0">
+  <waveWindow displayFileTag="1" alignBaseName="0" displayTimeUnitStr="1ps" displayTimeUnit="-12" primNudge="1" displayScopeName="1" valueWidth="83" snapToEdge="1" swapRepresentationOfX="0" signalHeight="21" waveWidth="1587" trackViewToTime="1" nameWidth="202" wintype="4" justifySignalPath="Right" secNudge="1" displayGrid="0" showMarkers="1" displayRadixWithValue="1" displayLeadingZeros="0" value_tooltip="0" displayGlobalView="1" showSecCursor="0">
+   <window name="Wave0">
+    <timeunit value="14"/>
+    <frequnit value="2"/>
+    <showdiff value="0"/>
+   </window>
+   <viewPort>
+    <beginTime hightime="0" lowtime="0"/>
+    <endTime hightime="0" lowtime="3863125"/>
+    <beginViewTime hightime="0" lowtime="0"/>
+    <endViewTime hightime="0" lowtime="3863125"/>
+    <beginLastViewTime hightime="0" lowtime="0"/>
+    <endLastViewTime hightime="0" lowtime="3863125"/>
+   </viewPort>
+   <primCursor hightime="0" lowtime="3294331"/>
+   <wavetclcommands>
+    <tcl command="wave update off"/>
+    <tcl command="wave clearselection"/>
+    <tcl commandblock="custom radix definitions"></tcl>
+    <tcl command="wave update off"/>
+    <tcl command="wave zoom range 0 3863125"/>
+    <tcl command="wave group {Clock &amp; Reset} -backgroundcolor #004466"/>
+    <tcl command="wave add -group {Clock &amp; Reset} tb_top.fsm_sbtx_if_inst.CLK -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {Clock &amp; Reset} tb_top.fsm_sbtx_if_inst.RST_n -tag F0 -radix hexadecimal"/>
+    <tcl command="wave insertion [expr [wave index insertpoint] + 1]"/>
+    <tcl command="wave group {DUT Inputs} -backgroundcolor #006666"/>
+    <tcl command="wave add -group {DUT Inputs} tb_top.fsm_sbtx_if_inst.OPCODE -tag F0 -radix binary"/>
+    <tcl command="wave add -group {DUT Inputs} tb_top.fsm_sbtx_if_inst.Send_Pattern -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Inputs} tb_top.fsm_sbtx_if_inst.Patt_Recev -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Inputs} tb_top.fsm_sbtx_if_inst.Empty_Flag -tag F0 -radix hexadecimal -select"/>
+    <tcl command="wave add -group {DUT Inputs} tb_top.fsm_sbtx_if_inst.Data_Marker_Out -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Inputs} tb_top.fsm_sbtx_if_inst.alarm_64 -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Inputs} tb_top.fsm_sbtx_if_inst.alarm_32 -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Inputs} tb_top.fsm_sbtx_if_inst.patt_alarm -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Inputs} tb_top.fsm_sbtx_if_inst.alarm_1ms -tag F0 -radix hexadecimal"/>
+    <tcl command="wave insertion [expr [wave index insertpoint] + 1]"/>
+    <tcl command="wave group {DUT Outputs} -backgroundcolor #226600"/>
+    <tcl command="wave add -group {DUT Outputs} tb_top.fsm_sbtx_if_inst.Start_1ms -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Outputs} tb_top.fsm_sbtx_if_inst.Patt_Gen_En -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Outputs} tb_top.fsm_sbtx_if_inst.Ser_En -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Outputs} tb_top.fsm_sbtx_if_inst.FIFO_RD -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Outputs} tb_top.fsm_sbtx_if_inst.Out_Reset_Mess -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Outputs} tb_top.fsm_sbtx_if_inst.Patt_Cycle_Done -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {DUT Outputs} tb_top.fsm_sbtx_if_inst.Ser_Done -tag F0 -radix hexadecimal"/>
+    <tcl command="wave insertion [expr [wave index insertpoint] + 1]"/>
+    <tcl command="wave group {FIFO BFM} -backgroundcolor #666600"/>
+    <tcl command="wave add -group {FIFO BFM} tb_top.fifo_bfm_if_inst.fifo_wr -tag F0 -radix hexadecimal"/>
+    <tcl command="wave add -group {FIFO BFM} tb_top.fifo_bfm_if_inst.data_marker_in -tag F0 -radix hexadecimal"/>
+    <tcl command="wave insertion [expr [wave index insertpoint] + 1]"/>
+    <tcl command="wave update on"/>
+    <tcl command="wave top 0"/>
+    <tcl command=""/>
+   </wavetclcommands>
+  </waveWindow>
+ </wave_mgr>
+ <mem_mgr/>
+ <windows/>
+ <dut selection="tb_top.fsm_sbtx_if_inst"/>
+</session>

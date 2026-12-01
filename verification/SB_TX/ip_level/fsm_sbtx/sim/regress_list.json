@@ -1,0 +1,118 @@
+{
+  "top_module": "tb_top",
+  "compile_file": "compile.f",
+  "default_timeout_sec": 300,
+  "vlog_opts": [],
+  "vopt_opts": [
+    "-debug",
+    "+designfile=design.bin"
+  ],
+  "vsim_opts": [
+    "-onfinish",
+    "stop",
+    "-qwavedb=+signal+wavefile=waveform.qdb"
+  ],
+  "tests": [
+    {
+      "name": "sbtx_sanity_bringup_test",
+      "seeds": [101],
+      "plusargs": ["+UVM_VERBOSITY=UVM_MEDIUM"]
+    },
+    {
+      "name": "sbtx_async_rst_all_states_test",
+      "seeds": [201],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_patt_shortcut_reset_skew_test",
+      "seeds": [301],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_patt_recev_in_pattern_off_test",
+      "seeds": [401],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_timeout_8ms_fifo_lockout_test",
+      "seeds": [501],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_soft_reentry_reset_sbinit_test",
+      "seeds": [601],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_patt_alarm_guard_band_test",
+      "seeds": [701],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_patt_recev_mid_active_and_alarm32_test",
+      "seeds": [801],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_patt_recev_on_patt_alarm_boundary_test",
+      "seeds": [901],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_patt_recev_coincident_alarm_1ms_test",
+      "seeds": [1001],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_fifo_1phase_2phase_ser_done_test",
+      "seeds": [1101],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_fifo_2phase_empty_bubble_test",
+      "seeds": [1201],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_idle_priority_send_patt_vs_fifo_test",
+      "seeds": [1301],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_send_pattern_ignored_non_sbinit_test",
+      "seeds": [1401],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_send_pattern_drop_mid_serialize_test",
+      "seeds": [1501],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_mid_flight_opcode_and_abort_policy_test",
+      "seeds": [1601],
+      "num_random_seeds": 0,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "sbtx_full_constrained_random_stress_test",
+      "seeds": [1701],
+      "num_random_seeds": 2,
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    }
+  ]
+}
