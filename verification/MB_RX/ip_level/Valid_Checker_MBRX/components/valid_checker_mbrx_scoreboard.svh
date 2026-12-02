@@ -90,10 +90,17 @@ class valid_checker_mbrx_scoreboard extends uvm_scoreboard;
     sb_vc_fifo.get(vc_item);
 
     forever begin
-      sb_vc_fifo.get(vc_item);
+    sb_vc_fifo.get(vc_item);
+
+    if (!vc_item.rst_n) begin
+      ref_model(vc_item);
+      check_results(vc_item);
+    end
+    else begin
       check_results(vc_item);
       ref_model(vc_item);
     end
+  end
   endtask
 
 
@@ -291,12 +298,16 @@ class valid_checker_mbrx_scoreboard extends uvm_scoreboard;
     // reset here.
     // -----------------------------------------------
 
+    // Invalid width in ACTIVE: no processing and no outputs.
+    if (current_mode == 1 && rm_chunk_length == 0) begin
+      abort_test();
+      publish_exp();
+      return;
+    end
+
     rm_test_processing = 1;
 
-    if (current_mode == 1 && rm_chunk_length == 0) rm_test_processing = 0;
-
     // Clear previous one-cycle pulses before processing
-    // the current sampled bit.
     clear_output_pulses();
 
 
@@ -343,13 +354,12 @@ class valid_checker_mbrx_scoreboard extends uvm_scoreboard;
     if (rm_count == FRAME_LENGTH) begin
 
       rm_count    = 0;
-      rm_seq_done = 1;
-
 
       // ---------------------------------------------
       // ACTIVE: evaluate the completed chunk
       // ---------------------------------------------
       if (current_mode == 1) begin
+        rm_seq_done = 1;
 
         if (rm_chunk_length != 0) begin
 

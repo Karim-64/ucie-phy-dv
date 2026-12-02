@@ -1,6 +1,6 @@
 vlib work
 
-# 1. Compile RTL with code coverage enabled
+# 1. Compile RTL + SVA bind with code coverage enabled
 vlog ../RTL/Universal_pkg.sv ../RTL/Valid_Checker_MBRX.sv +cover
 
 # 2. Compile UVM package, interfaces, and testbench
