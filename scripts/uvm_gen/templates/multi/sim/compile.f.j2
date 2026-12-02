@@ -1,0 +1,25 @@
+# QuestaSim Compilation File List (compile.f)
+# Paths are relative to sim/ (cwd of vlog in regress.py)
+
++incdir+..
++incdir+../RTL
+
+# 1. RTL Files
+{% if spec.rtl_files %}
+{% for f in spec.rtl_files %}
+../RTL/{{ f }}
+{% endfor %}
+{% else %}
+../RTL/*.sv
+{% endif %}
+
+# 2. Interfaces
+{% for i in spec.interfaces %}
+../interfaces/{{ i.file_name }}
+{% endfor %}
+
+# 3. Verification Packages
+../packages/{{ spec.name }}_pkg.sv
+
+# 4. Top-Level Testbench
+../tb/tb_top.sv

@@ -55,6 +55,7 @@ class SimJob:
 class RegressionConfig:
     top_module: str
     compile_file: Path
+    config_dir: Path
     default_timeout_sec: int
     vlog_opts: list[str]
     vopt_opts: list[str]
@@ -72,6 +73,7 @@ class SimResult:
     reason: str = ""
     failure_signature: str = ""
     repro_cmd: str = ""
+    repro_visualizer_cmd: str = ""
 
 
 # ---------------------------------------------------------------------------
@@ -137,6 +139,7 @@ def load_config(
     return RegressionConfig(
         top_module=top_module,
         compile_file=compile_file,
+        config_dir=config_path.parent.resolve(),
         default_timeout_sec=default_timeout,
         vlog_opts=vlog_opts,
         vopt_opts=vopt_opts,
@@ -155,9 +158,13 @@ def run_cmd(
     cwd: Path,
     log_file: Path,
     timeout: int | None = None,
+    append: bool = False,
 ) -> int:
     """Execute a shell command and redirect combined stdout/stderr to log_file."""
-    with log_file.open("w", encoding="utf-8") as fh:
+    mode = "a" if append else "w"
+    with log_file.open(mode, encoding="utf-8") as fh:
+        if append:
+            fh.write("\n" + "=" * 78 + "\n")
         fh.write(f"# CMD: {shlex.join(cmd)}\n# CWD: {cwd}\n\n")
         fh.flush()
         proc = subprocess.run(
@@ -229,6 +236,41 @@ def parse_uvm_log(log_path: Path) -> tuple[bool, str, str]:
     return True, "OK", ""
 
 
+def _display_path(path: Path) -> str:
+    """Return a clean CWD-relative POSIX path when under CWD, else the full path."""
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def _extract_designfile(vopt_opts: list[str]) -> str | None:
+    """Extract the +designfile=<name> argument from vopt_opts, if configured."""
+    for opt in vopt_opts:
+        match = re.search(r"\+designfile=([^+\s]+)", opt)
+        if match:
+            return match.group(1)
+    return None
+
+
+def _extract_wavefile(vsim_opts: list[str]) -> str | None:
+    """Extract the +wavefile=<name> argument from -qwavedb in vsim_opts, if configured."""
+    for opt in vsim_opts:
+        if opt.startswith("-qwavedb"):
+            match = re.search(r"\+wavefile=([^+\s]+)", opt)
+            return match.group(1) if match else "qwave.db"
+    return None
+
+
+def _find_dump_do(config_dir: Path) -> Path | None:
+    """Locate dump.do (or legacy dump_waves.do) next to regress_list.json."""
+    for candidate in ("dump.do", "dump_waves.do"):
+        path = config_dir / candidate
+        if path.is_file():
+            return path
+    return None
+
+
 def build_repro_cmd(
     job: SimJob,
     work_lib: Path,
@@ -236,19 +278,74 @@ def build_repro_cmd(
     vsim_opts: list[str],
     gui: bool = True,
 ) -> str:
-    """Build a copy-pasteable vsim command for waveform debugging."""
+    """Build a copy-pasteable Questa GUI (vsim) command for waveform debugging."""
     mode_flag = "-gui" if gui else "-c"
     do_cmd = "log -r /*; run -all" if gui else "log -r /*; run -all; quit -f"
     cmd = [
         "vsim",
         mode_flag,
         "-lib",
-        str(work_lib),
+        _display_path(work_lib),
         f"{top_module}_opt",
         f"+UVM_TESTNAME={job.test_name}",
         "-sv_seed",
         str(job.seed),
         *vsim_opts,
+        *job.plusargs,
+        "-do",
+        do_cmd,
+    ]
+    return shlex.join(cmd)
+
+
+def build_visualizer_repro_cmd(
+    job: SimJob,
+    work_lib: Path,
+    run_root: Path,
+    run_dir: Path,
+    cfg: RegressionConfig,
+) -> str:
+    """Build a copy-pasteable Questa Visualizer command for waveform debugging.
+
+    Uses instant post-sim viewing (`visualizer -designfile ... -wavefile ...`)
+    when design.bin and the job's qwave database exist; otherwise falls back to
+    live interactive Visualizer mode (`vsim -visualizer ...`).
+    """
+    design_name = _extract_designfile(cfg.vopt_opts)
+    wave_name = _extract_wavefile(cfg.vsim_opts)
+    dump_do = _find_dump_do(cfg.config_dir)
+
+    design_path = (run_root / design_name) if design_name else None
+    wave_path = (run_dir / wave_name) if wave_name else None
+
+    if design_path and wave_path and design_path.is_file() and wave_path.is_file():
+        cmd = [
+            "visualizer",
+            "-designfile",
+            _display_path(design_path),
+            "-wavefile",
+            _display_path(wave_path),
+        ]
+        if dump_do is not None:
+            cmd.extend(["-do", _display_path(dump_do)])
+        return shlex.join(cmd)
+
+    vis_flag = (
+        f"-visualizer={_display_path(design_path)}"
+        if (design_path and design_path.is_file())
+        else "-visualizer"
+    )
+    do_cmd = f"do {_display_path(dump_do)}; run -all" if dump_do is not None else "run -all"
+    cmd = [
+        "vsim",
+        vis_flag,
+        "-lib",
+        _display_path(work_lib),
+        f"{cfg.top_module}_opt",
+        f"+UVM_TESTNAME={job.test_name}",
+        "-sv_seed",
+        str(job.seed),
+        *cfg.vsim_opts,
         *job.plusargs,
         "-do",
         do_cmd,
@@ -387,6 +484,7 @@ class LocalQuestaRunner(RunnerBackend):
             elapsed = time.monotonic() - start
         except subprocess.TimeoutExpired:
             elapsed = time.monotonic() - start
+            repro_vis_cmd = build_visualizer_repro_cmd(job, work_lib, run_root, run_dir, cfg)
             return SimResult(
                 job=job,
                 status="TIMEOUT",
@@ -396,6 +494,7 @@ class LocalQuestaRunner(RunnerBackend):
                 reason=f"Exceeded {job.timeout_sec}s",
                 failure_signature=f"TIMEOUT (> {job.timeout_sec}s)",
                 repro_cmd=repro_cmd,
+                repro_visualizer_cmd=repro_vis_cmd,
             )
 
         passed, reason, sig = parse_uvm_log(log_path)
@@ -403,6 +502,12 @@ class LocalQuestaRunner(RunnerBackend):
             passed = False
             reason = f"Non-zero exit code ({rc})"
             sig = f"vsim exited with code {rc}"
+
+        repro_vis_cmd = (
+            ""
+            if passed
+            else build_visualizer_repro_cmd(job, work_lib, run_root, run_dir, cfg)
+        )
 
         return SimResult(
             job=job,
@@ -413,6 +518,7 @@ class LocalQuestaRunner(RunnerBackend):
             reason=reason,
             failure_signature="" if passed else sig,
             repro_cmd="" if passed else repro_cmd,
+            repro_visualizer_cmd=repro_vis_cmd,
         )
 
     def run_all(
@@ -469,17 +575,56 @@ def merge_coverage(results: list[SimResult], run_root: Path, html_report: bool) 
         ["vcover", "report", "-details", "-output", str(report_txt), str(merged_ucdb)],
         cwd=run_root,
         log_file=merge_log,
+        append=True,
     )
     log.info("Text coverage report written to %s", report_txt)
 
     if html_report:
         html_dir = run_root / "cov_html"
-        run_cmd(
-            ["vcover", "report", "-html", "-htmldir", str(html_dir), str(merged_ucdb)],
+        rc_html = run_cmd(
+            [
+                "vcover",
+                "report",
+                "-html",
+                "-details",
+                "-binrhs",
+                "-output",
+                str(html_dir),
+                str(merged_ucdb),
+            ],
             cwd=run_root,
             log_file=merge_log,
+            append=True,
         )
-        log.info("HTML coverage report written to %s", html_dir / "index.html")
+        if rc_html != 0:
+            log.error("vcover HTML coverage report failed. Check %s", merge_log)
+        else:
+            log.info("HTML coverage report written to %s", html_dir / "index.html")
+
+        cvg_html_dir = run_root / "cov_html_cvg"
+        rc_cvg = run_cmd(
+            [
+                "vcover",
+                "report",
+                "-html",
+                "-details",
+                "-cvg",
+                "-binrhs",
+                "-output",
+                str(cvg_html_dir),
+                str(merged_ucdb),
+            ],
+            cwd=run_root,
+            log_file=merge_log,
+            append=True,
+        )
+        if rc_cvg != 0:
+            log.error("vcover functional (covergroup) HTML report failed. Check %s", merge_log)
+        else:
+            log.info(
+                "HTML functional (covergroup) report written to %s",
+                cvg_html_dir / "index.html",
+            )
 
 
 def write_json_summary(results: list[SimResult], run_root: Path) -> Path:
@@ -540,10 +685,11 @@ def print_summary(results: list[SimResult], show_repro: bool) -> int:
                 print(f"       -> {item.job.test_name} (seed={item.job.seed}) | {item.log_path}")
 
         if show_repro:
-            print("\n--- One-Command GUI Repro (Failing Runs) ---")
+            print("\n--- One-Command Waveform Repro (Failing Runs) ---")
             for fail in failures:
                 print(f"  # {fail.job.test_name} (seed={fail.job.seed})")
-                print(f"  {fail.repro_cmd}\n")
+                print(f"  [Questa GUI]        {fail.repro_cmd}")
+                print(f"  [Questa Visualizer] {fail.repro_visualizer_cmd}\n")
 
     print()
     return 1 if failures else 0
@@ -600,7 +746,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--html-cov",
         action="store_true",
-        help="Also generate an HTML coverage report (implies --cov)",
+        help="Generate detailed HTML coverage reports: cov_html/ (code+functional) and cov_html_cvg/ (functional covergroups) (implies --cov)",
     )
     parser.add_argument(
         "--waves",
@@ -615,7 +761,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--no-repro",
         action="store_true",
-        help="Suppress printing copy-pasteable GUI repro commands for failing runs",
+        help="Suppress printing copy-pasteable Questa GUI & Visualizer repro commands for failing runs",
     )
     parser.add_argument(
         "--dry-run",

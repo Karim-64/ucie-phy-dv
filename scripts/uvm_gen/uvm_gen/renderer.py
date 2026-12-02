@@ -10,10 +10,11 @@ under templates/. The output layout always mirrors the mem.zip reference:
     interfaces/   <name>_if.sv
     packages/     <name>_pkg.sv
     tb/           tb_top.sv
-    sim/          run.do
+    sim/          run.do, compile.f, regress_list.json, dump.do, regress.py, README.md
 """
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -22,6 +23,8 @@ from .model import UvmEnvSpec
 from .multi_model import MultiEnvSpec
 
 _TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "templates"
+_RUNNER_DIR = Path(__file__).resolve().parents[2] / "uvm_regression_runner"
+_RUNNER_STATIC_FILES: tuple[str, ...] = ("regress.py", "README.md")
 
 
 def _make_jinja_env() -> Environment:
@@ -55,7 +58,26 @@ _FILES: list[tuple[str, str, str]] = [
     ("packages/pkg.sv.j2", "packages/{name}_pkg.sv", "always"),
     ("tb/tb_top.sv.j2", "tb/tb_top.sv", "always"),
     ("sim/run.do.j2", "sim/run.do", "always"),
+    ("sim/compile.f.j2", "sim/compile.f", "always"),
+    ("sim/regress_list.json.j2", "sim/regress_list.json", "always"),
+    ("sim/dump.do.j2", "sim/dump.do", "always"),
 ]
+
+
+def _copy_runner_assets(root: Path, *, dry_run: bool) -> list[Path]:
+    """Copy static uvm_regression_runner assets into <root>/sim/."""
+    copied: list[Path] = []
+    sim_dir = root / "sim"
+    for filename in _RUNNER_STATIC_FILES:
+        src = _RUNNER_DIR / filename
+        if not src.is_file():
+            raise FileNotFoundError(f"Required uvm_regression_runner asset not found: {src}")
+        dst = sim_dir / filename
+        if not dry_run:
+            sim_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+        copied.append(dst)
+    return copied
 
 
 def render_spec(
@@ -91,6 +113,7 @@ def render_spec(
 
         written.append(out_path)
 
+    written.extend(_copy_runner_assets(root, dry_run=dry_run))
     return written
 
 
@@ -152,6 +175,9 @@ def _render_jobs(spec: MultiEnvSpec) -> list[tuple[str, str, dict]]:
     jobs.append((t + "packages/pkg.sv.j2", f"packages/{spec.name}_pkg.sv", {}))
     jobs.append((t + "tb/tb_top.sv.j2", "tb/tb_top.sv", {}))
     jobs.append((t + "sim/run.do.j2", "sim/run.do", {}))
+    jobs.append((t + "sim/compile.f.j2", "sim/compile.f", {}))
+    jobs.append(("sim/regress_list.json.j2", "sim/regress_list.json", {}))
+    jobs.append((t + "sim/dump.do.j2", "sim/dump.do", {}))
     return jobs
 
 
@@ -167,4 +193,5 @@ def render_multi_spec(spec: MultiEnvSpec, out_dir: str | Path, *,
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_text(content, encoding="utf-8")
         written.append(out_path)
+    written.extend(_copy_runner_assets(root, dry_run=dry_run))
     return written
