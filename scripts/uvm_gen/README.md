@@ -33,6 +33,11 @@ Output lands at `<out-dir>/<env_name>/...`. Copy your DUT source files
 
 ```bash
 cd generated/pe_sbtx/sim
+# Regression runner (recommended)
+python regress.py --dry-run
+python regress.py -j 4 --html-cov
+
+# Legacy single-test run.do (kept for backward compatibility)
 vsim -do run.do
 ```
 
@@ -306,7 +311,7 @@ specific message on the first problem:
   interfaces/   <name>_if.sv
   packages/     <name>_pkg.sv
   tb/           tb_top.sv
-  sim/          run.do
+  sim/          run.do  compile.f  regress_list.json  dump.do  regress.py  README.md
   RTL/          README.md     (drop your DUT files here)
 ```
 
@@ -326,7 +331,7 @@ specific message on the first problem:
   interfaces/                   <name>_<if>_if.sv
   packages/                     <name>_pkg.sv
   tb/                           tb_top.sv
-  sim/                          run.do
+  sim/                          run.do  compile.f  regress_list.json  dump.do  regress.py  README.md
   RTL/                          README.md
 ```
 
@@ -356,14 +361,13 @@ deliberately semantics-free: `iff` gates and `cross` coverage depend on
 the DUT and are left as a `TODO` for you to add. Array signals get
 `_first` / `_last` coverpoints (see above).
 
-### `sim/run.do`
+### `sim/` directory (`regress.py`, `dump.do`, & legacy `run.do`)
 
-Questa/ModelSim script: compiles RTL, package, interface and `tb_top` with
-code coverage, runs `<name>_base_test` with `-onfinish stop` (so the script
-keeps going after UVM's `$finish`), saves `<name>_coverage.ucdb`, prints
-DUT code-coverage and covergroup summaries to the terminal, and writes the
-details to `coverage_detailed_report.txt`. Uncomment `quit -f` at the end
-for batch runs.
+Every generated project bundles the full `uvm_regression_runner` workflow alongside `run.do`:
+- **`regress.py` & `README.md`**: Copied from `scripts/uvm_regression_runner/` for parallel regressions, failure signature bucketing, dual Questa GUI + Questa Visualizer repro commands, and detailed HTML coverage (`cov_html/` + `cov_html_cvg/`).
+- **`compile.f` & `regress_list.json`**: Pre-populated for the generated testbench (`tb_top`, interfaces, `<name>_pkg.sv`, RTL files, Visualizer `design.bin`/`waveform.qdb` flags, and `<name>_base_test`).
+- **`dump.do`**: Pre-populated Questa Visualizer wave setup script adding all interface signals by default with automatic `-radix hex` for multi-bit/array signals.
+- **`run.do`**: Kept for backward compatibility. Compiles RTL, package, interface and `tb_top` with code coverage, runs `<name>_base_test` with `-onfinish stop`, saves `<name>_coverage.ucdb`, prints DUT code-coverage and covergroup summaries to the terminal, and writes details to `coverage_detailed_report.txt`. Uncomment `quit -f` at the end for batch runs.
 
 ## Examples
 

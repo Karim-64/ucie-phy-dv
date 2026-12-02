@@ -1,0 +1,20 @@
+# ==============================================================================
+# Questa Visualizer Wave Setup Script (dump.do)
+# ==============================================================================
+# Usage (from sim/):
+#   visualizer -designfile sim_runs/design.bin \
+#              -wavefile sim_runs/<test_name>_seed<N>/waveform.qdb \
+#              -do dump.do
+# ==============================================================================
+
+# 1. Clock
+wave add -group "Clock" /tb_top/{{ spec.clock_name }}
+{% for a in spec.agents %}
+
+# {{ loop.index + 1 }}. {{ a.name }} Interface ({{ a.if_inst }})
+{% for s in a.signals %}
+wave add -group "{{ a.name }} Interface ({{ a.if_inst }})"{% if not s.is_scalar %} -radix hex{% endif %} /tb_top/{{ a.if_inst }}/{{ s.name }}
+{% endfor %}
+{% endfor %}
+
+wave zoom full

@@ -1,0 +1,27 @@
+{
+  "top_module": "tb_top",
+  "compile_file": "compile.f",
+  "default_timeout_sec": 300,
+  "vlog_opts": [],
+  "vopt_opts": [
+    "-debug",
+    "+designfile=design.bin"
+  ],
+  "vsim_opts": [
+    "-onfinish",
+    "stop",
+    "-qwavedb=+signal+wavefile=waveform.qdb"
+  ],
+  "tests": [
+    {
+      "name": "mem_base_test",
+      "seeds": [
+        101
+      ],
+      "num_random_seeds": 0,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_MEDIUM"
+      ]
+    }
+  ]
+}
