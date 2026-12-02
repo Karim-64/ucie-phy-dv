@@ -25,6 +25,7 @@ vsim -version
 | `regress.py` | Main CLI regression runner (compile once, run in parallel, parse logs, bucket failures, merge coverage). |
 | `regress_list.json` | Declarative testlist defining `top_module`, `compile_file`, simulator options, tests, seeds, and plusargs. |
 | `compile.f` | Template file list for `vlog -f compile.f` (uncomment and point to your packages, interfaces, RTL, and top TB). |
+| `dump.do` | Questa Visualizer wave setup script that adds interface signals by default (`visualizer ... -do dump.do`). |
 | `README.md` | This user guide. |
 
 ---
@@ -101,10 +102,10 @@ vsim -version
 | `-t, --test SUBSTR` | `None` | Run only tests whose name contains `SUBSTR`. |
 | `--seed INT` | `None` | Override all seeds and run each matched test once with this exact seed. |
 | `--cov` | `False` | Compile with `+cover=bcesft`, save `cov.ucdb` per run, merge into `merged.ucdb`, and generate `cov_report.txt`. |
-| `--html-cov` | `False` | Same as `--cov`, plus generates an interactive HTML report at `sim_runs/cov_html/index.html`. |
+| `--html-cov` | `False` | Same as `--cov`, plus generates detailed HTML reports at `sim_runs/cov_html/index.html` (code + functional) and `sim_runs/cov_html_cvg/index.html` (detailed functional covergroups with bin RHS). |
 | `--waves` | `False` | Logs full waveforms (`log -r /*`) for every run. Keep off during large regressions to avoid disk I/O bottlenecks. |
 | `--skip-compile` | `False` | Skips `vlib`/`vlog`/`vopt` and reuses the existing `sim_runs/work` library. |
-| `--no-repro` | `False` | Hides the copy-pasteable GUI repro commands printed after failures. |
+| `--no-repro` | `False` | Hides the copy-pasteable Questa GUI & Visualizer repro commands printed after failures. |
 | `--dry-run` | `False` | Validates the JSON config and prints the planned job list without invoking QuestaSim. |
 
 ### Common Workflows
@@ -132,13 +133,16 @@ After execution, `sim_runs/` contains:
 ```text
 sim_runs/
 ├── work/                       # Shared compiled & optimized QuestaSim library
+├── design.bin                  # Visualizer design database (when vopt_opts enables +designfile)
 ├── compile.log / vopt.log      # Build logs
 ├── <test>_seed<N>/
 │   ├── sim.log                 # Full QuestaSim + UVM transcript for this job
+│   ├── waveform.qdb            # Visualizer waveform DB (when vsim_opts enables -qwavedb)
 │   └── cov.ucdb                # Per-run coverage database (when --cov is used)
 ├── merged.ucdb                 # Merged coverage database
 ├── cov_report.txt              # Detailed text coverage report
-├── cov_html/index.html         # Interactive HTML coverage report (with --html-cov)
+├── cov_html/index.html         # Detailed HTML report: code + functional (with --html-cov)
+├── cov_html_cvg/index.html     # Detailed functional (covergroup) HTML report (with --html-cov)
 └── summary.json                # Machine-readable pass/fail summary for CI
 ```
 
@@ -146,7 +150,9 @@ sim_runs/
 When tests fail, `regress.py` automatically:
 1. Extracts the first `UVM_ERROR`, `UVM_FATAL`, or simulator error from each failing `sim.log`.
 2. Normalizes timestamps and hex values so identical bugs across multiple seeds collapse into a single **Failure Signature Bucket**.
-3. Prints a ready-to-paste `vsim -gui` command (with `log -r /*`) for each failing `(test, seed)` pair.
+3. Prints **both** waveform debugging options for each failing `(test, seed)` pair so the engineer can choose:
+   * **`[Questa GUI]`**: `vsim -gui ... -do "log -r /*; run -all"`
+   * **`[Questa Visualizer]`**: `visualizer -designfile sim_runs/design.bin -wavefile sim_runs/<test>_seed<N>/waveform.qdb -do dump.do` (or live `vsim -visualizer ...` if post-sim `.qdb` was not generated).
 
 ---
 

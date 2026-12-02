@@ -1,0 +1,23 @@
+# ==============================================================================
+# Questa Visualizer Wave Setup Script (dump.do)
+# ==============================================================================
+# Usage (from sim/):
+#   visualizer -designfile sim_runs/design.bin \
+#              -wavefile sim_runs/<test_name>_seed<N>/waveform.qdb \
+#              -do dump.do
+# ==============================================================================
+
+# 1. Clock
+wave add -group "Clock" /tb_top/{{ spec.name }}_if_inst/{{ spec.clock_name }}
+
+# 2. DUT Inputs (Driven Signals)
+{% for s in spec.driven_signals %}
+wave add -group "DUT Inputs"{% if not s.is_scalar %} -radix hex{% endif %} /tb_top/{{ spec.name }}_if_inst/{{ s.name }}
+{% endfor %}
+
+# 3. DUT Outputs (Monitored Signals)
+{% for s in spec.monitored_signals %}
+wave add -group "DUT Outputs"{% if not s.is_scalar %} -radix hex{% endif %} /tb_top/{{ spec.name }}_if_inst/{{ s.name }}
+{% endfor %}
+
+wave zoom full

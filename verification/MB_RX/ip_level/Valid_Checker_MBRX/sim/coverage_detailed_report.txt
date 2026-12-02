@@ -1,0 +1,1194 @@
+Coverage Report by DU with details
+
+=================================================================================
+=== Design Unit: work.Valid_Checker_MBRX
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        56        56         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for Design Unit work.Valid_Checker_MBRX
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/Valid_Checker_MBRX.sv
+------------------------------------IF Branch------------------------------------
+    40                                      7601     Count coming in to IF
+    40              1                         30     
+    45              1                        632     
+    48              1                         41     
+    50              1                       6898     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    51                                      6898     Count coming in to IF
+    51              1                        445     
+    53              1                       6453     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    68                                    129999     Count coming in to IF
+    68              1                         30     
+    77              1                       5399     
+    103             1                      29416     
+    131             1                      92230     
+    158             1                       2924     
+Branch totals: 5 hits of 5 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    85                                      5399     Count coming in to IF
+    85              1                        945     
+                                            4454     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    88                                      5399     Count coming in to IF
+    88              1                        663     
+                                            4736     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    91                                       663     Count coming in to IF
+    91              1                        134     
+                                             529     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    92                                       134     Count coming in to IF
+    92              1                         89     
+    95              1                         45     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    111                                    29416     Count coming in to IF
+    111             1                       3369     
+                                           26047     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    114                                    29416     Count coming in to IF
+    114             1                       3672     
+                                           25744     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    118                                     3672     Count coming in to IF
+    118             1                         26     
+                                            3646     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    121                                       26     Count coming in to IF
+    121             1                         12     
+    125             1                         14     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    139                                    92230     Count coming in to IF
+    139             1                       8898     
+                                           83332     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    142                                    92230     Count coming in to IF
+    142             1                      11506     
+                                           80724     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    145                                    11506     Count coming in to IF
+    145             1                         82     
+                                           11424     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    149                                       82     Count coming in to IF
+    149             1                         47     
+    152             1                         35     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    173                                   128813     Count coming in to IF
+    173             1                         30     
+    178             1                       5399     
+    188             1                      29416     
+    209             1                      92230     
+    222             1                       1738     
+Branch totals: 5 hits of 5 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    181                                     5399     Count coming in to IF
+    181             1                        663     
+                                            4736     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    185                                      663     Count coming in to IF
+    185             1                        134     
+                                             529     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    191                                    29416     Count coming in to IF
+    191             1                       3672     
+                                           25744     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    194                                     3672     Count coming in to IF
+    194             1                         26     
+    198             1                       3646     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    201                                     3646     Count coming in to IF
+    201             1                       2349     
+                                            1297     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    202                                     2349     Count coming in to IF
+    202             1                       1092     
+    204             1                       1257     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    214                                    92230     Count coming in to IF
+    214             1                      11506     
+                                           80724     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    217                                    11506     Count coming in to IF
+    217             1                         82     
+    219             1                      11424     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      44        44         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for Design Unit work.Valid_Checker_MBRX --
+
+  File ../RTL/Valid_Checker_MBRX.sv
+----------------Focused Condition View-------------------
+Line       45 Item    1  (LTSM_State == _RESET)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       48 Item    1  (Width_Degrade_Update && ~Test_Processing)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       51 Item    1  (Width_Degrade_reg != 3)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       77 Item    1  (((LTSM_State == _ACTIVE) && Valid_EN) && width_valid)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       88 Item    1  (Count == (8 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       91 Item    1  (Count_Chunk == (Chunk_Length - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       92 Item    1  (Test_Failed || Frame_Error)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       103 Item    1  ((LTSM_State == _MBINIT_REPAIRVAL) && Valid_EN)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       114 Item    1  (Count == (8 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       118 Item    1  (Count_MB_total == (128 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       121 Item    1  ((Count_MB_cons == 16) || ((Count_MB_cons == (16 - 1)) && (Test_Failed ~| Frame_Error)))
+Condition totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       131 Item    1  ((((LTSM_State == _MBTRAIN_VALVREF) || (LTSM_State == _MBTRAIN_VALTRAINCENTER)) || (LTSM_State == _MBTRAIN_VALTRAINVREF)) && Valid_EN)
+Condition totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       142 Item    1  (Count == (8 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       145 Item    1  (Count_MB_total == (128 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       149 Item    1  ((Total_Errors + Frame_Error) <= Error_Threshold)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       178 Item    1  (((LTSM_State == _ACTIVE) && Valid_EN) && width_valid)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       181 Item    1  (Count == (8 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       185 Item    1  (Count_Chunk == (Chunk_Length - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       188 Item    1  ((LTSM_State == _MBINIT_REPAIRVAL) && Valid_EN)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       191 Item    1  (Count == (8 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       194 Item    1  (Count_MB_total == (128 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       201 Item    1  (Count_MB_cons < 16)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       202 Item    1  (Test_Failed || Frame_Error)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       209 Item    1  ((((LTSM_State == _MBTRAIN_VALVREF) || (LTSM_State == _MBTRAIN_VALTRAINCENTER)) || (LTSM_State == _MBTRAIN_VALTRAINVREF)) && Valid_EN)
+Condition totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       214 Item    1  (Count == (8 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       217 Item    1  (Count_MB_total == (128 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      4         4         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for Design Unit work.Valid_Checker_MBRX --
+
+  File ../RTL/Valid_Checker_MBRX.sv
+----------------Focused Expression View-----------------
+Line       59 Item    1  (((Width_Degrade_reg == 3) || (Width_Degrade_reg == 1)) || (Width_Degrade_reg == 2))
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       65 Item    1  (Sampled_Bit != 15[Count])
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      91        91         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for Design Unit work.Valid_Checker_MBRX --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/Valid_Checker_MBRX.sv
+    39              1                       7601     
+    43              1                         30     
+    44              1                         30     
+    46              1                        632     
+    47              1                        632     
+    49              1                         41     
+    52              1                        445     
+    54              1                       6453     
+    59              1                         32     
+    65              1                     163118     
+    67              1                     129999     
+    69              1                         30     
+    70              1                         30     
+    71              1                         30     
+    72              1                         30     
+    73              1                         30     
+    74              1                         30     
+    75              1                         30     
+    76              1                         30     
+    78              1                       5399     
+    79              1                       5399     
+    80              1                       5399     
+    81              1                       5399     
+    82              1                       5399     
+    83              1                       5399     
+    86              1                        945     
+    89              1                        663     
+    93              1                         89     
+    94              1                         89     
+    96              1                         45     
+    97              1                         45     
+    99              1                        134     
+    100             1                        134     
+    104             1                      29416     
+    105             1                      29416     
+    106             1                      29416     
+    107             1                      29416     
+    108             1                      29416     
+    109             1                      29416     
+    112             1                       3369     
+    116             1                       3672     
+    119             1                         26     
+    123             1                         12     
+    124             1                         12     
+    126             1                         14     
+    127             1                         14     
+    132             1                      92230     
+    133             1                      92230     
+    134             1                      92230     
+    135             1                      92230     
+    136             1                      92230     
+    137             1                      92230     
+    140             1                       8898     
+    146             1                         82     
+    147             1                         82     
+    150             1                         47     
+    151             1                         47     
+    153             1                         35     
+    154             1                         35     
+    159             1                       2924     
+    160             1                       2924     
+    161             1                       2924     
+    162             1                       2924     
+    163             1                       2924     
+    164             1                       2924     
+    165             1                       2924     
+    166             1                       2924     
+    172             1                     128813     
+    174             1                         30     
+    175             1                         30     
+    176             1                         30     
+    177             1                         30     
+    179             1                       5399     
+    182             1                        663     
+    183             1                        663     
+    186             1                        134     
+    189             1                      29416     
+    192             1                       3672     
+    196             1                         26     
+    197             1                         26     
+    199             1                       3646     
+    203             1                       1092     
+    205             1                       1257     
+    212             1                      92230     
+    215             1                      11506     
+    218             1                         82     
+    220             1                      11424     
+    223             1                       1738     
+    224             1                       1738     
+    225             1                       1738     
+    226             1                       1738     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        175       157        18    89.71%
+
+================================Toggle Details================================
+
+Toggle Coverage for Design Unit work.Valid_Checker_MBRX
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                 Chunk_Length[0-1]           0           0                                0.00 
+                                 Count_MB_total[7]           0           0                                0.00 
+                                        LTSM_State               ENUM type       Value       Count 
+                               Total_Errors[10-15]           0           0                                0.00 
+
+Total Node Count     =        100 
+Toggled Node Count   =         91 
+Untoggled Node Count =          9 
+
+Toggle Coverage      =      89.71% (157 of 175 bins)
+
+
+Total Coverage By Design Unit (filtered view): 97.94%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /valid_checker_mbrx_pkg
+=== Design Unit: work.valid_checker_mbrx_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses         19        na        na        na
+            Covergroup Bins         90        90         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /valid_checker_mbrx_pkg/valid_checker_mbrx_coverage/cg_vc 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    90         90          -                      
+    missing/total bins:                                     0         90          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rst_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin reset_active                                   17          1          -    Covered              
+        bin reset_released                             133939          1          -    Covered              
+    Coverpoint cp_ltsm_state                          100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin active                                       6247          1          -    Covered              
+        bin mbinit_repairval                            30466          1          -    Covered              
+        bin mbtrain                                     92380          1          -    Covered              
+        bin other_states                                 4864          1          -    Covered              
+    Coverpoint cp_sampled_bit                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        68815          1          -    Covered              
+        bin one                                         65141          1          -    Covered              
+    Coverpoint cp_valid_en                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled                                     3493          1          -    Covered              
+        bin enabled                                    130463          1          -    Covered              
+    Coverpoint cp_width_degrade_update                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin no_update                                  133822          1          -    Covered              
+        bin update                                        134          1          -    Covered              
+    Coverpoint cp_width_degrade                       100.00%        100          -    Covered              
+        covered/total bins:                                 5          5          -                      
+        missing/total bins:                                 0          5          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin width_0                                       471          1          -    Covered              
+        bin width_1                                      4067          1          -    Covered              
+        bin width_2                                      2641          1          -    Covered              
+        bin width_3                                    125364          1          -    Covered              
+        bin invalid_widths                               1413          1          -    Covered              
+    Coverpoint cp_error_threshold                     100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin threshold_low                              111552          1          -    Covered              
+        bin threshold_medium                             6167          1          -    Covered              
+        bin threshold_high                                 13          1          -    Covered              
+        bin threshold_max                                  23          1          -    Covered              
+    Coverpoint cp_seq_done                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_done                                   133294          1          -    Covered              
+        bin done                                          662          1          -    Covered              
+    Coverpoint cp_detec_succ                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_detected                               133897          1          -    Covered              
+        bin detected                                       59          1          -    Covered              
+    Coverpoint cp_valid_frame_error                   100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin no_error                                   133907          1          -    Covered              
+        bin error                                          49          1          -    Covered              
+    Coverpoint cp_chunk_status                        100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        illegal_bin both_asserted                           0                     -    ZERO                 
+        bin no_result                                  133823          1          -    Covered              
+        bin error_free                                     45          1          -    Covered              
+        bin errored                                        88          1          -    Covered              
+    Coverpoint cp_detection_status                    100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        illegal_bin both_asserted                           0                     -    ZERO                 
+        bin no_result                                  133848          1          -    Covered              
+        bin success                                        59          1          -    Covered              
+        bin failure                                        49          1          -    Covered              
+    Cross cross_state_valid_en                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,enabled>                   2642          1          -    Covered              
+            bin <mbtrain,enabled>                       92234          1          -    Covered              
+            bin <mbinit_repairval,enabled>              29417          1          -    Covered              
+            bin <active,enabled>                         6170          1          -    Covered              
+            bin <other_states,disabled>                  2221          1          -    Covered              
+            bin <mbtrain,disabled>                        146          1          -    Covered              
+            bin <mbinit_repairval,disabled>              1049          1          -    Covered              
+            bin <active,disabled>                          77          1          -    Covered              
+    Cross cross_state_width_update                    100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,update>                      27          1          -    Covered              
+            bin <mbtrain,update>                           45          1          -    Covered              
+            bin <mbinit_repairval,update>                  12          1          -    Covered              
+            bin <active,update>                            50          1          -    Covered              
+            bin <other_states,no_update>                 4836          1          -    Covered              
+            bin <mbtrain,no_update>                     92335          1          -    Covered              
+            bin <mbinit_repairval,no_update>            30454          1          -    Covered              
+            bin <active,no_update>                       6197          1          -    Covered              
+    Cross cross_width_valid_en                        100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <invalid_widths,enabled>                 1396          1          -    Covered              
+            bin <width_3,enabled>                      121949          1          -    Covered              
+            bin <width_2,enabled>                        2619          1          -    Covered              
+            bin <width_1,enabled>                        4032          1          -    Covered              
+            bin <width_0,enabled>                         467          1          -    Covered              
+            bin <invalid_widths,disabled>                  17          1          -    Covered              
+            bin <width_3,disabled>                       3415          1          -    Covered              
+            bin <width_2,disabled>                         22          1          -    Covered              
+            bin <width_1,disabled>                         35          1          -    Covered              
+            bin <width_0,disabled>                          4          1          -    Covered              
+    Cross cross_state_seq_done                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,done>                        11          1          -    Covered              
+            bin <mbtrain,done>                              6          1          -    Covered              
+            bin <mbinit_repairval,done>                     5          1          -    Covered              
+            bin <active,done>                             640          1          -    Covered              
+            bin <other_states,not_done>                  4852          1          -    Covered              
+            bin <mbtrain,not_done>                      92374          1          -    Covered              
+            bin <mbinit_repairval,not_done>             30461          1          -    Covered              
+            bin <active,not_done>                        5607          1          -    Covered              
+    Cross cross_state_chunk_status                    100.00%        100          -    Covered              
+        covered/total bins:                                 9          9          -                      
+        missing/total bins:                                 0          9          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <mbtrain,errored>                           1          1          -    Covered              
+            bin <mbinit_repairval,errored>                  1          1          -    Covered              
+            bin <active,errored>                           86          1          -    Covered              
+            bin <mbtrain,error_free>                        3          1          -    Covered              
+            bin <mbtrain,no_result>                     92376          1          -    Covered              
+            bin <mbinit_repairval,error_free>               3          1          -    Covered              
+            bin <mbinit_repairval,no_result>            30462          1          -    Covered              
+            bin <active,error_free>                        30          1          -    Covered              
+            bin <active,no_result>                       6131          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin other_states_chunks               4863                     -    Occurred             
+    Cross cross_state_detection                       100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,failure>                     15          1          -    Covered              
+            bin <mbtrain,failure>                          32          1          -    Covered              
+            bin <mbinit_repairval,failure>                  2          1          -    Covered              
+            bin <other_states,success>                     12          1          -    Covered              
+            bin <mbtrain,success>                          44          1          -    Covered              
+            bin <mbinit_repairval,success>                  3          1          -    Covered              
+            bin <other_states,no_result>                 4836          1          -    Covered              
+            bin <mbinit_repairval,no_result>            30461          1          -    Covered              
+            bin <mbtrain,no_result>                     92304          1          -    Covered              
+            bin <active,no_result>                       6247          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin active_detection                     0                     -    ZERO                 
+    Cross cross_sampled_bit_valid                     100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <one,enabled>                           64566          1          -    Covered              
+            bin <zero,enabled>                          65897          1          -    Covered              
+            bin <one,disabled>                            575          1          -    Covered              
+            bin <zero,disabled>                          2918          1          -    Covered              
+ Covergroup instance \/valid_checker_mbrx_pkg::valid_checker_mbrx_coverage::cg_vc  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    90         90          -                      
+    missing/total bins:                                     0         90          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rst_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin reset_active                                   17          1          -    Covered              
+        bin reset_released                             133939          1          -    Covered              
+    Coverpoint cp_ltsm_state                          100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin active                                       6247          1          -    Covered              
+        bin mbinit_repairval                            30466          1          -    Covered              
+        bin mbtrain                                     92380          1          -    Covered              
+        bin other_states                                 4864          1          -    Covered              
+    Coverpoint cp_sampled_bit                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        68815          1          -    Covered              
+        bin one                                         65141          1          -    Covered              
+    Coverpoint cp_valid_en                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled                                     3493          1          -    Covered              
+        bin enabled                                    130463          1          -    Covered              
+    Coverpoint cp_width_degrade_update                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin no_update                                  133822          1          -    Covered              
+        bin update                                        134          1          -    Covered              
+    Coverpoint cp_width_degrade                       100.00%        100          -    Covered              
+        covered/total bins:                                 5          5          -                      
+        missing/total bins:                                 0          5          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin width_0                                       471          1          -    Covered              
+        bin width_1                                      4067          1          -    Covered              
+        bin width_2                                      2641          1          -    Covered              
+        bin width_3                                    125364          1          -    Covered              
+        bin invalid_widths                               1413          1          -    Covered              
+    Coverpoint cp_error_threshold                     100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin threshold_low                              111552          1          -    Covered              
+        bin threshold_medium                             6167          1          -    Covered              
+        bin threshold_high                                 13          1          -    Covered              
+        bin threshold_max                                  23          1          -    Covered              
+    Coverpoint cp_seq_done                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_done                                   133294          1          -    Covered              
+        bin done                                          662          1          -    Covered              
+    Coverpoint cp_detec_succ                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_detected                               133897          1          -    Covered              
+        bin detected                                       59          1          -    Covered              
+    Coverpoint cp_valid_frame_error                   100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin no_error                                   133907          1          -    Covered              
+        bin error                                          49          1          -    Covered              
+    Coverpoint cp_chunk_status                        100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        illegal_bin both_asserted                           0                     -    ZERO                 
+        bin no_result                                  133823          1          -    Covered              
+        bin error_free                                     45          1          -    Covered              
+        bin errored                                        88          1          -    Covered              
+    Coverpoint cp_detection_status                    100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        illegal_bin both_asserted                           0                     -    ZERO                 
+        bin no_result                                  133848          1          -    Covered              
+        bin success                                        59          1          -    Covered              
+        bin failure                                        49          1          -    Covered              
+    Cross cross_state_valid_en                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,enabled>                   2642          1          -    Covered              
+            bin <mbtrain,enabled>                       92234          1          -    Covered              
+            bin <mbinit_repairval,enabled>              29417          1          -    Covered              
+            bin <active,enabled>                         6170          1          -    Covered              
+            bin <other_states,disabled>                  2221          1          -    Covered              
+            bin <mbtrain,disabled>                        146          1          -    Covered              
+            bin <mbinit_repairval,disabled>              1049          1          -    Covered              
+            bin <active,disabled>                          77          1          -    Covered              
+    Cross cross_state_width_update                    100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,update>                      27          1          -    Covered              
+            bin <mbtrain,update>                           45          1          -    Covered              
+            bin <mbinit_repairval,update>                  12          1          -    Covered              
+            bin <active,update>                            50          1          -    Covered              
+            bin <other_states,no_update>                 4836          1          -    Covered              
+            bin <mbtrain,no_update>                     92335          1          -    Covered              
+            bin <mbinit_repairval,no_update>            30454          1          -    Covered              
+            bin <active,no_update>                       6197          1          -    Covered              
+    Cross cross_width_valid_en                        100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <invalid_widths,enabled>                 1396          1          -    Covered              
+            bin <width_3,enabled>                      121949          1          -    Covered              
+            bin <width_2,enabled>                        2619          1          -    Covered              
+            bin <width_1,enabled>                        4032          1          -    Covered              
+            bin <width_0,enabled>                         467          1          -    Covered              
+            bin <invalid_widths,disabled>                  17          1          -    Covered              
+            bin <width_3,disabled>                       3415          1          -    Covered              
+            bin <width_2,disabled>                         22          1          -    Covered              
+            bin <width_1,disabled>                         35          1          -    Covered              
+            bin <width_0,disabled>                          4          1          -    Covered              
+    Cross cross_state_seq_done                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,done>                        11          1          -    Covered              
+            bin <mbtrain,done>                              6          1          -    Covered              
+            bin <mbinit_repairval,done>                     5          1          -    Covered              
+            bin <active,done>                             640          1          -    Covered              
+            bin <other_states,not_done>                  4852          1          -    Covered              
+            bin <mbtrain,not_done>                      92374          1          -    Covered              
+            bin <mbinit_repairval,not_done>             30461          1          -    Covered              
+            bin <active,not_done>                        5607          1          -    Covered              
+    Cross cross_state_chunk_status                    100.00%        100          -    Covered              
+        covered/total bins:                                 9          9          -                      
+        missing/total bins:                                 0          9          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <mbtrain,errored>                           1          1          -    Covered              
+            bin <mbinit_repairval,errored>                  1          1          -    Covered              
+            bin <active,errored>                           86          1          -    Covered              
+            bin <mbtrain,error_free>                        3          1          -    Covered              
+            bin <mbtrain,no_result>                     92376          1          -    Covered              
+            bin <mbinit_repairval,error_free>               3          1          -    Covered              
+            bin <mbinit_repairval,no_result>            30462          1          -    Covered              
+            bin <active,error_free>                        30          1          -    Covered              
+            bin <active,no_result>                       6131          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin other_states_chunks               4863                     -    Occurred             
+    Cross cross_state_detection                       100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,failure>                     15          1          -    Covered              
+            bin <mbtrain,failure>                          32          1          -    Covered              
+            bin <mbinit_repairval,failure>                  2          1          -    Covered              
+            bin <other_states,success>                     12          1          -    Covered              
+            bin <mbtrain,success>                          44          1          -    Covered              
+            bin <mbinit_repairval,success>                  3          1          -    Covered              
+            bin <other_states,no_result>                 4836          1          -    Covered              
+            bin <mbinit_repairval,no_result>            30461          1          -    Covered              
+            bin <mbtrain,no_result>                     92304          1          -    Covered              
+            bin <active,no_result>                       6247          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin active_detection                     0                     -    ZERO                 
+    Cross cross_sampled_bit_valid                     100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <one,enabled>                           64566          1          -    Covered              
+            bin <zero,enabled>                          65897          1          -    Covered              
+            bin <one,disabled>                            575          1          -    Covered              
+            bin <zero,disabled>                          2918          1          -    Covered              
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /valid_checker_mbrx_pkg/valid_checker_mbrx_coverage/cg_vc 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    90         90          -                      
+    missing/total bins:                                     0         90          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rst_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin reset_active                                   17          1          -    Covered              
+        bin reset_released                             133939          1          -    Covered              
+    Coverpoint cp_ltsm_state                          100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin active                                       6247          1          -    Covered              
+        bin mbinit_repairval                            30466          1          -    Covered              
+        bin mbtrain                                     92380          1          -    Covered              
+        bin other_states                                 4864          1          -    Covered              
+    Coverpoint cp_sampled_bit                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        68815          1          -    Covered              
+        bin one                                         65141          1          -    Covered              
+    Coverpoint cp_valid_en                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled                                     3493          1          -    Covered              
+        bin enabled                                    130463          1          -    Covered              
+    Coverpoint cp_width_degrade_update                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin no_update                                  133822          1          -    Covered              
+        bin update                                        134          1          -    Covered              
+    Coverpoint cp_width_degrade                       100.00%        100          -    Covered              
+        covered/total bins:                                 5          5          -                      
+        missing/total bins:                                 0          5          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin width_0                                       471          1          -    Covered              
+        bin width_1                                      4067          1          -    Covered              
+        bin width_2                                      2641          1          -    Covered              
+        bin width_3                                    125364          1          -    Covered              
+        bin invalid_widths                               1413          1          -    Covered              
+    Coverpoint cp_error_threshold                     100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin threshold_low                              111552          1          -    Covered              
+        bin threshold_medium                             6167          1          -    Covered              
+        bin threshold_high                                 13          1          -    Covered              
+        bin threshold_max                                  23          1          -    Covered              
+    Coverpoint cp_seq_done                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_done                                   133294          1          -    Covered              
+        bin done                                          662          1          -    Covered              
+    Coverpoint cp_detec_succ                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_detected                               133897          1          -    Covered              
+        bin detected                                       59          1          -    Covered              
+    Coverpoint cp_valid_frame_error                   100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin no_error                                   133907          1          -    Covered              
+        bin error                                          49          1          -    Covered              
+    Coverpoint cp_chunk_status                        100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        illegal_bin both_asserted                           0                     -    ZERO                 
+        bin no_result                                  133823          1          -    Covered              
+        bin error_free                                     45          1          -    Covered              
+        bin errored                                        88          1          -    Covered              
+    Coverpoint cp_detection_status                    100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        illegal_bin both_asserted                           0                     -    ZERO                 
+        bin no_result                                  133848          1          -    Covered              
+        bin success                                        59          1          -    Covered              
+        bin failure                                        49          1          -    Covered              
+    Cross cross_state_valid_en                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,enabled>                   2642          1          -    Covered              
+            bin <mbtrain,enabled>                       92234          1          -    Covered              
+            bin <mbinit_repairval,enabled>              29417          1          -    Covered              
+            bin <active,enabled>                         6170          1          -    Covered              
+            bin <other_states,disabled>                  2221          1          -    Covered              
+            bin <mbtrain,disabled>                        146          1          -    Covered              
+            bin <mbinit_repairval,disabled>              1049          1          -    Covered              
+            bin <active,disabled>                          77          1          -    Covered              
+    Cross cross_state_width_update                    100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,update>                      27          1          -    Covered              
+            bin <mbtrain,update>                           45          1          -    Covered              
+            bin <mbinit_repairval,update>                  12          1          -    Covered              
+            bin <active,update>                            50          1          -    Covered              
+            bin <other_states,no_update>                 4836          1          -    Covered              
+            bin <mbtrain,no_update>                     92335          1          -    Covered              
+            bin <mbinit_repairval,no_update>            30454          1          -    Covered              
+            bin <active,no_update>                       6197          1          -    Covered              
+    Cross cross_width_valid_en                        100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <invalid_widths,enabled>                 1396          1          -    Covered              
+            bin <width_3,enabled>                      121949          1          -    Covered              
+            bin <width_2,enabled>                        2619          1          -    Covered              
+            bin <width_1,enabled>                        4032          1          -    Covered              
+            bin <width_0,enabled>                         467          1          -    Covered              
+            bin <invalid_widths,disabled>                  17          1          -    Covered              
+            bin <width_3,disabled>                       3415          1          -    Covered              
+            bin <width_2,disabled>                         22          1          -    Covered              
+            bin <width_1,disabled>                         35          1          -    Covered              
+            bin <width_0,disabled>                          4          1          -    Covered              
+    Cross cross_state_seq_done                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,done>                        11          1          -    Covered              
+            bin <mbtrain,done>                              6          1          -    Covered              
+            bin <mbinit_repairval,done>                     5          1          -    Covered              
+            bin <active,done>                             640          1          -    Covered              
+            bin <other_states,not_done>                  4852          1          -    Covered              
+            bin <mbtrain,not_done>                      92374          1          -    Covered              
+            bin <mbinit_repairval,not_done>             30461          1          -    Covered              
+            bin <active,not_done>                        5607          1          -    Covered              
+    Cross cross_state_chunk_status                    100.00%        100          -    Covered              
+        covered/total bins:                                 9          9          -                      
+        missing/total bins:                                 0          9          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <mbtrain,errored>                           1          1          -    Covered              
+            bin <mbinit_repairval,errored>                  1          1          -    Covered              
+            bin <active,errored>                           86          1          -    Covered              
+            bin <mbtrain,error_free>                        3          1          -    Covered              
+            bin <mbtrain,no_result>                     92376          1          -    Covered              
+            bin <mbinit_repairval,error_free>               3          1          -    Covered              
+            bin <mbinit_repairval,no_result>            30462          1          -    Covered              
+            bin <active,error_free>                        30          1          -    Covered              
+            bin <active,no_result>                       6131          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin other_states_chunks               4863                     -    Occurred             
+    Cross cross_state_detection                       100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,failure>                     15          1          -    Covered              
+            bin <mbtrain,failure>                          32          1          -    Covered              
+            bin <mbinit_repairval,failure>                  2          1          -    Covered              
+            bin <other_states,success>                     12          1          -    Covered              
+            bin <mbtrain,success>                          44          1          -    Covered              
+            bin <mbinit_repairval,success>                  3          1          -    Covered              
+            bin <other_states,no_result>                 4836          1          -    Covered              
+            bin <mbinit_repairval,no_result>            30461          1          -    Covered              
+            bin <mbtrain,no_result>                     92304          1          -    Covered              
+            bin <active,no_result>                       6247          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin active_detection                     0                     -    ZERO                 
+    Cross cross_sampled_bit_valid                     100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <one,enabled>                           64566          1          -    Covered              
+            bin <zero,enabled>                          65897          1          -    Covered              
+            bin <one,disabled>                            575          1          -    Covered              
+            bin <zero,disabled>                          2918          1          -    Covered              
+ Covergroup instance \/valid_checker_mbrx_pkg::valid_checker_mbrx_coverage::cg_vc  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    90         90          -                      
+    missing/total bins:                                     0         90          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rst_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin reset_active                                   17          1          -    Covered              
+        bin reset_released                             133939          1          -    Covered              
+    Coverpoint cp_ltsm_state                          100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin active                                       6247          1          -    Covered              
+        bin mbinit_repairval                            30466          1          -    Covered              
+        bin mbtrain                                     92380          1          -    Covered              
+        bin other_states                                 4864          1          -    Covered              
+    Coverpoint cp_sampled_bit                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        68815          1          -    Covered              
+        bin one                                         65141          1          -    Covered              
+    Coverpoint cp_valid_en                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled                                     3493          1          -    Covered              
+        bin enabled                                    130463          1          -    Covered              
+    Coverpoint cp_width_degrade_update                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin no_update                                  133822          1          -    Covered              
+        bin update                                        134          1          -    Covered              
+    Coverpoint cp_width_degrade                       100.00%        100          -    Covered              
+        covered/total bins:                                 5          5          -                      
+        missing/total bins:                                 0          5          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin width_0                                       471          1          -    Covered              
+        bin width_1                                      4067          1          -    Covered              
+        bin width_2                                      2641          1          -    Covered              
+        bin width_3                                    125364          1          -    Covered              
+        bin invalid_widths                               1413          1          -    Covered              
+    Coverpoint cp_error_threshold                     100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin threshold_low                              111552          1          -    Covered              
+        bin threshold_medium                             6167          1          -    Covered              
+        bin threshold_high                                 13          1          -    Covered              
+        bin threshold_max                                  23          1          -    Covered              
+    Coverpoint cp_seq_done                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_done                                   133294          1          -    Covered              
+        bin done                                          662          1          -    Covered              
+    Coverpoint cp_detec_succ                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_detected                               133897          1          -    Covered              
+        bin detected                                       59          1          -    Covered              
+    Coverpoint cp_valid_frame_error                   100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin no_error                                   133907          1          -    Covered              
+        bin error                                          49          1          -    Covered              
+    Coverpoint cp_chunk_status                        100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        illegal_bin both_asserted                           0                     -    ZERO                 
+        bin no_result                                  133823          1          -    Covered              
+        bin error_free                                     45          1          -    Covered              
+        bin errored                                        88          1          -    Covered              
+    Coverpoint cp_detection_status                    100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        illegal_bin both_asserted                           0                     -    ZERO                 
+        bin no_result                                  133848          1          -    Covered              
+        bin success                                        59          1          -    Covered              
+        bin failure                                        49          1          -    Covered              
+    Cross cross_state_valid_en                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,enabled>                   2642          1          -    Covered              
+            bin <mbtrain,enabled>                       92234          1          -    Covered              
+            bin <mbinit_repairval,enabled>              29417          1          -    Covered              
+            bin <active,enabled>                         6170          1          -    Covered              
+            bin <other_states,disabled>                  2221          1          -    Covered              
+            bin <mbtrain,disabled>                        146          1          -    Covered              
+            bin <mbinit_repairval,disabled>              1049          1          -    Covered              
+            bin <active,disabled>                          77          1          -    Covered              
+    Cross cross_state_width_update                    100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,update>                      27          1          -    Covered              
+            bin <mbtrain,update>                           45          1          -    Covered              
+            bin <mbinit_repairval,update>                  12          1          -    Covered              
+            bin <active,update>                            50          1          -    Covered              
+            bin <other_states,no_update>                 4836          1          -    Covered              
+            bin <mbtrain,no_update>                     92335          1          -    Covered              
+            bin <mbinit_repairval,no_update>            30454          1          -    Covered              
+            bin <active,no_update>                       6197          1          -    Covered              
+    Cross cross_width_valid_en                        100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <invalid_widths,enabled>                 1396          1          -    Covered              
+            bin <width_3,enabled>                      121949          1          -    Covered              
+            bin <width_2,enabled>                        2619          1          -    Covered              
+            bin <width_1,enabled>                        4032          1          -    Covered              
+            bin <width_0,enabled>                         467          1          -    Covered              
+            bin <invalid_widths,disabled>                  17          1          -    Covered              
+            bin <width_3,disabled>                       3415          1          -    Covered              
+            bin <width_2,disabled>                         22          1          -    Covered              
+            bin <width_1,disabled>                         35          1          -    Covered              
+            bin <width_0,disabled>                          4          1          -    Covered              
+    Cross cross_state_seq_done                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,done>                        11          1          -    Covered              
+            bin <mbtrain,done>                              6          1          -    Covered              
+            bin <mbinit_repairval,done>                     5          1          -    Covered              
+            bin <active,done>                             640          1          -    Covered              
+            bin <other_states,not_done>                  4852          1          -    Covered              
+            bin <mbtrain,not_done>                      92374          1          -    Covered              
+            bin <mbinit_repairval,not_done>             30461          1          -    Covered              
+            bin <active,not_done>                        5607          1          -    Covered              
+    Cross cross_state_chunk_status                    100.00%        100          -    Covered              
+        covered/total bins:                                 9          9          -                      
+        missing/total bins:                                 0          9          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <mbtrain,errored>                           1          1          -    Covered              
+            bin <mbinit_repairval,errored>                  1          1          -    Covered              
+            bin <active,errored>                           86          1          -    Covered              
+            bin <mbtrain,error_free>                        3          1          -    Covered              
+            bin <mbtrain,no_result>                     92376          1          -    Covered              
+            bin <mbinit_repairval,error_free>               3          1          -    Covered              
+            bin <mbinit_repairval,no_result>            30462          1          -    Covered              
+            bin <active,error_free>                        30          1          -    Covered              
+            bin <active,no_result>                       6131          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin other_states_chunks               4863                     -    Occurred             
+    Cross cross_state_detection                       100.00%        100          -    Covered              
+        covered/total bins:                                10         10          -                      
+        missing/total bins:                                 0         10          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <other_states,failure>                     15          1          -    Covered              
+            bin <mbtrain,failure>                          32          1          -    Covered              
+            bin <mbinit_repairval,failure>                  2          1          -    Covered              
+            bin <other_states,success>                     12          1          -    Covered              
+            bin <mbtrain,success>                          44          1          -    Covered              
+            bin <mbinit_repairval,success>                  3          1          -    Covered              
+            bin <other_states,no_result>                 4836          1          -    Covered              
+            bin <mbinit_repairval,no_result>            30461          1          -    Covered              
+            bin <mbtrain,no_result>                     92304          1          -    Covered              
+            bin <active,no_result>                       6247          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin active_detection                     0                     -    ZERO                 
+    Cross cross_sampled_bit_valid                     100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <one,enabled>                           64566          1          -    Covered              
+            bin <zero,enabled>                          65897          1          -    Covered              
+            bin <one,disabled>                            575          1          -    Covered              
+            bin <zero,disabled>                          2918          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+Total Coverage By Instance (filtered view): 100.00%
+
