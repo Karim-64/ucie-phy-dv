@@ -16,41 +16,41 @@ Branch Coverage for Design Unit work.Pattern_detector_SBRX
     ----         ----                      -----     ------ 
   File ../RTL/Pattern_detector_SBRX.sv
 ------------------------------------IF Branch------------------------------------
-    17                                     11764     Count coming in to IF
-    17              1                       1503     
-    20              1                       8549     
-    34              1                       1712     
+    17                                     11779     Count coming in to IF
+    17              1                       1505     
+    20              1                       8574     
+    34              1                       1700     
 Branch totals: 3 hits of 3 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    21                                      8549     Count coming in to IF
-    21              1                        347     
-    30              1                       8202     
+    21                                      8574     Count coming in to IF
+    21              1                        352     
+    30              1                       8222     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    22                                       347     Count coming in to IF
-    22              1                        117     
-    25              1                        230     
+    22                                       352     Count coming in to IF
+    22              1                        121     
+    25              1                        231     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    40                                     11633     Count coming in to IF
-    40              1                       1503     
-    42              1                       8449     
-    52              1                       1681     
+    40                                     11638     Count coming in to IF
+    40              1                       1505     
+    42              1                       8470     
+    52              1                       1663     
 Branch totals: 3 hits of 3 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    43                                      8449     Count coming in to IF
-    43              1                        218     
-    49              1                       8231     
+    43                                      8470     Count coming in to IF
+    43              1                        198     
+    49              1                       8272     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 ------------------------------------IF Branch------------------------------------
-    44                                       218     Count coming in to IF
+    44                                       198     Count coming in to IF
     44              1                         20     
-    46              1                        198     
+    46              1                        178     
 Branch totals: 2 hits of 2 branches = 100.00%
 
 
@@ -89,22 +89,22 @@ Statement Coverage for Design Unit work.Pattern_detector_SBRX --
     Line         Item                      Count     Source 
     ----         ----                      -----     ------ 
   File ../RTL/Pattern_detector_SBRX.sv
-    16              1                      11764     
-    18              1                       1503     
-    19              1                       1503     
-    23              1                        117     
-    24              1                        117     
-    26              1                        230     
-    27              1                        230     
-    31              1                       8202     
-    32              1                       8202     
-    35              1                       1712     
-    39              1                      11633     
-    41              1                       1503     
+    16              1                      11779     
+    18              1                       1505     
+    19              1                       1505     
+    23              1                        121     
+    24              1                        121     
+    26              1                        231     
+    27              1                        231     
+    31              1                       8222     
+    32              1                       8222     
+    35              1                       1700     
+    39              1                      11638     
+    41              1                       1505     
     45              1                         20     
-    47              1                        198     
-    50              1                       8231     
-    53              1                       1681     
+    47              1                        178     
+    50              1                       8272     
+    53              1                       1663     
 Toggle Coverage:
     Enabled Coverage              Bins      Hits    Misses  Coverage
     ----------------              ----      ----    ------  --------
@@ -227,197 +227,197 @@ Covergroup                                             Metric       Goal       B
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin active_low_reset                             1027          1          -    Covered              
-        bin deasserted_run                              10559          1          -    Covered              
-        bin rst_assert_edge                               482          1          -    Covered              
-        bin rst_release_edge                              483          1          -    Covered              
-        bin rst_sustained                                 544          1          -    Covered              
+        bin active_low_reset                             1037          1          -    Covered              
+        bin deasserted_run                              10550          1          -    Covered              
+        bin rst_assert_edge                               493          1          -    Covered              
+        bin rst_release_edge                              494          1          -    Covered              
+        bin rst_sustained                                 543          1          -    Covered              
     Coverpoint cp_data_valid                          100.00%        100          -    Covered              
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin invalid_low                                  2254          1          -    Covered              
-        bin valid_high                                   9332          1          -    Covered              
-        bin single_strobe                                 371          1          -    Covered              
-        bin valid_drop                                   1264          1          -    Covered              
-        bin long_idle_gap                                 251          1          -    Covered              
+        bin invalid_low                                  2184          1          -    Covered              
+        bin valid_high                                   9403          1          -    Covered              
+        bin single_strobe                                 374          1          -    Covered              
+        bin valid_drop                                   1258          1          -    Covered              
+        bin long_idle_gap                                 249          1          -    Covered              
     Coverpoint cp_pattern_data_in                     100.00%        100          -    Covered              
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin exact_clk_pat_5555                            798          1          -    Covered              
-        bin inv_clk_pat_aaaa                               49          1          -    Covered              
-        bin canonical_sbinit                              113          1          -    Covered              
-        bin all_zeros                                      11          1          -    Covered              
+        bin exact_clk_pat_5555                            793          1          -    Covered              
+        bin inv_clk_pat_aaaa                               55          1          -    Covered              
+        bin canonical_sbinit                              112          1          -    Covered              
+        bin all_zeros                                      12          1          -    Covered              
         bin all_ones                                        1          1          -    Covered              
         default bin other_payload                       10615                     -    Occurred             
     Coverpoint cp_single_bit_flip_pat                 100.00%        100          -    Covered              
         covered/total bins:                                 2          2          -                      
         missing/total bins:                                 0          2          -                      
         % Hit:                                        100.00%        100          -                      
-        bin no_1bit_flip                                 8528          1          -    Covered              
+        bin no_1bit_flip                                 8572          1          -    Covered              
         bin walking_1bit_flip                              64          1          -    Covered              
     Coverpoint cp_walking_bus_toggle                  100.00%        100          -    Covered              
         covered/total bins:                                 3          3          -                      
         missing/total bins:                                 0          3          -                      
         % Hit:                                        100.00%        100          -                      
-        bin walking_one                                   133          1          -    Covered              
-        bin walking_zero                                  123          1          -    Covered              
-        bin normal_data                                  8336          1          -    Covered              
+        bin walking_one                                   135          1          -    Covered              
+        bin walking_zero                                  121          1          -    Covered              
+        bin normal_data                                  8380          1          -    Covered              
     Coverpoint cp_pattern_sequence                    100.00%        100          -    Covered              
         covered/total bins:                                 4          4          -                      
         missing/total bins:                                 0          4          -                      
         % Hit:                                        100.00%        100          -                      
-        bin single_match_then_nonmatch                    121          1          -    Covered              
-        bin two_consecutive_matches                        32          1          -    Covered              
-        bin sustained_four_matches                        179          1          -    Covered              
-        bin interrupted_match_101                          92          1          -    Covered              
+        bin single_match_then_nonmatch                    115          1          -    Covered              
+        bin two_consecutive_matches                        26          1          -    Covered              
+        bin sustained_four_matches                        194          1          -    Covered              
+        bin interrupted_match_101                          83          1          -    Covered              
     Coverpoint cp_opcode                              100.00%        100          -    Covered              
         covered/total bins:                                13         13          -                      
         missing/total bins:                                 0         13          -                      
         % Hit:                                        100.00%        100          -                      
-        bin msg_without_data                              883          1          -    Covered              
-        bin other_valid_ucie[0]                           367          1          -    Covered              
-        bin other_valid_ucie[1]                           253          1          -    Covered              
-        bin other_valid_ucie[2]                           255          1          -    Covered              
-        bin other_valid_ucie[3]                           248          1          -    Covered              
-        bin other_valid_ucie[4]                           255          1          -    Covered              
-        bin other_valid_ucie[5]                           232          1          -    Covered              
-        bin other_valid_ucie[8]                           252          1          -    Covered              
-        bin other_valid_ucie[9]                           232          1          -    Covered              
-        bin other_valid_ucie[16]                          234          1          -    Covered              
-        bin other_valid_ucie[17]                          234          1          -    Covered              
-        bin other_valid_ucie[25]                          229          1          -    Covered              
-        bin other_valid_ucie[27]                          236          1          -    Covered              
-        default bin invalid_opcodes[6]                    232                     -    Occurred             
-        default bin invalid_opcodes[7]                    208                     -    Occurred             
-        default bin invalid_opcodes[10]                   281                     -    Occurred             
-        default bin invalid_opcodes[11]                   222                     -    Occurred             
-        default bin invalid_opcodes[12]                   201                     -    Occurred             
-        default bin invalid_opcodes[13]                   227                     -    Occurred             
-        default bin invalid_opcodes[14]                   219                     -    Occurred             
-        default bin invalid_opcodes[15]                   204                     -    Occurred             
-        default bin invalid_opcodes[19]                   225                     -    Occurred             
-        default bin invalid_opcodes[20]                   207                     -    Occurred             
-        default bin invalid_opcodes[21]                   644                     -    Occurred             
-        default bin invalid_opcodes[22]                   215                     -    Occurred             
-        default bin invalid_opcodes[23]                   229                     -    Occurred             
-        default bin invalid_opcodes[24]                   202                     -    Occurred             
-        default bin invalid_opcodes[26]                   198                     -    Occurred             
-        default bin invalid_opcodes[28]                   225                     -    Occurred             
-        default bin invalid_opcodes[29]                   225                     -    Occurred             
-        default bin invalid_opcodes[30]                   208                     -    Occurred             
-        default bin invalid_opcodes[31]                   310                     -    Occurred             
+        bin msg_without_data                              879          1          -    Covered              
+        bin other_valid_ucie[0]                           354          1          -    Covered              
+        bin other_valid_ucie[1]                           262          1          -    Covered              
+        bin other_valid_ucie[2]                           237          1          -    Covered              
+        bin other_valid_ucie[3]                           236          1          -    Covered              
+        bin other_valid_ucie[4]                           235          1          -    Covered              
+        bin other_valid_ucie[5]                           216          1          -    Covered              
+        bin other_valid_ucie[8]                           225          1          -    Covered              
+        bin other_valid_ucie[9]                           264          1          -    Covered              
+        bin other_valid_ucie[16]                          221          1          -    Covered              
+        bin other_valid_ucie[17]                          251          1          -    Covered              
+        bin other_valid_ucie[25]                          248          1          -    Covered              
+        bin other_valid_ucie[27]                          228          1          -    Covered              
+        default bin invalid_opcodes[6]                    194                     -    Occurred             
+        default bin invalid_opcodes[7]                    209                     -    Occurred             
+        default bin invalid_opcodes[10]                   288                     -    Occurred             
+        default bin invalid_opcodes[11]                   251                     -    Occurred             
+        default bin invalid_opcodes[12]                   222                     -    Occurred             
+        default bin invalid_opcodes[13]                   211                     -    Occurred             
+        default bin invalid_opcodes[14]                   220                     -    Occurred             
+        default bin invalid_opcodes[15]                   232                     -    Occurred             
+        default bin invalid_opcodes[19]                   210                     -    Occurred             
+        default bin invalid_opcodes[20]                   220                     -    Occurred             
+        default bin invalid_opcodes[21]                   640                     -    Occurred             
+        default bin invalid_opcodes[22]                   220                     -    Occurred             
+        default bin invalid_opcodes[23]                   200                     -    Occurred             
+        default bin invalid_opcodes[24]                   213                     -    Occurred             
+        default bin invalid_opcodes[26]                   213                     -    Occurred             
+        default bin invalid_opcodes[28]                   219                     -    Occurred             
+        default bin invalid_opcodes[29]                   230                     -    Occurred             
+        default bin invalid_opcodes[30]                   241                     -    Occurred             
+        default bin invalid_opcodes[31]                   347                     -    Occurred             
     Coverpoint cp_msgcode                             100.00%        100          -    Covered              
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin sbinit_out_of_rst                             444          1          -    Covered              
-        bin sbinit_done_req                                46          1          -    Covered              
-        bin sbinit_done_resp                               35          1          -    Covered              
-        bin nop_crd                                       158          1          -    Covered              
-        bin all_ones_ff                                   127          1          -    Covered              
-        default bin other_msgcodes                       7782                     -    Occurred             
+        bin sbinit_out_of_rst                             437          1          -    Covered              
+        bin sbinit_done_req                                23          1          -    Covered              
+        bin sbinit_done_resp                               29          1          -    Covered              
+        bin nop_crd                                       152          1          -    Covered              
+        bin all_ones_ff                                   142          1          -    Covered              
+        default bin other_msgcodes                       7853                     -    Occurred             
     Coverpoint cp_srcid                               100.00%        100          -    Covered              
         covered/total bins:                                 8          8          -                      
         missing/total bins:                                 0          8          -                      
         % Hit:                                        100.00%        100          -                      
-        bin phy_layer_010                                1546          1          -    Covered              
-        bin other_srcid[0]                               1111          1          -    Covered              
-        bin other_srcid[1]                                902          1          -    Covered              
-        bin other_srcid[3]                               1003          1          -    Covered              
-        bin other_srcid[4]                                952          1          -    Covered              
-        bin other_srcid[5]                               1033          1          -    Covered              
-        bin other_srcid[6]                                949          1          -    Covered              
-        bin other_srcid[7]                               1096          1          -    Covered              
+        bin phy_layer_010                                1541          1          -    Covered              
+        bin other_srcid[0]                               1088          1          -    Covered              
+        bin other_srcid[1]                                973          1          -    Covered              
+        bin other_srcid[3]                                933          1          -    Covered              
+        bin other_srcid[4]                               1006          1          -    Covered              
+        bin other_srcid[5]                               1059          1          -    Covered              
+        bin other_srcid[6]                                933          1          -    Covered              
+        bin other_srcid[7]                               1103          1          -    Covered              
     Coverpoint cp_msgsubcode                          100.00%        100          -    Covered              
         covered/total bins:                                 2          2          -                      
         missing/total bins:                                 0          2          -                      
         % Hit:                                        100.00%        100          -                      
-        bin canonical_00                                  419          1          -    Covered              
-        bin nonzero_subcode                              8173          1          -    Covered              
+        bin canonical_00                                  434          1          -    Covered              
+        bin nonzero_subcode                              8202          1          -    Covered              
     Coverpoint cp_result                              100.00%        100          -    Covered              
         covered/total bins:                                16         16          -                      
         missing/total bins:                                 0         16          -                      
         % Hit:                                        100.00%        100          -                      
-        bin canonical_0001                               1145          1          -    Covered              
+        bin canonical_0001                               1111          1          -    Covered              
         bin bit0_zero_even[0]                             588          1          -    Covered              
-        bin bit0_zero_even[2]                             448          1          -    Covered              
-        bin bit0_zero_even[4]                             467          1          -    Covered              
-        bin bit0_zero_even[6]                             458          1          -    Covered              
-        bin bit0_zero_even[8]                             460          1          -    Covered              
-        bin bit0_zero_even[10]                            487          1          -    Covered              
-        bin bit0_zero_even[12]                            456          1          -    Covered              
-        bin bit0_zero_even[14]                            439          1          -    Covered              
-        bin bit0_one_odd[3]                               412          1          -    Covered              
-        bin bit0_one_odd[5]                               896          1          -    Covered              
-        bin bit0_one_odd[7]                               431          1          -    Covered              
-        bin bit0_one_odd[9]                               479          1          -    Covered              
-        bin bit0_one_odd[11]                              423          1          -    Covered              
-        bin bit0_one_odd[13]                              441          1          -    Covered              
-        bin bit0_one_odd[15]                              562          1          -    Covered              
+        bin bit0_zero_even[2]                             432          1          -    Covered              
+        bin bit0_zero_even[4]                             463          1          -    Covered              
+        bin bit0_zero_even[6]                             460          1          -    Covered              
+        bin bit0_zero_even[8]                             418          1          -    Covered              
+        bin bit0_zero_even[10]                            529          1          -    Covered              
+        bin bit0_zero_even[12]                            458          1          -    Covered              
+        bin bit0_zero_even[14]                            441          1          -    Covered              
+        bin bit0_one_odd[3]                               443          1          -    Covered              
+        bin bit0_one_odd[5]                               895          1          -    Covered              
+        bin bit0_one_odd[7]                               462          1          -    Covered              
+        bin bit0_one_odd[9]                               463          1          -    Covered              
+        bin bit0_one_odd[11]                              449          1          -    Covered              
+        bin bit0_one_odd[13]                              461          1          -    Covered              
+        bin bit0_one_odd[15]                              563          1          -    Covered              
     Coverpoint cp_dstid                               100.00%        100          -    Covered              
         covered/total bins:                                 8          8          -                      
         missing/total bins:                                 0          8          -                      
         % Hit:                                        100.00%        100          -                      
-        bin remote_phy_110                               1553          1          -    Covered              
-        bin other_dstid[0]                               1090          1          -    Covered              
-        bin other_dstid[1]                                895          1          -    Covered              
-        bin other_dstid[2]                                946          1          -    Covered              
-        bin other_dstid[3]                                931          1          -    Covered              
-        bin other_dstid[4]                                877          1          -    Covered              
-        bin other_dstid[5]                               1329          1          -    Covered              
-        bin other_dstid[7]                                971          1          -    Covered              
+        bin remote_phy_110                               1574          1          -    Covered              
+        bin other_dstid[0]                               1000          1          -    Covered              
+        bin other_dstid[1]                                918          1          -    Covered              
+        bin other_dstid[2]                                972          1          -    Covered              
+        bin other_dstid[3]                                855          1          -    Covered              
+        bin other_dstid[4]                                948          1          -    Covered              
+        bin other_dstid[5]                               1323          1          -    Covered              
+        bin other_dstid[7]                               1046          1          -    Covered              
     Coverpoint cp_control_parity                      100.00%        100          -    Covered              
         covered/total bins:                                 2          2          -                      
         missing/total bins:                                 0          2          -                      
         % Hit:                                        100.00%        100          -                      
-        bin valid_even_parity                            4798          1          -    Covered              
-        bin parity_error_odd                             3794          1          -    Covered              
+        bin valid_even_parity                            4865          1          -    Covered              
+        bin parity_error_odd                             3771          1          -    Covered              
     Coverpoint cp_data_parity                         100.00%        100          -    Covered              
         covered/total bins:                                 2          2          -                      
         missing/total bins:                                 0          2          -                      
         % Hit:                                        100.00%        100          -                      
-        bin canonical_dp_0                               4468          1          -    Covered              
-        bin non_canonical_dp_1                           4124          1          -    Covered              
+        bin canonical_dp_0                               4516          1          -    Covered              
+        bin non_canonical_dp_1                           4120          1          -    Covered              
     Coverpoint cp_reserved_fields                     100.00%        100          -    Covered              
         covered/total bins:                                 2          2          -                      
         missing/total bins:                                 0          2          -                      
         % Hit:                                        100.00%        100          -                      
-        bin all_rsvd_zero                                 133          1          -    Covered              
-        bin rsvd_perturbed                               8459          1          -    Covered              
+        bin all_rsvd_zero                                 140          1          -    Covered              
+        bin rsvd_perturbed                               8496          1          -    Covered              
     Coverpoint cp_pattern_detected                    100.00%        100          -    Covered              
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin low                                         10452          1          -    Covered              
-        bin high                                          107          1          -    Covered              
-        bin rise_edge                                     107          1          -    Covered              
-        bin fall_edge                                     107          1          -    Covered              
-        bin retrigger_pulse                                 9          1          -    Covered              
+        bin low                                         10438          1          -    Covered              
+        bin high                                          112          1          -    Covered              
+        bin rise_edge                                     112          1          -    Covered              
+        bin fall_edge                                     112          1          -    Covered              
+        bin retrigger_pulse                                14          1          -    Covered              
     Coverpoint cp_sb_o_detected                       100.00%        100          -    Covered              
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin low                                         10343          1          -    Covered              
-        bin high                                          216          1          -    Covered              
-        bin rise_edge                                      63          1          -    Covered              
-        bin fall_edge                                      63          1          -    Covered              
-        bin burst_high                                    153          1          -    Covered              
+        bin low                                         10339          1          -    Covered              
+        bin high                                          211          1          -    Covered              
+        bin rise_edge                                      54          1          -    Covered              
+        bin fall_edge                                      54          1          -    Covered              
+        bin burst_high                                    157          1          -    Covered              
     Coverpoint cp_joint_outputs                       100.00%        100          -    Covered              
         covered/total bins:                                 9          9          -                      
         missing/total bins:                                 0          9          -                      
         % Hit:                                        100.00%        100          -                      
         illegal_bin both_11                                 0                     -    ZERO                 
-        bin both_idle_00                                10236          1          -    Covered              
-        bin sb_o_only_01                                  216          1          -    Covered              
-        bin pat_only_10                                   107          1          -    Covered              
-        bin idle_to_pat                                   107          1          -    Covered              
-        bin idle_to_sbo                                    60          1          -    Covered              
+        bin both_idle_00                                10227          1          -    Covered              
+        bin sb_o_only_01                                  211          1          -    Covered              
+        bin pat_only_10                                   112          1          -    Covered              
+        bin idle_to_pat                                   112          1          -    Covered              
+        bin idle_to_sbo                                    51          1          -    Covered              
         bin pat_to_sbo_direct                               3          1          -    Covered              
-        bin sbo_to_pat_seq                                  2          1          -    Covered              
-        bin pat_to_idle                                   104          1          -    Covered              
-        bin sbo_to_idle                                    63          1          -    Covered              
+        bin sbo_to_pat_seq                                  3          1          -    Covered              
+        bin pat_to_idle                                   109          1          -    Covered              
+        bin sbo_to_idle                                    54          1          -    Covered              
 
 COVERGROUP COVERAGE:
 ----------------------------------------------------------------------------------------------------------
@@ -510,197 +510,197 @@ Covergroup                                             Metric       Goal       B
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin active_low_reset                             1027          1          -    Covered              
-        bin deasserted_run                              10559          1          -    Covered              
-        bin rst_assert_edge                               482          1          -    Covered              
-        bin rst_release_edge                              483          1          -    Covered              
-        bin rst_sustained                                 544          1          -    Covered              
+        bin active_low_reset                             1037          1          -    Covered              
+        bin deasserted_run                              10550          1          -    Covered              
+        bin rst_assert_edge                               493          1          -    Covered              
+        bin rst_release_edge                              494          1          -    Covered              
+        bin rst_sustained                                 543          1          -    Covered              
     Coverpoint cp_data_valid                          100.00%        100          -    Covered              
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin invalid_low                                  2254          1          -    Covered              
-        bin valid_high                                   9332          1          -    Covered              
-        bin single_strobe                                 371          1          -    Covered              
-        bin valid_drop                                   1264          1          -    Covered              
-        bin long_idle_gap                                 251          1          -    Covered              
+        bin invalid_low                                  2184          1          -    Covered              
+        bin valid_high                                   9403          1          -    Covered              
+        bin single_strobe                                 374          1          -    Covered              
+        bin valid_drop                                   1258          1          -    Covered              
+        bin long_idle_gap                                 249          1          -    Covered              
     Coverpoint cp_pattern_data_in                     100.00%        100          -    Covered              
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin exact_clk_pat_5555                            798          1          -    Covered              
-        bin inv_clk_pat_aaaa                               49          1          -    Covered              
-        bin canonical_sbinit                              113          1          -    Covered              
-        bin all_zeros                                      11          1          -    Covered              
+        bin exact_clk_pat_5555                            793          1          -    Covered              
+        bin inv_clk_pat_aaaa                               55          1          -    Covered              
+        bin canonical_sbinit                              112          1          -    Covered              
+        bin all_zeros                                      12          1          -    Covered              
         bin all_ones                                        1          1          -    Covered              
         default bin other_payload                       10615                     -    Occurred             
     Coverpoint cp_single_bit_flip_pat                 100.00%        100          -    Covered              
         covered/total bins:                                 2          2          -                      
         missing/total bins:                                 0          2          -                      
         % Hit:                                        100.00%        100          -                      
-        bin no_1bit_flip                                 8528          1          -    Covered              
+        bin no_1bit_flip                                 8572          1          -    Covered              
         bin walking_1bit_flip                              64          1          -    Covered              
     Coverpoint cp_walking_bus_toggle                  100.00%        100          -    Covered              
         covered/total bins:                                 3          3          -                      
         missing/total bins:                                 0          3          -                      
         % Hit:                                        100.00%        100          -                      
-        bin walking_one                                   133          1          -    Covered              
-        bin walking_zero                                  123          1          -    Covered              
-        bin normal_data                                  8336          1          -    Covered              
+        bin walking_one                                   135          1          -    Covered              
+        bin walking_zero                                  121          1          -    Covered              
+        bin normal_data                                  8380          1          -    Covered              
     Coverpoint cp_pattern_sequence                    100.00%        100          -    Covered              
         covered/total bins:                                 4          4          -                      
         missing/total bins:                                 0          4          -                      
         % Hit:                                        100.00%        100          -                      
-        bin single_match_then_nonmatch                    121          1          -    Covered              
-        bin two_consecutive_matches                        32          1          -    Covered              
-        bin sustained_four_matches                        179          1          -    Covered              
-        bin interrupted_match_101                          92          1          -    Covered              
+        bin single_match_then_nonmatch                    115          1          -    Covered              
+        bin two_consecutive_matches                        26          1          -    Covered              
+        bin sustained_four_matches                        194          1          -    Covered              
+        bin interrupted_match_101                          83          1          -    Covered              
     Coverpoint cp_opcode                              100.00%        100          -    Covered              
         covered/total bins:                                13         13          -                      
         missing/total bins:                                 0         13          -                      
         % Hit:                                        100.00%        100          -                      
-        bin msg_without_data                              883          1          -    Covered              
-        bin other_valid_ucie[0]                           367          1          -    Covered              
-        bin other_valid_ucie[1]                           253          1          -    Covered              
-        bin other_valid_ucie[2]                           255          1          -    Covered              
-        bin other_valid_ucie[3]                           248          1          -    Covered              
-        bin other_valid_ucie[4]                           255          1          -    Covered              
-        bin other_valid_ucie[5]                           232          1          -    Covered              
-        bin other_valid_ucie[8]                           252          1          -    Covered              
-        bin other_valid_ucie[9]                           232          1          -    Covered              
-        bin other_valid_ucie[16]                          234          1          -    Covered              
-        bin other_valid_ucie[17]                          234          1          -    Covered              
-        bin other_valid_ucie[25]                          229          1          -    Covered              
-        bin other_valid_ucie[27]                          236          1          -    Covered              
-        default bin invalid_opcodes[6]                    232                     -    Occurred             
-        default bin invalid_opcodes[7]                    208                     -    Occurred             
-        default bin invalid_opcodes[10]                   281                     -    Occurred             
-        default bin invalid_opcodes[11]                   222                     -    Occurred             
-        default bin invalid_opcodes[12]                   201                     -    Occurred             
-        default bin invalid_opcodes[13]                   227                     -    Occurred             
-        default bin invalid_opcodes[14]                   219                     -    Occurred             
-        default bin invalid_opcodes[15]                   204                     -    Occurred             
-        default bin invalid_opcodes[19]                   225                     -    Occurred             
-        default bin invalid_opcodes[20]                   207                     -    Occurred             
-        default bin invalid_opcodes[21]                   644                     -    Occurred             
-        default bin invalid_opcodes[22]                   215                     -    Occurred             
-        default bin invalid_opcodes[23]                   229                     -    Occurred             
-        default bin invalid_opcodes[24]                   202                     -    Occurred             
-        default bin invalid_opcodes[26]                   198                     -    Occurred             
-        default bin invalid_opcodes[28]                   225                     -    Occurred             
-        default bin invalid_opcodes[29]                   225                     -    Occurred             
-        default bin invalid_opcodes[30]                   208                     -    Occurred             
-        default bin invalid_opcodes[31]                   310                     -    Occurred             
+        bin msg_without_data                              879          1          -    Covered              
+        bin other_valid_ucie[0]                           354          1          -    Covered              
+        bin other_valid_ucie[1]                           262          1          -    Covered              
+        bin other_valid_ucie[2]                           237          1          -    Covered              
+        bin other_valid_ucie[3]                           236          1          -    Covered              
+        bin other_valid_ucie[4]                           235          1          -    Covered              
+        bin other_valid_ucie[5]                           216          1          -    Covered              
+        bin other_valid_ucie[8]                           225          1          -    Covered              
+        bin other_valid_ucie[9]                           264          1          -    Covered              
+        bin other_valid_ucie[16]                          221          1          -    Covered              
+        bin other_valid_ucie[17]                          251          1          -    Covered              
+        bin other_valid_ucie[25]                          248          1          -    Covered              
+        bin other_valid_ucie[27]                          228          1          -    Covered              
+        default bin invalid_opcodes[6]                    194                     -    Occurred             
+        default bin invalid_opcodes[7]                    209                     -    Occurred             
+        default bin invalid_opcodes[10]                   288                     -    Occurred             
+        default bin invalid_opcodes[11]                   251                     -    Occurred             
+        default bin invalid_opcodes[12]                   222                     -    Occurred             
+        default bin invalid_opcodes[13]                   211                     -    Occurred             
+        default bin invalid_opcodes[14]                   220                     -    Occurred             
+        default bin invalid_opcodes[15]                   232                     -    Occurred             
+        default bin invalid_opcodes[19]                   210                     -    Occurred             
+        default bin invalid_opcodes[20]                   220                     -    Occurred             
+        default bin invalid_opcodes[21]                   640                     -    Occurred             
+        default bin invalid_opcodes[22]                   220                     -    Occurred             
+        default bin invalid_opcodes[23]                   200                     -    Occurred             
+        default bin invalid_opcodes[24]                   213                     -    Occurred             
+        default bin invalid_opcodes[26]                   213                     -    Occurred             
+        default bin invalid_opcodes[28]                   219                     -    Occurred             
+        default bin invalid_opcodes[29]                   230                     -    Occurred             
+        default bin invalid_opcodes[30]                   241                     -    Occurred             
+        default bin invalid_opcodes[31]                   347                     -    Occurred             
     Coverpoint cp_msgcode                             100.00%        100          -    Covered              
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin sbinit_out_of_rst                             444          1          -    Covered              
-        bin sbinit_done_req                                46          1          -    Covered              
-        bin sbinit_done_resp                               35          1          -    Covered              
-        bin nop_crd                                       158          1          -    Covered              
-        bin all_ones_ff                                   127          1          -    Covered              
-        default bin other_msgcodes                       7782                     -    Occurred             
+        bin sbinit_out_of_rst                             437          1          -    Covered              
+        bin sbinit_done_req                                23          1          -    Covered              
+        bin sbinit_done_resp                               29          1          -    Covered              
+        bin nop_crd                                       152          1          -    Covered              
+        bin all_ones_ff                                   142          1          -    Covered              
+        default bin other_msgcodes                       7853                     -    Occurred             
     Coverpoint cp_srcid                               100.00%        100          -    Covered              
         covered/total bins:                                 8          8          -                      
         missing/total bins:                                 0          8          -                      
         % Hit:                                        100.00%        100          -                      
-        bin phy_layer_010                                1546          1          -    Covered              
-        bin other_srcid[0]                               1111          1          -    Covered              
-        bin other_srcid[1]                                902          1          -    Covered              
-        bin other_srcid[3]                               1003          1          -    Covered              
-        bin other_srcid[4]                                952          1          -    Covered              
-        bin other_srcid[5]                               1033          1          -    Covered              
-        bin other_srcid[6]                                949          1          -    Covered              
-        bin other_srcid[7]                               1096          1          -    Covered              
+        bin phy_layer_010                                1541          1          -    Covered              
+        bin other_srcid[0]                               1088          1          -    Covered              
+        bin other_srcid[1]                                973          1          -    Covered              
+        bin other_srcid[3]                                933          1          -    Covered              
+        bin other_srcid[4]                               1006          1          -    Covered              
+        bin other_srcid[5]                               1059          1          -    Covered              
+        bin other_srcid[6]                                933          1          -    Covered              
+        bin other_srcid[7]                               1103          1          -    Covered              
     Coverpoint cp_msgsubcode                          100.00%        100          -    Covered              
         covered/total bins:                                 2          2          -                      
         missing/total bins:                                 0          2          -                      
         % Hit:                                        100.00%        100          -                      
-        bin canonical_00                                  419          1          -    Covered              
-        bin nonzero_subcode                              8173          1          -    Covered              
+        bin canonical_00                                  434          1          -    Covered              
+        bin nonzero_subcode                              8202          1          -    Covered              
     Coverpoint cp_result                              100.00%        100          -    Covered              
         covered/total bins:                                16         16          -                      
         missing/total bins:                                 0         16          -                      
         % Hit:                                        100.00%        100          -                      
-        bin canonical_0001                               1145          1          -    Covered              
+        bin canonical_0001                               1111          1          -    Covered              
         bin bit0_zero_even[0]                             588          1          -    Covered              
-        bin bit0_zero_even[2]                             448          1          -    Covered              
-        bin bit0_zero_even[4]                             467          1          -    Covered              
-        bin bit0_zero_even[6]                             458          1          -    Covered              
-        bin bit0_zero_even[8]                             460          1          -    Covered              
-        bin bit0_zero_even[10]                            487          1          -    Covered              
-        bin bit0_zero_even[12]                            456          1          -    Covered              
-        bin bit0_zero_even[14]                            439          1          -    Covered              
-        bin bit0_one_odd[3]                               412          1          -    Covered              
-        bin bit0_one_odd[5]                               896          1          -    Covered              
-        bin bit0_one_odd[7]                               431          1          -    Covered              
-        bin bit0_one_odd[9]                               479          1          -    Covered              
-        bin bit0_one_odd[11]                              423          1          -    Covered              
-        bin bit0_one_odd[13]                              441          1          -    Covered              
-        bin bit0_one_odd[15]                              562          1          -    Covered              
+        bin bit0_zero_even[2]                             432          1          -    Covered              
+        bin bit0_zero_even[4]                             463          1          -    Covered              
+        bin bit0_zero_even[6]                             460          1          -    Covered              
+        bin bit0_zero_even[8]                             418          1          -    Covered              
+        bin bit0_zero_even[10]                            529          1          -    Covered              
+        bin bit0_zero_even[12]                            458          1          -    Covered              
+        bin bit0_zero_even[14]                            441          1          -    Covered              
+        bin bit0_one_odd[3]                               443          1          -    Covered              
+        bin bit0_one_odd[5]                               895          1          -    Covered              
+        bin bit0_one_odd[7]                               462          1          -    Covered              
+        bin bit0_one_odd[9]                               463          1          -    Covered              
+        bin bit0_one_odd[11]                              449          1          -    Covered              
+        bin bit0_one_odd[13]                              461          1          -    Covered              
+        bin bit0_one_odd[15]                              563          1          -    Covered              
     Coverpoint cp_dstid                               100.00%        100          -    Covered              
         covered/total bins:                                 8          8          -                      
         missing/total bins:                                 0          8          -                      
         % Hit:                                        100.00%        100          -                      
-        bin remote_phy_110                               1553          1          -    Covered              
-        bin other_dstid[0]                               1090          1          -    Covered              
-        bin other_dstid[1]                                895          1          -    Covered              
-        bin other_dstid[2]                                946          1          -    Covered              
-        bin other_dstid[3]                                931          1          -    Covered              
-        bin other_dstid[4]                                877          1          -    Covered              
-        bin other_dstid[5]                               1329          1          -    Covered              
-        bin other_dstid[7]                                971          1          -    Covered              
+        bin remote_phy_110                               1574          1          -    Covered              
+        bin other_dstid[0]                               1000          1          -    Covered              
+        bin other_dstid[1]                                918          1          -    Covered              
+        bin other_dstid[2]                                972          1          -    Covered              
+        bin other_dstid[3]                                855          1          -    Covered              
+        bin other_dstid[4]                                948          1          -    Covered              
+        bin other_dstid[5]                               1323          1          -    Covered              
+        bin other_dstid[7]                               1046          1          -    Covered              
     Coverpoint cp_control_parity                      100.00%        100          -    Covered              
         covered/total bins:                                 2          2          -                      
         missing/total bins:                                 0          2          -                      
         % Hit:                                        100.00%        100          -                      
-        bin valid_even_parity                            4798          1          -    Covered              
-        bin parity_error_odd                             3794          1          -    Covered              
+        bin valid_even_parity                            4865          1          -    Covered              
+        bin parity_error_odd                             3771          1          -    Covered              
     Coverpoint cp_data_parity                         100.00%        100          -    Covered              
         covered/total bins:                                 2          2          -                      
         missing/total bins:                                 0          2          -                      
         % Hit:                                        100.00%        100          -                      
-        bin canonical_dp_0                               4468          1          -    Covered              
-        bin non_canonical_dp_1                           4124          1          -    Covered              
+        bin canonical_dp_0                               4516          1          -    Covered              
+        bin non_canonical_dp_1                           4120          1          -    Covered              
     Coverpoint cp_reserved_fields                     100.00%        100          -    Covered              
         covered/total bins:                                 2          2          -                      
         missing/total bins:                                 0          2          -                      
         % Hit:                                        100.00%        100          -                      
-        bin all_rsvd_zero                                 133          1          -    Covered              
-        bin rsvd_perturbed                               8459          1          -    Covered              
+        bin all_rsvd_zero                                 140          1          -    Covered              
+        bin rsvd_perturbed                               8496          1          -    Covered              
     Coverpoint cp_pattern_detected                    100.00%        100          -    Covered              
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin low                                         10452          1          -    Covered              
-        bin high                                          107          1          -    Covered              
-        bin rise_edge                                     107          1          -    Covered              
-        bin fall_edge                                     107          1          -    Covered              
-        bin retrigger_pulse                                 9          1          -    Covered              
+        bin low                                         10438          1          -    Covered              
+        bin high                                          112          1          -    Covered              
+        bin rise_edge                                     112          1          -    Covered              
+        bin fall_edge                                     112          1          -    Covered              
+        bin retrigger_pulse                                14          1          -    Covered              
     Coverpoint cp_sb_o_detected                       100.00%        100          -    Covered              
         covered/total bins:                                 5          5          -                      
         missing/total bins:                                 0          5          -                      
         % Hit:                                        100.00%        100          -                      
-        bin low                                         10343          1          -    Covered              
-        bin high                                          216          1          -    Covered              
-        bin rise_edge                                      63          1          -    Covered              
-        bin fall_edge                                      63          1          -    Covered              
-        bin burst_high                                    153          1          -    Covered              
+        bin low                                         10339          1          -    Covered              
+        bin high                                          211          1          -    Covered              
+        bin rise_edge                                      54          1          -    Covered              
+        bin fall_edge                                      54          1          -    Covered              
+        bin burst_high                                    157          1          -    Covered              
     Coverpoint cp_joint_outputs                       100.00%        100          -    Covered              
         covered/total bins:                                 9          9          -                      
         missing/total bins:                                 0          9          -                      
         % Hit:                                        100.00%        100          -                      
         illegal_bin both_11                                 0                     -    ZERO                 
-        bin both_idle_00                                10236          1          -    Covered              
-        bin sb_o_only_01                                  216          1          -    Covered              
-        bin pat_only_10                                   107          1          -    Covered              
-        bin idle_to_pat                                   107          1          -    Covered              
-        bin idle_to_sbo                                    60          1          -    Covered              
+        bin both_idle_00                                10227          1          -    Covered              
+        bin sb_o_only_01                                  211          1          -    Covered              
+        bin pat_only_10                                   112          1          -    Covered              
+        bin idle_to_pat                                   112          1          -    Covered              
+        bin idle_to_sbo                                    51          1          -    Covered              
         bin pat_to_sbo_direct                               3          1          -    Covered              
-        bin sbo_to_pat_seq                                  2          1          -    Covered              
-        bin pat_to_idle                                   104          1          -    Covered              
-        bin sbo_to_idle                                    63          1          -    Covered              
+        bin sbo_to_pat_seq                                  3          1          -    Covered              
+        bin pat_to_idle                                   109          1          -    Covered              
+        bin sbo_to_idle                                    54          1          -    Covered              
 
 TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
 
@@ -723,28 +723,28 @@ Name                                     Design Design   Lang File(Line)      Hi
 --------------------------------------------------------------------------------------------
 /tb_top/dut/sva_inst/COV_reset_clears_outputs 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(52)
-                                                                              1027 Covered   
+                                                                              1037 Covered   
 /tb_top/dut/sva_inst/COV_data_valid_low_clears_outputs 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(68)
-                                                                              1848 Covered   
+                                                                              1785 Covered   
 /tb_top/dut/sva_inst/COV_non_matching_valid_clears_pattern 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(76)
-                                                                              7912 Covered   
+                                                                              7945 Covered   
 /tb_top/dut/sva_inst/COV_first_valid_pattern_no_detect 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(84)
-                                                                               210 Covered   
+                                                                               215 Covered   
 /tb_top/dut/sva_inst/COV_two_consecutive_patterns_assert_detect 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(92)
-                                                                               107 Covered   
+                                                                               112 Covered   
 /tb_top/dut/sva_inst/COV_pattern_detected_single_cycle_pulse 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(101)
-                                                                               106 Covered   
+                                                                               111 Covered   
 /tb_top/dut/sva_inst/COV_sbinit_valid_asserts_detect 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(109)
-                                                                               216 Covered   
+                                                                               211 Covered   
 /tb_top/dut/sva_inst/COV_sbinit_invalid_clears_detect 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(118)
-                                                                              8013 Covered   
+                                                                              8061 Covered   
 /tb_top/dut/sva_inst/COV_outputs_mutually_exclusive 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(128)
                                                                                323 Covered   
@@ -757,28 +757,28 @@ Name                                     Design Design   Lang File(Line)      Hi
 --------------------------------------------------------------------------------------------
 /tb_top/dut/sva_inst/COV_reset_clears_outputs 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(52)
-                                                                              1027 Covered   
+                                                                              1037 Covered   
 /tb_top/dut/sva_inst/COV_data_valid_low_clears_outputs 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(68)
-                                                                              1848 Covered   
+                                                                              1785 Covered   
 /tb_top/dut/sva_inst/COV_non_matching_valid_clears_pattern 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(76)
-                                                                              7912 Covered   
+                                                                              7945 Covered   
 /tb_top/dut/sva_inst/COV_first_valid_pattern_no_detect 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(84)
-                                                                               210 Covered   
+                                                                               215 Covered   
 /tb_top/dut/sva_inst/COV_two_consecutive_patterns_assert_detect 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(92)
-                                                                               107 Covered   
+                                                                               112 Covered   
 /tb_top/dut/sva_inst/COV_pattern_detected_single_cycle_pulse 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(101)
-                                                                               106 Covered   
+                                                                               111 Covered   
 /tb_top/dut/sva_inst/COV_sbinit_valid_asserts_detect 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(109)
-                                                                               216 Covered   
+                                                                               211 Covered   
 /tb_top/dut/sva_inst/COV_sbinit_invalid_clears_detect 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(118)
-                                                                              8013 Covered   
+                                                                              8061 Covered   
 /tb_top/dut/sva_inst/COV_outputs_mutually_exclusive 
                                          Pattern_detector_SBRX_sva Verilog  SVA  ../interfaces/Pattern_detector_SBRX_sva.sv(128)
                                                                                323 Covered   
