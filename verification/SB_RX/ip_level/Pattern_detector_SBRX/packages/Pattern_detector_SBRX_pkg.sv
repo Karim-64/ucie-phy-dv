@@ -17,8 +17,14 @@ package Pattern_detector_SBRX_pkg;
   // UVM Sequencer to be able to uvm_declare_p_sequencer
   `include "components/Pattern_detector_SBRX_sequencer.svh"
 
-  // Sequences
+  // Sequences (base first, then per-category sequences)
   `include "sequences/Pattern_detector_SBRX_base_sequence.svh"
+  `include "sequences/Pattern_detector_SBRX_cat1_reset_sequence.svh"
+  `include "sequences/Pattern_detector_SBRX_cat2_pattern_sequence.svh"
+  `include "sequences/Pattern_detector_SBRX_cat3_sbinit_sequence.svh"
+  `include "sequences/Pattern_detector_SBRX_cat4_valid_sequence.svh"
+  `include "sequences/Pattern_detector_SBRX_cat5_sequencing_sequence.svh"
+  `include "sequences/Pattern_detector_SBRX_cat6_corner_sequence.svh"
 
   // UVM Components (bottom-up)
   `include "components/Pattern_detector_SBRX_driver.svh"
@@ -29,6 +35,12 @@ package Pattern_detector_SBRX_pkg;
   `include "components/Pattern_detector_SBRX_subscriber.svh"
   `include "components/Pattern_detector_SBRX_environment.svh"
 
-  // Base Test
+  // Tests (base test running all categories, plus per-category tests)
   `include "components/Pattern_detector_SBRX_base_test.svh"
+  `include "components/Pattern_detector_SBRX_cat1_reset_test.svh"
+  `include "components/Pattern_detector_SBRX_cat2_pattern_test.svh"
+  `include "components/Pattern_detector_SBRX_cat3_sbinit_test.svh"
+  `include "components/Pattern_detector_SBRX_cat4_valid_test.svh"
+  `include "components/Pattern_detector_SBRX_cat5_sequencing_test.svh"
+  `include "components/Pattern_detector_SBRX_cat6_corner_test.svh"
 endpackage
