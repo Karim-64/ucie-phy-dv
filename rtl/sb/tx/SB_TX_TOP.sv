@@ -11,7 +11,7 @@ and sends the Training SBINIT Pattern.
 
 
 module SB_TX_Top #(parameter NC=32,FIFO_DEPTH=64,DATA_WIDTH=64)
-(top_if.sbtx ST_IF);
+(top_if.sbtx ST_IF  );
  logic LCLK,RST_n                        ;  // Controller & D2D clock domain
  logic SBCLK,SB_RST_n                    ;  // SB Bus clock domain
 
@@ -438,7 +438,6 @@ Timer_SBTX #(.NO_OF_CYCLES(32)) Timer_32_U0
     .rst_n(SB_RST_n),               // Active-low reset
     .start(alarm_64),               // Start signal to activate the timer
     .alarm(alarm_32)                // Alarm signal after 32 clock cycles
-
 );
 
 
@@ -476,4 +475,3 @@ Pulse_synchronizer_sf_SBTX  Pulse_synchronizer_sf_U4
 
 
 endmodule
-

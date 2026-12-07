@@ -33,6 +33,7 @@ Act as a senior digital design verification engineer specializing in clean, synt
   - Objects/Transactions: `function new(string name = "obj_name"); super.new(name); endfunction`
 - **Phase Discipline:** Build hierarchy and fetch config DB entries in `build_phase`; wire TLM ports/exports/FIFOs in `connect_phase`; run stimulus and objection management (`phase.raise_objection(this)` / `phase.drop_objection(this)`) strictly in `run_phase`.
 - **Transaction Cloning:** Always `clone()` or copy sequence items before broadcasting them through `uvm_analysis_port` in monitors or before modifying shared items in drivers/scoreboards so downstream subscribers do not read mutated handles.
+- **Avoid Redundant Sequence Items During Holds/Waits:** When holding constant pin values for multiple cycles or waiting for a DUT/BFM event (e.g., `wait_for_*` or `drive_cycles`), drive **one** sequence item to establish the steady pin values (clearing any 1-cycle strobes such as `fifo_wr = 0`) and then wait on `@(p_sequencer.vif.drv_cb)` while the driver remains blocked in `get_next_item()`—never allocate and send duplicate `seq_item` objects on every wait cycle.
 - **Messaging:** Use `` `uvm_info ``, `` `uvm_warning ``, `` `uvm_error ``, and `` `uvm_fatal `` with meaningful IDs (or `get_type_name()`) instead of `$display` inside UVM classes.
 
 ### 3. Automated Compilation and Simulation Verification (`vlog` & `vsim`)

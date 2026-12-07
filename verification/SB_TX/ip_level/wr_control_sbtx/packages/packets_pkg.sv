@@ -46,8 +46,11 @@ package packets_pkg;
     SB_D2D1_LINK_MGMT_RESP = 8'h06,
     SB_D2D_PARITY_FEAT_REQ = 8'h07,
     SB_PARITY_FEAT_ACK     = 8'h08,
+
+    // LTSM Message Codes (from Universal_pkg::msgcode_e)
     SB_REQ_TESTS           = 8'h85,
     SB_RESP_TESTS          = 8'h8A,
+    // SBINIT out of reset 8'h91 is reserved
     SB_REQ_SB              = 8'h95,
     SB_RESP_SB             = 8'h9A,
     SB_REQ_MBINIT          = 8'hA5,

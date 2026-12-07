@@ -1,0 +1,330 @@
+{
+  "total": 19,
+  "passed": 19,
+  "failed": 0,
+  "results": [
+    {
+      "job": {
+        "test_name": "sbtx_soft_reentry_reset_sbinit_test",
+        "seed": 601,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 179.7830132000381,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_soft_reentry_reset_sbinit_test_seed601\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_soft_reentry_reset_sbinit_test_seed601\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_patt_recev_in_pattern_off_test",
+        "seed": 401,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 180.21235099999467,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_recev_in_pattern_off_test_seed401\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_recev_in_pattern_off_test_seed401\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_async_rst_all_states_test",
+        "seed": 201,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 181.0534798000008,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_async_rst_all_states_test_seed201\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_async_rst_all_states_test_seed201\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_patt_alarm_guard_band_test",
+        "seed": 701,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 181.72718839999288,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_alarm_guard_band_test_seed701\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_alarm_guard_band_test_seed701\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_patt_shortcut_reset_skew_test",
+        "seed": 301,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 181.83329520002007,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_shortcut_reset_skew_test_seed301\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_shortcut_reset_skew_test_seed301\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_timeout_8ms_fifo_lockout_test",
+        "seed": 501,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 183.4085990000167,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_timeout_8ms_fifo_lockout_test_seed501\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_timeout_8ms_fifo_lockout_test_seed501\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_patt_recev_mid_active_and_alarm32_test",
+        "seed": 801,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 183.79855720000342,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_recev_mid_active_and_alarm32_test_seed801\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_recev_mid_active_and_alarm32_test_seed801\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_sanity_bringup_test",
+        "seed": 101,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_MEDIUM"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 184.36943779996363,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_sanity_bringup_test_seed101\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_sanity_bringup_test_seed101\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_patt_recev_on_patt_alarm_boundary_test",
+        "seed": 901,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 189.53227929997956,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_recev_on_patt_alarm_boundary_test_seed901\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_recev_on_patt_alarm_boundary_test_seed901\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_fifo_2phase_empty_bubble_test",
+        "seed": 1201,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 187.91541919996962,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_fifo_2phase_empty_bubble_test_seed1201\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_fifo_2phase_empty_bubble_test_seed1201\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_idle_priority_send_patt_vs_fifo_test",
+        "seed": 1301,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 191.02144959999714,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_idle_priority_send_patt_vs_fifo_test_seed1301\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_idle_priority_send_patt_vs_fifo_test_seed1301\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_patt_recev_coincident_alarm_1ms_test",
+        "seed": 1001,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 192.75146809994476,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_recev_coincident_alarm_1ms_test_seed1001\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_patt_recev_coincident_alarm_1ms_test_seed1001\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_fifo_1phase_2phase_ser_done_test",
+        "seed": 1101,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 191.93112219998147,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_fifo_1phase_2phase_ser_done_test_seed1101\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_fifo_1phase_2phase_ser_done_test_seed1101\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_send_pattern_ignored_non_sbinit_test",
+        "seed": 1401,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 190.49997110001277,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_send_pattern_ignored_non_sbinit_test_seed1401\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_send_pattern_ignored_non_sbinit_test_seed1401\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_send_pattern_drop_mid_serialize_test",
+        "seed": 1501,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 190.9236785999965,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_send_pattern_drop_mid_serialize_test_seed1501\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_send_pattern_drop_mid_serialize_test_seed1501\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_mid_flight_opcode_and_abort_policy_test",
+        "seed": 1601,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 191.49019240000052,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_mid_flight_opcode_and_abort_policy_test_seed1601\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_mid_flight_opcode_and_abort_policy_test_seed1601\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_full_constrained_random_stress_test",
+        "seed": 2058185982,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 137.2998817000189,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_full_constrained_random_stress_test_seed2058185982\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_full_constrained_random_stress_test_seed2058185982\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_full_constrained_random_stress_test",
+        "seed": 1701,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 138.01259619998746,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_full_constrained_random_stress_test_seed1701\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_full_constrained_random_stress_test_seed1701\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_full_constrained_random_stress_test",
+        "seed": 1978014730,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 135.25174189999234,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_full_constrained_random_stress_test_seed1978014730\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\fsm_sbtx\\sim\\sim_runs\\sbtx_full_constrained_random_stress_test_seed1978014730\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    }
+  ]
+}
