@@ -1,0 +1,27 @@
+id,phase,task,priority,depends_on,estimate_hours,status,remaining_hours,actual_hours,notes
+P0-1,Plan,Read UCIe PHY spec sections for in-scope features and list them with spec references,must,,8,todo,,,Example row - replace with the project's own tasks
+P0-2,Plan,Write verification plan with feature IDs and how each feature is checked,must,P0-1,12,todo,,,
+P0-3,Plan,Agree closure criteria with supervisor (written),must,P0-2,2,todo,,,
+E-1,Environment,Testbench top with clock and reset; DUT instantiated and resets cleanly,must,P0-2,6,todo,,,
+E-2,Environment,RDI agent drives and observes state requests and data,must,E-1,12,todo,,,
+E-3,Environment,Sideband agent exchanges messages both directions,must,E-1,14,todo,,,
+E-4,Environment,Partner die model responds correctly to init,must,E-3,14,todo,,,
+E-5,Environment,Scoreboard compares data end to end,must,E-2,8,todo,,,
+E-6,Environment,Regression script runs suite and prints pass/fail and merged coverage,should,E-1,8,todo,,,
+B-1,Bring-up,Sideband init handshake passes in regression,must,E-3;E-4,8,todo,,,
+B-2,Bring-up,Link training reaches ACTIVE (happy path) in regression,must,B-1,14,todo,,,
+B-3,Bring-up,Basic data transfer smoke test passes,must,B-2;E-5,4,todo,,,
+B-4,Bring-up,Debug allowance for bring-up,must,B-2,10,todo,,,Debug is explicit work
+F-1,Features,LTSM transitions covered (state group A) with coverage bins hit,must,B-3,14,todo,,,
+F-2,Features,Lane repair single-fault tests pass and coverage bins hit,should,B-3,16,todo,,,
+F-3,Features,Speed and width negotiation and fallback tests pass,should,B-3,12,todo,,,
+F-4,Features,Error injection and recovery tests pass,should,F-1,16,todo,,,
+F-5,Features,Constrained-random full-link tests run across seeds,could,F-2;F-3,12,todo,,,
+C-1,Closure,Regression stable across seeds (no flaky tests),must,F-1,10,todo,,,
+C-2,Closure,Coverage holes analyzed; closed or waived with reasons,must,C-1,16,todo,,,
+C-3,Closure,Verification summary report written,must,C-2,10,todo,,,
+T-1,Thesis,Results capture folder updated for each closed feature,must,B-3,6,todo,,,Recurring - re-estimate as features close
+T-2,Thesis,Draft background and methodology chapters,must,P0-2,16,todo,,,
+T-3,Thesis,Draft results chapter,must,C-2,16,todo,,,
+T-4,Thesis,Supervisor review cycle 1 incorporated,must,T-3,10,todo,,,
+T-5,Thesis,Final formatting and defense slides,must,T-4;C-3,14,todo,,,
