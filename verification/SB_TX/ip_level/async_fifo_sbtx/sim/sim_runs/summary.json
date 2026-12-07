@@ -1,0 +1,24 @@
+{
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "results": [
+    {
+      "job": {
+        "test_name": "async_fifo_sbrx_data_integrity_test",
+        "seed": 105,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 100000
+      },
+      "status": "PASS",
+      "duration_sec": 247.00548290000006,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\async_fifo_sbtx\\sim\\sim_runs\\async_fifo_sbrx_data_integrity_test_seed105\\sim.log",
+      "ucdb_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\ip_level\\async_fifo_sbtx\\sim\\sim_runs\\async_fifo_sbrx_data_integrity_test_seed105\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": ""
+    }
+  ]
+}
