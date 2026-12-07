@@ -1,0 +1,1704 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_top/dut/completion_fifo
+=== Design Unit: work.FIFO_SBTX_Memory
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         8         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_top/dut/completion_fifo
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+------------------------------------IF Branch------------------------------------
+    23                                      1313     Count coming in to IF
+    23              1                        560     
+    23              2                        753     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    26                                      9319     Count coming in to IF
+    26              1                       1213     
+    31              1                       8106     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                      8106     Count coming in to IF
+    33              1                        625     
+                                            7481     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    39                                      8106     Count coming in to IF
+    39              1                        529     
+    43              1                       7577     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         2         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /tb_top/dut/completion_fifo --
+
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+----------------Focused Condition View-------------------
+Line       39 Item    1  (rd_en && ~empty)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      3         3         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_top/dut/completion_fifo --
+
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+----------------Focused Expression View-----------------
+Line       22 Item    1  (wr_ptr == rd_ptr)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       23 Item    1  (empty? 1'b0: mem[rd_ptr[0]][65])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      13        13         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_top/dut/completion_fifo --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+    22              1                       1317     
+    23              1                       1395     
+    25              1                       9319     
+    27              1                       1213     
+    28              1                       1213     
+    29              1                       1213     
+    30              1                       1213     
+    34              1                        625     
+    35              1                        625     
+    40              1                        529     
+    41              1                        529     
+    42              1                        529     
+    44              1                       7577     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        154       154         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_top/dut/completion_fifo --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+
+Total Node Count     =         77 
+Toggled Node Count   =         77 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (154 of 154 bins)
+
+=================================================================================
+=== Instance: /tb_top/dut/req_resp_fifo
+=== Design Unit: work.FIFO_SBTX_Memory
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         8         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_top/dut/req_resp_fifo
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+------------------------------------IF Branch------------------------------------
+    23                                       464     Count coming in to IF
+    23              1                        282     
+    23              2                        182     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    26                                      9319     Count coming in to IF
+    26              1                       1213     
+    31              1                       8106     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                      8106     Count coming in to IF
+    33              1                        175     
+                                            7931     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    39                                      8106     Count coming in to IF
+    39              1                        154     
+    43              1                       7952     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         2         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /tb_top/dut/req_resp_fifo --
+
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+----------------Focused Condition View-------------------
+Line       39 Item    1  (rd_en && ~empty)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      3         3         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_top/dut/req_resp_fifo --
+
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+----------------Focused Expression View-----------------
+Line       22 Item    1  (wr_ptr == rd_ptr)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       23 Item    1  (empty? 1'b0: mem[rd_ptr[0]][64])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      13        13         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_top/dut/req_resp_fifo --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+    22              1                        499     
+    23              1                        546     
+    25              1                       9319     
+    27              1                       1213     
+    28              1                       1213     
+    29              1                       1213     
+    30              1                       1213     
+    34              1                        175     
+    35              1                        175     
+    40              1                        154     
+    41              1                        154     
+    42              1                        154     
+    44              1                       7952     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        150       150         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_top/dut/req_resp_fifo --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+
+Total Node Count     =         75 
+Toggled Node Count   =         75 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (150 of 150 bins)
+
+=================================================================================
+=== Instance: /tb_top/dut/rar_messages_fifo
+=== Design Unit: work.FIFO_SBTX_Memory
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         8         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_top/dut/rar_messages_fifo
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+------------------------------------IF Branch------------------------------------
+    23                                      7524     Count coming in to IF
+    23              1                       1013     
+    23              2                       6511     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    26                                      9348     Count coming in to IF
+    26              1                       1213     
+    31              1                       8135     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                      8135     Count coming in to IF
+    33              1                       5250     
+                                            2885     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    39                                      8135     Count coming in to IF
+    39              1                       3952     
+    43              1                       4183     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         2         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /tb_top/dut/rar_messages_fifo --
+
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+----------------Focused Condition View-------------------
+Line       39 Item    1  (rd_en && ~empty)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      3         3         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_top/dut/rar_messages_fifo --
+
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+----------------Focused Expression View-----------------
+Line       22 Item    1  (wr_ptr == rd_ptr)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       23 Item    1  (empty? 1'b0: mem[rd_ptr[5:0]][66])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      13        13         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_top/dut/rar_messages_fifo --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX_Memory.sv
+    22              1                       7186     
+    23              1                       7606     
+    25              1                       9348     
+    27              1                       1213     
+    28              1                       1213     
+    29              1                       1213     
+    30              1                       1213     
+    34              1                       5250     
+    35              1                       5250     
+    40              1                       3952     
+    41              1                       3952     
+    42              1                       3952     
+    44              1                       4183     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        174       174         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_top/dut/rar_messages_fifo --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                         rd_ptr[6]           E           5                              100.00 
+                                         wr_ptr[6]           E           5                              100.00 
+
+Total Node Count     =         88 
+Toggled Node Count   =         86 
+Untoggled Node Count =          2 
+
+Toggle Coverage      =     100.00% (174 of 174 bins)
+
+=================================================================================
+=== Instance: /tb_top/dut/u_fifo_sbtx_sva
+=== Design Unit: work.FIFO_SBTX_sva
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      16        16         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_fifo_sbtx_sva/a_async_rst
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(17)
+                                                        0         41
+/tb_top/dut/u_fifo_sbtx_sva/a_dut_reset
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(33)
+                                                        0         41
+/tb_top/dut/u_fifo_sbtx_sva/a_ctrl_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(40)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_data_out_no_x_on_ack
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(47)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_valid_rd_gives_ack
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(57)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_ack_requires_valid_rd
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(64)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_underflow_no_ack
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(71)
+                                                        0         20
+/tb_top/dut/u_fifo_sbtx_sva/a_rd_data_atomicity
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(83)
+                                                        0         30
+/tb_top/dut/u_fifo_sbtx_sva/a_out_markers_mutex
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(90)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_out_rar_dm_implies_rar
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(98)
+                                                        0         25
+/tb_top/dut/u_fifo_sbtx_sva/a_out_comp_no_rar
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(105)
+                                                        0         28
+/tb_top/dut/u_fifo_sbtx_sva/a_env_ctrl_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(115)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_env_wr_markers_mutex
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(122)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_env_rar_dm_markers
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(129)
+                                                        0         26
+/tb_top/dut/u_fifo_sbtx_sva/a_env_req_resp_no_data
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(137)
+                                                        0         23
+/tb_top/dut/u_fifo_sbtx_sva/a_env_data_beat_follows_dm
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(146)
+                                                        0         30
+
+Directive Coverage:
+    Directives                      22        22         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/tb_top/dut/u_fifo_sbtx_sva/c_async_rst  FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(20)
+                                                                               578 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_dut_reset  FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(34)
+                                                                               635 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_ctrl_no_x  FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(41)
+                                                                              8060 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_data_out_no_x_on_ack 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(48)
+                                                                              4286 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_valid_rd_gives_ack 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(58)
+                                                                              4286 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_ack_requires_valid_rd 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(65)
+                                                                              4286 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_underflow_no_ack 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(72)
+                                                                               731 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_rd_data_atomicity 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(84)
+                                                                              1187 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_out_markers_mutex 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(91)
+                                                                              4286 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_out_rar_dm_implies_rar 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(99)
+                                                                               468 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_out_comp_no_rar 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(106)
+                                                                               295 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_env_ctrl_no_x 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(116)
+                                                                              8060 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_env_wr_markers_mutex 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(123)
+                                                                              6027 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_env_rar_dm_markers 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(130)
+                                                                               669 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_env_req_resp_no_data 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(138)
+                                                                               175 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_env_data_beat_follows_dm 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(147)
+                                                                              1693 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_sim_wr_rd_nonempty 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(152)
+                                                                              3386 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_underflow_attempt 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(153)
+                                                                               810 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_rd_comp_with_data 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(154)
+                                                                               193 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_rd_rar_with_data 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(155)
+                                                                               889 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_rd_rar_64b_rd 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(156)
+                                                                               468 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_mid_traffic_reset 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(157)
+                                                                               556 Covered   
+
+=================================================================================
+=== Instance: /tb_top/dut
+=== Design Unit: work.FIFO_SBTX
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        31        31         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_top/dut
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX.sv
+------------------------------------IF Branch------------------------------------
+    85                                      5584     Count coming in to IF
+    85              1                       2080     
+    87              1                        673     
+    89              1                        242     
+    91              1                       2589     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    100                                     8243     Count coming in to IF
+    100             1                       1192     
+    103             1                       5242     
+                                            1809     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    104                                     5242     Count coming in to IF
+    104             1                       1700     
+    106             1                       1821     
+                                            1721     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    115                                     3663     Count coming in to IF
+    115             1                       1455     
+    117             1                        388     
+    119             1                        176     
+    121             1                       1644     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    127                                     4984     Count coming in to IF
+    127             1                       1474     
+    133             1                       3510     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    128                                     1474     Count coming in to CASE
+    129             1                        243     
+    131             1                       1231     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    142                                     4117     Count coming in to CASE
+    143             1                        689     
+    144             1                        185     
+    145             1                       3243     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    150                                     7936     Count coming in to IF
+    150             1                       1183     
+    154             1                       4161     
+                                            2592     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    156                                     4161     Count coming in to IF
+    156             1                       1275     
+    158             1                       1414     
+                                            1472     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    175                                     5169     Count coming in to CASE
+    176             1                        529     
+    177             1                        154     
+    178             1                       4445     
+    179             1                         41     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         2         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /tb_top/dut --
+
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX.sv
+----------------Focused Condition View-------------------
+Line       154 Item    1  (rd_en && ~empty)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     18        18         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_top/dut --
+
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX.sv
+----------------Focused Expression View-----------------
+Line       95 Item    1  (wr_en && (wr_sel == SEL_COMP))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       96 Item    1  (wr_en && (wr_sel == SEL_REQ_RESP))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       97 Item    1  (wr_en && (wr_sel == SEL_RAR))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       134 Item    1  ((comp_empty && req_resp_empty) && rar_empty)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       137 Item    1  (rd_en && (rd_sel == SEL_COMP))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       138 Item    1  (rd_en && (rd_sel == SEL_REQ_RESP))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       139 Item    1  (rd_en && (rd_sel == SEL_RAR))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       166 Item    1  ((comp_rd_ack || req_resp_rd_ack) || rar_rd_ack)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      49        49         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_top/dut --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../RTL/FIFO_SBTX.sv
+    84              1                       5584     
+    86              1                       2080     
+    88              1                        673     
+    90              1                        242     
+    92              1                       2589     
+    95              1                       4520     
+    96              1                       4520     
+    97              1                       4520     
+    99              1                       8243     
+    101             1                       1192     
+    102             1                       1192     
+    105             1                       1700     
+    107             1                       1821     
+    108             1                       1821     
+    114             1                       3663     
+    116             1                       1455     
+    118             1                        388     
+    120             1                        176     
+    122             1                       1644     
+    126             1                       4984     
+    129             1                        243     
+    131             1                       1231     
+    134             1                       3510     
+    137             1                       4749     
+    138             1                       4749     
+    139             1                       4749     
+    141             1                       4117     
+    143             1                        689     
+    144             1                        185     
+    145             1                       3243     
+    149             1                       7936     
+    151             1                       1183     
+    152             1                       1183     
+    153             1                       1183     
+    155             1                       4161     
+    157             1                       1275     
+    159             1                       1414     
+    160             1                       1414     
+    166             1                       4139     
+    168             1                       5169     
+    169             1                       5169     
+    170             1                       5169     
+    171             1                       5169     
+    172             1                       5169     
+    173             1                       5169     
+    176             1                        529     
+    177             1                        154     
+    178             1                       4445     
+    179             1                         41     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        329       329         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_top/dut --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                            rd_sel               ENUM type       Value       Count 
+                                          rd_sel_q               ENUM type       Value       Count 
+                                            wr_sel               ENUM type       Value       Count 
+
+Total Node Count     =        169 
+Toggled Node Count   =        169 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (329 of 329 bins)
+
+=================================================================================
+=== Instance: /FIFO_SBTX_pkg
+=== Design Unit: work.FIFO_SBTX_pkg
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      44        44         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/FIFO_SBTX_pkg/FIFO_SBTX_rst_sequence/body/#ublk#222769959#15/immed__18
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_rst_sequence.svh(18)
+                                                        0          1
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__107
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(107)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__94
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(94)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__83
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(83)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__72
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(72)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__61
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(61)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__50
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(50)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__39
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(39)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__28
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(28)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__20
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(20)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/immed__98
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(98)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/immed__86
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(86)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/immed__58
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(58)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/immed__32
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(32)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/immed__22
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(22)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/#ublk#222769959#42/immed__46
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(46)
+                                                        0          3
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/#ublk#222769959#70/immed__74
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(74)
+                                                        0          2
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/#ublk#222769959#109/immed__112
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(112)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_header_data_atomicity_sequence/body/immed__18
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_header_data_atomicity_sequence.svh(18)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_header_data_atomicity_sequence/body/#ublk#222769959#21/immed__49
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_header_data_atomicity_sequence.svh(49)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_header_data_atomicity_sequence/body/#ublk#222769959#21/immed__38
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_header_data_atomicity_sequence.svh(38)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_header_data_atomicity_sequence/body/#ublk#222769959#21/immed__25
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_header_data_atomicity_sequence.svh(25)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_header_data_atomicity_sequence/body/#ublk#222769959#21/#ublk#222769959#59/immed__62
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_header_data_atomicity_sequence.svh(62)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/immed__19
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(19)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/#ublk#222769959#24/immed__38
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(38)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/#ublk#222769959#24/immed__27
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(27)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/#ublk#222769959#48/immed__51
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(51)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/#ublk#222769959#61/immed__64
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(64)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/#ublk#222769959#73/immed__76
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(76)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_mid_rst_sequence/body/immed__20
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_mid_rst_sequence.svh(20)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_mid_rst_sequence/body/#ublk#222769959#23/immed__40
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_mid_rst_sequence.svh(40)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_mid_rst_sequence/body/#ublk#222769959#23/#ublk#222769959#24/immed__27
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_mid_rst_sequence.svh(27)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_mid_rst_sequence/body/#ublk#222769959#23/#ublk#222769959#44/immed__47
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_mid_rst_sequence.svh(47)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sim_rd_wr_sequence/body/immed__19
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sim_rd_wr_sequence.svh(19)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sim_rd_wr_sequence/body/#ublk#222769959#24/immed__27
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sim_rd_wr_sequence.svh(27)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sim_rd_wr_sequence/body/#ublk#222769959#34/immed__37
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sim_rd_wr_sequence.svh(37)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_stress_sequence/body/immed__35
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_stress_sequence.svh(35)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_stress_sequence/body/immed__19
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_stress_sequence.svh(19)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_stress_sequence/body/#ublk#222769959#24/immed__27
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_stress_sequence.svh(27)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_underflow_sequence/body/immed__63
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_underflow_sequence.svh(63)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_underflow_sequence/body/immed__38
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_underflow_sequence.svh(38)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_underflow_sequence/body/immed__18
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_underflow_sequence.svh(18)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_underflow_sequence/body/#ublk#222769959#23/immed__26
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_underflow_sequence.svh(26)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_underflow_sequence/body/#ublk#222769959#48/immed__51
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_underflow_sequence.svh(51)
+                                                        0          5
+
+Covergroup Coverage:
+    Covergroups                      4        na        na   100.00%
+        Coverpoints/Crosses         14        na        na        na
+            Covergroup Bins         58        58         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /FIFO_SBTX_pkg/FIFO_SBTX_subscriber/cg_fifo_reset 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rst_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rst_active                                    635          1          -    Covered              
+        bin rst_deasserted                               8060          1          -    Covered              
+    Coverpoint cp_rst_phase                           100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rst_in_idle                                    49          1          -    Covered              
+        bin rst_in_active_rd                               97          1          -    Covered              
+        bin rst_in_active_wr                              139          1          -    Covered              
+        bin rst_in_simultaneous_wr_rd                     350          1          -    Covered              
+ Covergroup instance \/FIFO_SBTX_pkg::FIFO_SBTX_subscriber::cg_fifo_reset  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rst_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rst_active                                    635          1          -    Covered              
+        bin rst_deasserted                               8060          1          -    Covered              
+    Coverpoint cp_rst_phase                           100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rst_in_idle                                    49          1          -    Covered              
+        bin rst_in_active_rd                               97          1          -    Covered              
+        bin rst_in_active_wr                              139          1          -    Covered              
+        bin rst_in_simultaneous_wr_rd                     350          1          -    Covered              
+ TYPE /FIFO_SBTX_pkg/FIFO_SBTX_subscriber/cg_fifo_data_path 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_push_pop                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_simultaneous_rw                     100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_underflow                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/FIFO_SBTX_pkg::FIFO_SBTX_subscriber::cg_fifo_data_path  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_push_pop                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin single_push                                  2059          1          -    Covered              
+        bin single_pop                                   1475          1          -    Covered              
+        bin burst_push                                    649          1          -    Covered              
+        bin burst_pop                                     495          1          -    Covered              
+    Coverpoint cp_simultaneous_rw                     100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin simultaneous_wr_rd                           3386          1          -    Covered              
+    Coverpoint cp_underflow                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin underflow_attempt                             778          1          -    Covered              
+ TYPE /FIFO_SBTX_pkg/FIFO_SBTX_subscriber/cg_fifo_control 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     5          5          -                      
+    missing/total bins:                                     0          5          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_priority_arb                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_atomicity                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_data_marker                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/FIFO_SBTX_pkg::FIFO_SBTX_subscriber::cg_fifo_control  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     5          5          -                      
+    missing/total bins:                                     0          5          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_priority_arb                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_pri_queued                               2381          1          -    Covered              
+        bin mixed_priority_burst                          187          1          -    Covered              
+    Coverpoint cp_atomicity                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin header_data_pair                             1750          1          -    Covered              
+    Coverpoint cp_data_marker                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin comp_with_data                                193          1          -    Covered              
+        bin reg_acc_with_data                             889          1          -    Covered              
+ TYPE /FIFO_SBTX_pkg/FIFO_SBTX_subscriber/cg_fifo_pkt_format 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    41         41          -                      
+    missing/total bins:                                     0         41          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_opcode                              100.00%        100          -    Covered              
+        covered/total bins:                                13         13          -                      
+        missing/total bins:                                 0         13          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin mem_rd_32b                                    337          1          -    Covered              
+        bin cfg_rd_32b                                    315          1          -    Covered              
+        bin mem_rd_64b                                    387          1          -    Covered              
+        bin cfg_rd_64b                                    420          1          -    Covered              
+        bin mem_wr_32b                                    368          1          -    Covered              
+        bin cfg_wr_32b                                    357          1          -    Covered              
+        bin mem_wr_64b                                    358          1          -    Covered              
+        bin cfg_wr_64b                                    440          1          -    Covered              
+        bin cmpl_no_data                                  198          1          -    Covered              
+        bin cmpl_32b_data                                 221          1          -    Covered              
+        bin cmpl_64b_data                                 198          1          -    Covered              
+        bin msg_no_data                                   543          1          -    Covered              
+        bin msg_64b_data                                  395          1          -    Covered              
+    Coverpoint cp_opcode_markers                      100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rar_32b_rd_m                                  499          1          -    Covered              
+        bin rar_64b_rd_m                                  655          1          -    Covered              
+        bin rar_wr_m                                     1228          1          -    Covered              
+        bin comp_no_data_m                                129          1          -    Covered              
+        bin comp_data_m                                   259          1          -    Covered              
+        bin msg_req_resp_m                                175          1          -    Covered              
+        bin msg_data_m                                    326          1          -    Covered              
+        bin msg_other_m                                  2713          1          -    Covered              
+    Coverpoint cp_msgcode_type                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin req_resp_codes                                183          1          -    Covered              
+        bin non_req_resp_codes                              3          1          -    Covered              
+    Coverpoint cp_msg_markers                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin msg_req_resp_m                                175          1          -    Covered              
+        bin msg_other_m                                   368          1          -    Covered              
+    Cross cx_opcode_x_markers                         100.00%        100          -    Covered              
+        covered/total bins:                                14         14          -                      
+        missing/total bins:                                 0         14          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <mem_wr_32b,rar_wr_m>                     295          1          -    Covered              
+            bin <msg_64b_data,msg_data_m>                 326          1          -    Covered              
+            bin <cmpl_64b_data,comp_data_m>               128          1          -    Covered              
+            bin <cmpl_32b_data,comp_data_m>               131          1          -    Covered              
+            bin <cfg_wr_64b,rar_wr_m>                     368          1          -    Covered              
+            bin <cfg_wr_32b,rar_wr_m>                     282          1          -    Covered              
+            bin <mem_wr_64b,rar_wr_m>                     283          1          -    Covered              
+            bin <mem_rd_64b,rar_64b_rd_m>                 309          1          -    Covered              
+            bin <mem_rd_32b,rar_32b_rd_m>                 259          1          -    Covered              
+            bin <cfg_rd_32b,rar_32b_rd_m>                 240          1          -    Covered              
+            bin <msg_no_data,msg_other_m>                 368          1          -    Covered              
+            bin <msg_no_data,msg_req_resp_m>              175          1          -    Covered              
+            bin <cmpl_no_data,comp_no_data_m>             129          1          -    Covered              
+            bin <cfg_rd_64b,rar_64b_rd_m>                 346          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin invalid_msg_nd                       0                     -    ZERO                 
+            ignore_bin invalid_msg_d                       69                     -    Occurred             
+            ignore_bin invalid_cmp_d                      160                     -    Occurred             
+            ignore_bin invalid_cmp_nd                      69                     -    Occurred             
+            ignore_bin invalid_rar_wr                     295                     -    Occurred             
+            ignore_bin invalid_rar_64b_rd                 152                     -    Occurred             
+            ignore_bin invalid_rar_32b_rd                 153                     -    Occurred             
+    Cross cx_msgcode_x_markers                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <non_req_resp_codes,msg_other_m>            3          1          -    Covered              
+            bin <req_resp_codes,msg_req_resp_m>           175          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin invalid_non_rr                       0                     -    ZERO                 
+            ignore_bin invalid_rr                           8                     -    Occurred             
+ Covergroup instance \/FIFO_SBTX_pkg::FIFO_SBTX_subscriber::cg_fifo_pkt_format  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    41         41          -                      
+    missing/total bins:                                     0         41          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_opcode                              100.00%        100          -    Covered              
+        covered/total bins:                                13         13          -                      
+        missing/total bins:                                 0         13          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin mem_rd_32b                                    337          1          -    Covered              
+        bin cfg_rd_32b                                    315          1          -    Covered              
+        bin mem_rd_64b                                    387          1          -    Covered              
+        bin cfg_rd_64b                                    420          1          -    Covered              
+        bin mem_wr_32b                                    368          1          -    Covered              
+        bin cfg_wr_32b                                    357          1          -    Covered              
+        bin mem_wr_64b                                    358          1          -    Covered              
+        bin cfg_wr_64b                                    440          1          -    Covered              
+        bin cmpl_no_data                                  198          1          -    Covered              
+        bin cmpl_32b_data                                 221          1          -    Covered              
+        bin cmpl_64b_data                                 198          1          -    Covered              
+        bin msg_no_data                                   543          1          -    Covered              
+        bin msg_64b_data                                  395          1          -    Covered              
+    Coverpoint cp_opcode_markers                      100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rar_32b_rd_m                                  499          1          -    Covered              
+        bin rar_64b_rd_m                                  655          1          -    Covered              
+        bin rar_wr_m                                     1228          1          -    Covered              
+        bin comp_no_data_m                                129          1          -    Covered              
+        bin comp_data_m                                   259          1          -    Covered              
+        bin msg_req_resp_m                                175          1          -    Covered              
+        bin msg_data_m                                    326          1          -    Covered              
+        bin msg_other_m                                  2713          1          -    Covered              
+    Coverpoint cp_msgcode_type                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin req_resp_codes                                183          1          -    Covered              
+        bin non_req_resp_codes                              3          1          -    Covered              
+    Coverpoint cp_msg_markers                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin msg_req_resp_m                                175          1          -    Covered              
+        bin msg_other_m                                   368          1          -    Covered              
+    Cross cx_opcode_x_markers                         100.00%        100          -    Covered              
+        covered/total bins:                                14         14          -                      
+        missing/total bins:                                 0         14          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <mem_wr_32b,rar_wr_m>                     295          1          -    Covered              
+            bin <msg_64b_data,msg_data_m>                 326          1          -    Covered              
+            bin <cmpl_64b_data,comp_data_m>               128          1          -    Covered              
+            bin <cmpl_32b_data,comp_data_m>               131          1          -    Covered              
+            bin <cfg_wr_64b,rar_wr_m>                     368          1          -    Covered              
+            bin <cfg_wr_32b,rar_wr_m>                     282          1          -    Covered              
+            bin <mem_wr_64b,rar_wr_m>                     283          1          -    Covered              
+            bin <mem_rd_64b,rar_64b_rd_m>                 309          1          -    Covered              
+            bin <mem_rd_32b,rar_32b_rd_m>                 259          1          -    Covered              
+            bin <cfg_rd_32b,rar_32b_rd_m>                 240          1          -    Covered              
+            bin <msg_no_data,msg_other_m>                 368          1          -    Covered              
+            bin <msg_no_data,msg_req_resp_m>              175          1          -    Covered              
+            bin <cmpl_no_data,comp_no_data_m>             129          1          -    Covered              
+            bin <cfg_rd_64b,rar_64b_rd_m>                 346          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin invalid_msg_nd                       0                     -    ZERO                 
+            ignore_bin invalid_msg_d                       69                     -    Occurred             
+            ignore_bin invalid_cmp_d                      160                     -    Occurred             
+            ignore_bin invalid_cmp_nd                      69                     -    Occurred             
+            ignore_bin invalid_rar_wr                     295                     -    Occurred             
+            ignore_bin invalid_rar_64b_rd                 152                     -    Occurred             
+            ignore_bin invalid_rar_32b_rd                 153                     -    Occurred             
+    Cross cx_msgcode_x_markers                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <non_req_resp_codes,msg_other_m>            3          1          -    Covered              
+            bin <req_resp_codes,msg_req_resp_m>           175          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin invalid_non_rr                       0                     -    ZERO                 
+            ignore_bin invalid_rr                           8                     -    Occurred             
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /FIFO_SBTX_pkg/FIFO_SBTX_subscriber/cg_fifo_reset 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rst_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rst_active                                    635          1          -    Covered              
+        bin rst_deasserted                               8060          1          -    Covered              
+    Coverpoint cp_rst_phase                           100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rst_in_idle                                    49          1          -    Covered              
+        bin rst_in_active_rd                               97          1          -    Covered              
+        bin rst_in_active_wr                              139          1          -    Covered              
+        bin rst_in_simultaneous_wr_rd                     350          1          -    Covered              
+ Covergroup instance \/FIFO_SBTX_pkg::FIFO_SBTX_subscriber::cg_fifo_reset  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rst_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rst_active                                    635          1          -    Covered              
+        bin rst_deasserted                               8060          1          -    Covered              
+    Coverpoint cp_rst_phase                           100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rst_in_idle                                    49          1          -    Covered              
+        bin rst_in_active_rd                               97          1          -    Covered              
+        bin rst_in_active_wr                              139          1          -    Covered              
+        bin rst_in_simultaneous_wr_rd                     350          1          -    Covered              
+ TYPE /FIFO_SBTX_pkg/FIFO_SBTX_subscriber/cg_fifo_data_path 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_push_pop                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_simultaneous_rw                     100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_underflow                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/FIFO_SBTX_pkg::FIFO_SBTX_subscriber::cg_fifo_data_path  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_push_pop                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin single_push                                  2059          1          -    Covered              
+        bin single_pop                                   1475          1          -    Covered              
+        bin burst_push                                    649          1          -    Covered              
+        bin burst_pop                                     495          1          -    Covered              
+    Coverpoint cp_simultaneous_rw                     100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin simultaneous_wr_rd                           3386          1          -    Covered              
+    Coverpoint cp_underflow                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin underflow_attempt                             778          1          -    Covered              
+ TYPE /FIFO_SBTX_pkg/FIFO_SBTX_subscriber/cg_fifo_control 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     5          5          -                      
+    missing/total bins:                                     0          5          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_priority_arb                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_atomicity                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_data_marker                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/FIFO_SBTX_pkg::FIFO_SBTX_subscriber::cg_fifo_control  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     5          5          -                      
+    missing/total bins:                                     0          5          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_priority_arb                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_pri_queued                               2381          1          -    Covered              
+        bin mixed_priority_burst                          187          1          -    Covered              
+    Coverpoint cp_atomicity                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin header_data_pair                             1750          1          -    Covered              
+    Coverpoint cp_data_marker                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin comp_with_data                                193          1          -    Covered              
+        bin reg_acc_with_data                             889          1          -    Covered              
+ TYPE /FIFO_SBTX_pkg/FIFO_SBTX_subscriber/cg_fifo_pkt_format 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    41         41          -                      
+    missing/total bins:                                     0         41          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_opcode                              100.00%        100          -    Covered              
+        covered/total bins:                                13         13          -                      
+        missing/total bins:                                 0         13          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin mem_rd_32b                                    337          1          -    Covered              
+        bin cfg_rd_32b                                    315          1          -    Covered              
+        bin mem_rd_64b                                    387          1          -    Covered              
+        bin cfg_rd_64b                                    420          1          -    Covered              
+        bin mem_wr_32b                                    368          1          -    Covered              
+        bin cfg_wr_32b                                    357          1          -    Covered              
+        bin mem_wr_64b                                    358          1          -    Covered              
+        bin cfg_wr_64b                                    440          1          -    Covered              
+        bin cmpl_no_data                                  198          1          -    Covered              
+        bin cmpl_32b_data                                 221          1          -    Covered              
+        bin cmpl_64b_data                                 198          1          -    Covered              
+        bin msg_no_data                                   543          1          -    Covered              
+        bin msg_64b_data                                  395          1          -    Covered              
+    Coverpoint cp_opcode_markers                      100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rar_32b_rd_m                                  499          1          -    Covered              
+        bin rar_64b_rd_m                                  655          1          -    Covered              
+        bin rar_wr_m                                     1228          1          -    Covered              
+        bin comp_no_data_m                                129          1          -    Covered              
+        bin comp_data_m                                   259          1          -    Covered              
+        bin msg_req_resp_m                                175          1          -    Covered              
+        bin msg_data_m                                    326          1          -    Covered              
+        bin msg_other_m                                  2713          1          -    Covered              
+    Coverpoint cp_msgcode_type                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin req_resp_codes                                183          1          -    Covered              
+        bin non_req_resp_codes                              3          1          -    Covered              
+    Coverpoint cp_msg_markers                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin msg_req_resp_m                                175          1          -    Covered              
+        bin msg_other_m                                   368          1          -    Covered              
+    Cross cx_opcode_x_markers                         100.00%        100          -    Covered              
+        covered/total bins:                                14         14          -                      
+        missing/total bins:                                 0         14          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <mem_wr_32b,rar_wr_m>                     295          1          -    Covered              
+            bin <msg_64b_data,msg_data_m>                 326          1          -    Covered              
+            bin <cmpl_64b_data,comp_data_m>               128          1          -    Covered              
+            bin <cmpl_32b_data,comp_data_m>               131          1          -    Covered              
+            bin <cfg_wr_64b,rar_wr_m>                     368          1          -    Covered              
+            bin <cfg_wr_32b,rar_wr_m>                     282          1          -    Covered              
+            bin <mem_wr_64b,rar_wr_m>                     283          1          -    Covered              
+            bin <mem_rd_64b,rar_64b_rd_m>                 309          1          -    Covered              
+            bin <mem_rd_32b,rar_32b_rd_m>                 259          1          -    Covered              
+            bin <cfg_rd_32b,rar_32b_rd_m>                 240          1          -    Covered              
+            bin <msg_no_data,msg_other_m>                 368          1          -    Covered              
+            bin <msg_no_data,msg_req_resp_m>              175          1          -    Covered              
+            bin <cmpl_no_data,comp_no_data_m>             129          1          -    Covered              
+            bin <cfg_rd_64b,rar_64b_rd_m>                 346          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin invalid_msg_nd                       0                     -    ZERO                 
+            ignore_bin invalid_msg_d                       69                     -    Occurred             
+            ignore_bin invalid_cmp_d                      160                     -    Occurred             
+            ignore_bin invalid_cmp_nd                      69                     -    Occurred             
+            ignore_bin invalid_rar_wr                     295                     -    Occurred             
+            ignore_bin invalid_rar_64b_rd                 152                     -    Occurred             
+            ignore_bin invalid_rar_32b_rd                 153                     -    Occurred             
+    Cross cx_msgcode_x_markers                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <non_req_resp_codes,msg_other_m>            3          1          -    Covered              
+            bin <req_resp_codes,msg_req_resp_m>           175          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin invalid_non_rr                       0                     -    ZERO                 
+            ignore_bin invalid_rr                           8                     -    Occurred             
+ Covergroup instance \/FIFO_SBTX_pkg::FIFO_SBTX_subscriber::cg_fifo_pkt_format  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    41         41          -                      
+    missing/total bins:                                     0         41          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_opcode                              100.00%        100          -    Covered              
+        covered/total bins:                                13         13          -                      
+        missing/total bins:                                 0         13          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin mem_rd_32b                                    337          1          -    Covered              
+        bin cfg_rd_32b                                    315          1          -    Covered              
+        bin mem_rd_64b                                    387          1          -    Covered              
+        bin cfg_rd_64b                                    420          1          -    Covered              
+        bin mem_wr_32b                                    368          1          -    Covered              
+        bin cfg_wr_32b                                    357          1          -    Covered              
+        bin mem_wr_64b                                    358          1          -    Covered              
+        bin cfg_wr_64b                                    440          1          -    Covered              
+        bin cmpl_no_data                                  198          1          -    Covered              
+        bin cmpl_32b_data                                 221          1          -    Covered              
+        bin cmpl_64b_data                                 198          1          -    Covered              
+        bin msg_no_data                                   543          1          -    Covered              
+        bin msg_64b_data                                  395          1          -    Covered              
+    Coverpoint cp_opcode_markers                      100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rar_32b_rd_m                                  499          1          -    Covered              
+        bin rar_64b_rd_m                                  655          1          -    Covered              
+        bin rar_wr_m                                     1228          1          -    Covered              
+        bin comp_no_data_m                                129          1          -    Covered              
+        bin comp_data_m                                   259          1          -    Covered              
+        bin msg_req_resp_m                                175          1          -    Covered              
+        bin msg_data_m                                    326          1          -    Covered              
+        bin msg_other_m                                  2713          1          -    Covered              
+    Coverpoint cp_msgcode_type                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin req_resp_codes                                183          1          -    Covered              
+        bin non_req_resp_codes                              3          1          -    Covered              
+    Coverpoint cp_msg_markers                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin msg_req_resp_m                                175          1          -    Covered              
+        bin msg_other_m                                   368          1          -    Covered              
+    Cross cx_opcode_x_markers                         100.00%        100          -    Covered              
+        covered/total bins:                                14         14          -                      
+        missing/total bins:                                 0         14          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <mem_wr_32b,rar_wr_m>                     295          1          -    Covered              
+            bin <msg_64b_data,msg_data_m>                 326          1          -    Covered              
+            bin <cmpl_64b_data,comp_data_m>               128          1          -    Covered              
+            bin <cmpl_32b_data,comp_data_m>               131          1          -    Covered              
+            bin <cfg_wr_64b,rar_wr_m>                     368          1          -    Covered              
+            bin <cfg_wr_32b,rar_wr_m>                     282          1          -    Covered              
+            bin <mem_wr_64b,rar_wr_m>                     283          1          -    Covered              
+            bin <mem_rd_64b,rar_64b_rd_m>                 309          1          -    Covered              
+            bin <mem_rd_32b,rar_32b_rd_m>                 259          1          -    Covered              
+            bin <cfg_rd_32b,rar_32b_rd_m>                 240          1          -    Covered              
+            bin <msg_no_data,msg_other_m>                 368          1          -    Covered              
+            bin <msg_no_data,msg_req_resp_m>              175          1          -    Covered              
+            bin <cmpl_no_data,comp_no_data_m>             129          1          -    Covered              
+            bin <cfg_rd_64b,rar_64b_rd_m>                 346          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin invalid_msg_nd                       0                     -    ZERO                 
+            ignore_bin invalid_msg_d                       69                     -    Occurred             
+            ignore_bin invalid_cmp_d                      160                     -    Occurred             
+            ignore_bin invalid_cmp_nd                      69                     -    Occurred             
+            ignore_bin invalid_rar_wr                     295                     -    Occurred             
+            ignore_bin invalid_rar_64b_rd                 152                     -    Occurred             
+            ignore_bin invalid_rar_32b_rd                 153                     -    Occurred             
+    Cross cx_msgcode_x_markers                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <non_req_resp_codes,msg_other_m>            3          1          -    Covered              
+            bin <req_resp_codes,msg_req_resp_m>           175          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin invalid_non_rr                       0                     -    ZERO                 
+            ignore_bin invalid_rr                           8                     -    Occurred             
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 4
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/tb_top/dut/u_fifo_sbtx_sva/c_async_rst  FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(20)
+                                                                               578 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_dut_reset  FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(34)
+                                                                               635 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_ctrl_no_x  FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(41)
+                                                                              8060 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_data_out_no_x_on_ack 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(48)
+                                                                              4286 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_valid_rd_gives_ack 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(58)
+                                                                              4286 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_ack_requires_valid_rd 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(65)
+                                                                              4286 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_underflow_no_ack 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(72)
+                                                                               731 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_rd_data_atomicity 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(84)
+                                                                              1187 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_out_markers_mutex 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(91)
+                                                                              4286 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_out_rar_dm_implies_rar 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(99)
+                                                                               468 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_out_comp_no_rar 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(106)
+                                                                               295 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_env_ctrl_no_x 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(116)
+                                                                              8060 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_env_wr_markers_mutex 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(123)
+                                                                              6027 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_env_rar_dm_markers 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(130)
+                                                                               669 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_env_req_resp_no_data 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(138)
+                                                                               175 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_env_data_beat_follows_dm 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(147)
+                                                                              1693 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_sim_wr_rd_nonempty 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(152)
+                                                                              3386 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_underflow_attempt 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(153)
+                                                                               810 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_rd_comp_with_data 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(154)
+                                                                               193 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_rd_rar_with_data 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(155)
+                                                                               889 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_rd_rar_64b_rd 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(156)
+                                                                               468 Covered   
+/tb_top/dut/u_fifo_sbtx_sva/c_mid_traffic_reset 
+                                         FIFO_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(157)
+                                                                               556 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 22
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_fifo_sbtx_sva/a_async_rst
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(17)
+                                                        0         41
+/tb_top/dut/u_fifo_sbtx_sva/a_dut_reset
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(33)
+                                                        0         41
+/tb_top/dut/u_fifo_sbtx_sva/a_ctrl_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(40)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_data_out_no_x_on_ack
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(47)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_valid_rd_gives_ack
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(57)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_ack_requires_valid_rd
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(64)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_underflow_no_ack
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(71)
+                                                        0         20
+/tb_top/dut/u_fifo_sbtx_sva/a_rd_data_atomicity
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(83)
+                                                        0         30
+/tb_top/dut/u_fifo_sbtx_sva/a_out_markers_mutex
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(90)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_out_rar_dm_implies_rar
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(98)
+                                                        0         25
+/tb_top/dut/u_fifo_sbtx_sva/a_out_comp_no_rar
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(105)
+                                                        0         28
+/tb_top/dut/u_fifo_sbtx_sva/a_env_ctrl_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(115)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_env_wr_markers_mutex
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(122)
+                                                        0         40
+/tb_top/dut/u_fifo_sbtx_sva/a_env_rar_dm_markers
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(129)
+                                                        0         26
+/tb_top/dut/u_fifo_sbtx_sva/a_env_req_resp_no_data
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(137)
+                                                        0         23
+/tb_top/dut/u_fifo_sbtx_sva/a_env_data_beat_follows_dm
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/../tb/SVA.sv(146)
+                                                        0         30
+/FIFO_SBTX_pkg/FIFO_SBTX_rst_sequence/body/#ublk#222769959#15/immed__18
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_rst_sequence.svh(18)
+                                                        0          1
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__107
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(107)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__94
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(94)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__83
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(83)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__72
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(72)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__61
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(61)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__50
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(50)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__39
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(39)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__28
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(28)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sanity_sequence/body/immed__20
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sanity_sequence.svh(20)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/immed__98
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(98)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/immed__86
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(86)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/immed__58
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(58)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/immed__32
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(32)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/immed__22
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(22)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/#ublk#222769959#42/immed__46
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(46)
+                                                        0          3
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/#ublk#222769959#70/immed__74
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(74)
+                                                        0          2
+/FIFO_SBTX_pkg/FIFO_SBTX_priority_sequence/body/#ublk#222769959#109/immed__112
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_priority_sequence.svh(112)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_header_data_atomicity_sequence/body/immed__18
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_header_data_atomicity_sequence.svh(18)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_header_data_atomicity_sequence/body/#ublk#222769959#21/immed__49
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_header_data_atomicity_sequence.svh(49)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_header_data_atomicity_sequence/body/#ublk#222769959#21/immed__38
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_header_data_atomicity_sequence.svh(38)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_header_data_atomicity_sequence/body/#ublk#222769959#21/immed__25
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_header_data_atomicity_sequence.svh(25)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_header_data_atomicity_sequence/body/#ublk#222769959#21/#ublk#222769959#59/immed__62
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_header_data_atomicity_sequence.svh(62)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/immed__19
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(19)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/#ublk#222769959#24/immed__38
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(38)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/#ublk#222769959#24/immed__27
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(27)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/#ublk#222769959#48/immed__51
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(51)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/#ublk#222769959#61/immed__64
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(64)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_data_marker_sequence/body/#ublk#222769959#73/immed__76
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_data_marker_sequence.svh(76)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_mid_rst_sequence/body/immed__20
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_mid_rst_sequence.svh(20)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_mid_rst_sequence/body/#ublk#222769959#23/immed__40
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_mid_rst_sequence.svh(40)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_mid_rst_sequence/body/#ublk#222769959#23/#ublk#222769959#24/immed__27
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_mid_rst_sequence.svh(27)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_mid_rst_sequence/body/#ublk#222769959#23/#ublk#222769959#44/immed__47
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_mid_rst_sequence.svh(47)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sim_rd_wr_sequence/body/immed__19
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sim_rd_wr_sequence.svh(19)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sim_rd_wr_sequence/body/#ublk#222769959#24/immed__27
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sim_rd_wr_sequence.svh(27)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_sim_rd_wr_sequence/body/#ublk#222769959#34/immed__37
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_sim_rd_wr_sequence.svh(37)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_stress_sequence/body/immed__35
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_stress_sequence.svh(35)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_stress_sequence/body/immed__19
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_stress_sequence.svh(19)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_stress_sequence/body/#ublk#222769959#24/immed__27
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_stress_sequence.svh(27)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_underflow_sequence/body/immed__63
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_underflow_sequence.svh(63)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_underflow_sequence/body/immed__38
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_underflow_sequence.svh(38)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_underflow_sequence/body/immed__18
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_underflow_sequence.svh(18)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_underflow_sequence/body/#ublk#222769959#23/immed__26
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_underflow_sequence.svh(26)
+                                                        0          5
+/FIFO_SBTX_pkg/FIFO_SBTX_underflow_sequence/body/#ublk#222769959#48/immed__51
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/FIFO_SBTX/sim/..//sequences/FIFO_SBTX_underflow_sequence.svh(51)
+                                                        0          5
+
+Total Coverage By Instance (filtered view): 100.00%
+

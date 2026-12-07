@@ -3,7 +3,7 @@ module tb_top();
   import uvm_pkg::*;
   `include "uvm_macros.svh"
 
-  import fifo_sbtx_pkg::*;
+  import FIFO_SBTX_pkg::*;
 
   bit clk;
 
@@ -16,38 +16,40 @@ module tb_top();
   end
 
   // Interface instantiation
-  fifo_sbtx_if #(.FIFO_WIDTH(FIFO_WIDTH), .FIFO_DEPTH(FIFO_DEPTH))
-      fifo_sbtx_if_inst (.clk(clk));
+  FIFO_SBTX_if #(.FIFO_WIDTH(FIFO_WIDTH), .FIFO_DEPTH(FIFO_DEPTH))
+      FIFO_SBTX_if_inst (.clk(clk));
 
   // DUT instantiation
   FIFO_SBTX #(
-    .FIFO_WIDTH(FIFO_WIDTH),
-    .FIFO_DEPTH(FIFO_DEPTH)
+    .FIFO_WIDTH(FIFO_WIDTH)
+    // ,.FIFO_DEPTH(FIFO_DEPTH)
   ) dut (
     .clk(clk),
-    .rst_n(fifo_sbtx_if_inst.rst_n),
-    .wr_en(fifo_sbtx_if_inst.wr_en),
-    .rd_en(fifo_sbtx_if_inst.rd_en),
-    .UIE(fifo_sbtx_if_inst.UIE),
-    .data_in(fifo_sbtx_if_inst.data_in),
-    .Data_Marker(fifo_sbtx_if_inst.Data_Marker),
-    .Reg_Acc_Marker(fifo_sbtx_if_inst.Reg_Acc_Marker),
-    .Reg_Acc_Data_Marker(fifo_sbtx_if_inst.Reg_Acc_Data_Marker),
-    .Comp_Marker(fifo_sbtx_if_inst.Comp_Marker),
-    .Req_Resp_Marker(fifo_sbtx_if_inst.Req_Resp_Marker),
-    .data_out(fifo_sbtx_if_inst.data_out),
-    .Data_Marker_Out(fifo_sbtx_if_inst.Data_Marker_Out),
-    .Reg_Acc_Marker_Out(fifo_sbtx_if_inst.Reg_Acc_Marker_Out),
-    .Reg_Acc_Data_Marker_Out(fifo_sbtx_if_inst.Reg_Acc_Data_Marker_Out),
-    .Comp_Marker_Out(fifo_sbtx_if_inst.Comp_Marker_Out),
-    .empty(fifo_sbtx_if_inst.empty),
-    .rd_ack(fifo_sbtx_if_inst.rd_ack)
+    .rst_n(FIFO_SBTX_if_inst.rst_n),
+    .wr_en(FIFO_SBTX_if_inst.wr_en),
+    .rd_en(FIFO_SBTX_if_inst.rd_en),
+    .data_in(FIFO_SBTX_if_inst.data_in),
+    .Data_Marker(FIFO_SBTX_if_inst.data_marker),
+    .Reg_Acc_Marker(FIFO_SBTX_if_inst.reg_acc_marker),
+    .Reg_Acc_Data_Marker(FIFO_SBTX_if_inst.reg_acc_data_marker),
+    .Comp_Marker(FIFO_SBTX_if_inst.comp_marker),
+    .Req_Resp_Marker(FIFO_SBTX_if_inst.req_resp_marker),
+    .data_out(FIFO_SBTX_if_inst.data_out),
+    .Data_Marker_Out(FIFO_SBTX_if_inst.data_marker_out),
+    .Reg_Acc_Marker_Out(FIFO_SBTX_if_inst.reg_acc_marker_out),
+    .Reg_Acc_Data_Marker_Out(FIFO_SBTX_if_inst.reg_acc_data_marker_out),
+    .Comp_Marker_Out(FIFO_SBTX_if_inst.comp_marker_out),
+    .empty(FIFO_SBTX_if_inst.empty),
+    .rd_ack(FIFO_SBTX_if_inst.rd_ack)
   );
 
   // Config DB & test start
   initial begin
-    uvm_config_db#(virtual fifo_sbtx_if#(FIFO_WIDTH, FIFO_DEPTH))::set(
-        null, "uvm_test_top", "FIFO_SBTX_VIF", fifo_sbtx_if_inst);
+    uvm_config_db#(virtual FIFO_SBTX_if#(FIFO_WIDTH, FIFO_DEPTH))::set(
+        null, "uvm_test_top", "FIFO_SBTX_VIF", FIFO_SBTX_if_inst);
     run_test();
   end
+
+  // SVA checker
+  bind FIFO_SBTX FIFO_SBTX_sva u_fifo_sbtx_sva (.vif(tb_top.FIFO_SBTX_if_inst));
 endmodule

@@ -1,25 +1,25 @@
 `ifndef FIFO_SBTX_DRIVER_SVH
 `define FIFO_SBTX_DRIVER_SVH
 
-// fifo_sbtx_driver.svh
-// Driver for the fifo_sbtx sub-environment.
-// Drives stimulus on the fifo_sbtx virtual interface using fifo_sbtx_sequence_item.
+// FIFO_SBTX_driver.svh
+// Driver for the FIFO_SBTX sub-environment.
+// Drives stimulus on the FIFO_SBTX virtual interface using FIFO_SBTX_sequence_item.
 
-class fifo_sbtx_driver extends uvm_driver #(fifo_sbtx_sequence_item);
-  `uvm_component_utils(fifo_sbtx_driver)
+class FIFO_SBTX_driver extends uvm_driver #(FIFO_SBTX_sequence_item);
+  `uvm_component_utils(FIFO_SBTX_driver)
 
-  fifo_sbtx_sequence_item seq_item;
-  fifo_sbtx_drv_mon_cfg_obj cfg;
+  FIFO_SBTX_sequence_item seq_item;
+  FIFO_SBTX_drv_mon_cfg_obj cfg;
 
-  function new(string name = "fifo_sbtx_driver", uvm_component parent = null);
+  function new(string name = "FIFO_SBTX_driver", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-    if (!uvm_config_db #(fifo_sbtx_drv_mon_cfg_obj)::get(this, "", "cfg", cfg))
-      `uvm_fatal("FIFO_SBTX_DRV", "fifo_sbtx_drv_mon_cfg_obj not found in config_db for fifo_sbtx_driver")
-    seq_item = fifo_sbtx_sequence_item::type_id::create("seq_item");
+    if (!uvm_config_db #(FIFO_SBTX_drv_mon_cfg_obj)::get(this, "", "cfg", cfg))
+      `uvm_fatal("FIFO_SBTX_DRV", "FIFO_SBTX_drv_mon_cfg_obj not found in config_db for FIFO_SBTX_driver")
+    seq_item = FIFO_SBTX_sequence_item::type_id::create("seq_item");
   endfunction
 
   function void connect_phase(uvm_phase phase);
@@ -31,17 +31,16 @@ class fifo_sbtx_driver extends uvm_driver #(fifo_sbtx_sequence_item);
     forever begin
       seq_item_port.get_next_item(seq_item);
 
-      @(cfg.fifo_sbtx_vif.drv_cb);
-      cfg.fifo_sbtx_vif.drv_cb.rst_n <= seq_item.rst_n;
-      cfg.fifo_sbtx_vif.drv_cb.wr_en <= seq_item.wr_en;
-      cfg.fifo_sbtx_vif.drv_cb.rd_en <= seq_item.rd_en;
-      cfg.fifo_sbtx_vif.drv_cb.UIE <= seq_item.UIE;
-      cfg.fifo_sbtx_vif.drv_cb.data_in <= seq_item.data_in;
-      cfg.fifo_sbtx_vif.drv_cb.Data_Marker <= seq_item.Data_Marker;
-      cfg.fifo_sbtx_vif.drv_cb.Reg_Acc_Marker <= seq_item.Reg_Acc_Marker;
-      cfg.fifo_sbtx_vif.drv_cb.Reg_Acc_Data_Marker <= seq_item.Reg_Acc_Data_Marker;
-      cfg.fifo_sbtx_vif.drv_cb.Comp_Marker <= seq_item.Comp_Marker;
-      cfg.fifo_sbtx_vif.drv_cb.Req_Resp_Marker <= seq_item.Req_Resp_Marker;
+      @(cfg.FIFO_SBTX_vif.drv_cb);
+      cfg.FIFO_SBTX_vif.drv_cb.rst_n <= seq_item.rst_n;
+      cfg.FIFO_SBTX_vif.drv_cb.wr_en <= seq_item.wr_en;
+      cfg.FIFO_SBTX_vif.drv_cb.rd_en <= seq_item.rd_en;
+      cfg.FIFO_SBTX_vif.drv_cb.data_in <= seq_item.data_in;
+      cfg.FIFO_SBTX_vif.drv_cb.data_marker <= seq_item.data_marker;
+      cfg.FIFO_SBTX_vif.drv_cb.reg_acc_marker <= seq_item.reg_acc_marker;
+      cfg.FIFO_SBTX_vif.drv_cb.reg_acc_data_marker <= seq_item.reg_acc_data_marker;
+      cfg.FIFO_SBTX_vif.drv_cb.comp_marker <= seq_item.comp_marker;
+      cfg.FIFO_SBTX_vif.drv_cb.req_resp_marker <= seq_item.req_resp_marker;
       seq_item_port.item_done();
     end
   endtask
