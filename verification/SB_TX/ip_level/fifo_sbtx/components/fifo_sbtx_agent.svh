@@ -1,38 +1,38 @@
 `ifndef FIFO_SBTX_AGENT_SVH
 `define FIFO_SBTX_AGENT_SVH
 
-class fifo_sbtx_agent extends uvm_agent;
-  `uvm_component_utils(fifo_sbtx_agent)
+class FIFO_SBTX_agent extends uvm_agent;
+  `uvm_component_utils(FIFO_SBTX_agent)
 
-  fifo_sbtx_sequencer seqr;
-  fifo_sbtx_driver drv;
-  fifo_sbtx_monitor mon;
+  FIFO_SBTX_sequencer seqr;
+  FIFO_SBTX_driver drv;
+  FIFO_SBTX_monitor mon;
 
-  fifo_sbtx_agt_cfg_obj cfg;
-  fifo_sbtx_drv_mon_cfg_obj drv_mon_cfg;
-  uvm_analysis_port#(fifo_sbtx_sequence_item) agt_aport;
+  FIFO_SBTX_agt_cfg_obj cfg;
+  FIFO_SBTX_drv_mon_cfg_obj drv_mon_cfg;
+  uvm_analysis_port#(FIFO_SBTX_sequence_item) agt_aport;
 
-  function new(string name = "fifo_sbtx_agent", uvm_component parent = null);
+  function new(string name = "FIFO_SBTX_agent", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
 
-    if (!uvm_config_db#(fifo_sbtx_agt_cfg_obj)::get(this, "", "cfg", cfg))
-      `uvm_fatal("FIFO_SBTX_AGENT", "fifo_sbtx_cfg_obj not found in config_db for fifo_sbtx_agent")
+    if (!uvm_config_db#(FIFO_SBTX_agt_cfg_obj)::get(this, "", "cfg", cfg))
+      `uvm_fatal("FIFO_SBTX_AGENT", "FIFO_SBTX_cfg_obj not found in config_db for FIFO_SBTX_agent")
 
-    drv_mon_cfg = fifo_sbtx_drv_mon_cfg_obj::type_id::create("drv_mon_cfg");
-    drv_mon_cfg.fifo_sbtx_vif = cfg.fifo_sbtx_vif;
+    drv_mon_cfg = FIFO_SBTX_drv_mon_cfg_obj::type_id::create("drv_mon_cfg");
+    drv_mon_cfg.FIFO_SBTX_vif = cfg.FIFO_SBTX_vif;
 
-    uvm_config_db#(fifo_sbtx_drv_mon_cfg_obj)::set(this, "*", "cfg", drv_mon_cfg);
+    uvm_config_db#(FIFO_SBTX_drv_mon_cfg_obj)::set(this, "*", "cfg", drv_mon_cfg);
 
     if (cfg.is_active == UVM_ACTIVE) begin
-      seqr = fifo_sbtx_sequencer::type_id::create("seqr", this);
-      drv = fifo_sbtx_driver::type_id::create("drv", this);
+      seqr = FIFO_SBTX_sequencer::type_id::create("seqr", this);
+      drv = FIFO_SBTX_driver::type_id::create("drv", this);
     end
 
-    mon = fifo_sbtx_monitor::type_id::create("mon", this);
+    mon = FIFO_SBTX_monitor::type_id::create("mon", this);
     agt_aport = new("agt_aport", this);
   endfunction
 

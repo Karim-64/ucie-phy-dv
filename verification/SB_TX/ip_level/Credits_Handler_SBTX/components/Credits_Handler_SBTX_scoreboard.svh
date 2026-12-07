@@ -35,12 +35,10 @@ class Credits_Handler_SBTX_scoreboard extends uvm_scoreboard;
     super.run_phase(phase);
     sb_fifo.get(prev_item);
     forever begin
-      if(prev_item != null) begin
-        sb_fifo.get(item);
-        reference;
-        if(!item.rst_n) counter = '0;
-        check_item;
-      end
+      sb_fifo.get(item);
+      reference;
+      if(!item.rst_n) counter = '0;
+      check_item;
       prev_comp_sent = prev_item.comp_sent;
       prev_item = new item;
     end

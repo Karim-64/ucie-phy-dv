@@ -1,0 +1,105 @@
+{
+  "top_module": "tb_top",
+  "compile_file": "compile.f",
+  "cov_exclude": "cov_exclude.do",
+  "default_timeout_sec": 1000000,
+  "vlog_opts": [],
+  "vopt_opts": [
+    "+acc"
+  ],
+  "vsim_opts": [
+    "-onfinish",
+    "stop"
+  ],
+  "tests": [
+    {
+      "name": "FIFO_SBTX_rst_test",
+      "seeds": [
+        101
+      ],
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "FIFO_SBTX_sanity_test",
+      "seeds": [
+        201
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "FIFO_SBTX_priority_test",
+      "seeds": [
+        201
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "FIFO_SBTX_sim_rd_wr_test",
+      "seeds": [
+        201
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "FIFO_SBTX_mid_rst_test",
+      "seeds": [
+        201
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "FIFO_SBTX_underflow_test",
+      "seeds": [
+        201
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "FIFO_SBTX_header_data_atomicity_test",
+      "seeds": [
+        201
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "FIFO_SBTX_data_marker_test",
+      "seeds": [
+        201
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "FIFO_SBTX_stress_test",
+      "seeds": [
+        201
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    }
+  ]
+}
