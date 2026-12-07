@@ -10,14 +10,13 @@ and sends the Training SBINIT Pattern.
 //---------------------------------------*/
 
 
-module SB_TX_Top #(parameter NC=32,FIFO_DEPTH=64,DATA_WIDTH=64)
-(top_if.sbtx ST_IF  );
+module SB_TX_Top #(parameter NC=32,FIFO_DEPTH=64,DATA_WIDTH=64) (top_if.sbtx ST_IF);
  logic LCLK,RST_n                        ;  // Controller & D2D clock domain
  logic SBCLK,SB_RST_n                    ;  // SB Bus clock domain
 
  logic lp_cfg_vld                        ;  // Messages coming from D2D on RDI
  logic [NC-1:0] lp_cfg                   ;
- logic [1:0] State                       ;  // important LTSM States related to SB_TX Functionality (RESET/SBINIT/ACTIVE)
+ logic [2:0] State                       ;  // 3-bit LTSM_state (RESET/SBINIT/MBINIT/MBTRAIN/LINKINIT/ACTIVE/PHYRETRAIN/TRAINERROR)
  logic Pattern_Detected                  ;  // signal that marks the detection of the pattern by the Pattern_Detector in the SB_RX
  logic Send_Pattern                      ;  // signal that inform the SB_TX to start with the Pattern Cycle
  logic Progress_Stop                     ;  // signal to inform the SB_TX to stop processing D2D Messages in preparation for PHYRETRAIN/TRAINERROR entry
@@ -116,7 +115,7 @@ logic  D2D_Resend_Req                                  ;
 
 // Async. FIFO
 logic o_Data_Marker,o_D2D_PHY_Marker,o_Comp_Marker          ;
-logic o_Data_Marker_AF,o_D2D_PHY_Marker_AF,o_Comp_Marker_AF ;
+logic fifo_crd_sb, fifo_crd_sync                            ;
 logic i_r_inc                                               ;    
 logic [DATA_WIDTH-1:0] o_r_data                             ;     
 logic o_full,o_empty                                        ;  
@@ -130,7 +129,7 @@ logic  Ser_En           ;
 logic  Patt_Gen_En      ; 
 logic Pattern_Done_Asyn ;
 logic Ser_Done_Asyn     ; 
-logic [1:0] OPCODE      ; 
+logic [2:0] OPCODE      ; 
 logic Out_Reset_Mess    ;         
 
 // Serializer
@@ -171,7 +170,7 @@ WR_Control_SBTX #(.NC(NC)) WR_Control_U0
 
 
 //Inistantiate synchronous FIFO
-FIFO_SBTX #(.FIFO_WIDTH(DATA_WIDTH),.FIFO_DEPTH(FIFO_DEPTH)) FIFO_U0
+FIFO_SBTX #(.FIFO_WIDTH(DATA_WIDTH)) FIFO_U0
 (
 .clk(LCLK)                                       , 
 .rst_n(RST_n)                                    , 
@@ -189,7 +188,6 @@ FIFO_SBTX #(.FIFO_WIDTH(DATA_WIDTH),.FIFO_DEPTH(FIFO_DEPTH)) FIFO_U0
 .Reg_Acc_Data_Marker_Out(Reg_Acc_Data_Marker_F)  ,         
 .Comp_Marker_Out (Comp_Marker_F)                 ,   
 .empty(empty)                                    ,
-.UIE(UIE)                                        ,        
 .rd_ack(rd_ack)
 );
 
@@ -199,7 +197,7 @@ Decoder_SBTX #(.NC(NC))  Decoder_U0
 (
 .CLK(LCLK)                                       ,
 .RST_n(RST_n)                                    ,     // LCLK and its domain reset
-.state(State)                                    ,     // state of the LTSM to indicate the operation mode of the Decoder 
+.state(State)                                    ,     // 3-bit LTSM_state to indicate the operation mode of the Decoder 
 .Empty_Flag(empty)                               ,     // SYNC FIFO Empty Flag 
 .Interface_Message(data_out)                     ,     // Data from the FIFO
 .Data_Marker_Out(Data_Marker_F)                  ,
@@ -260,49 +258,30 @@ Priority_Encoder_SBTX #(.DATA_WIDTH(DATA_WIDTH)) Priority_Encoder_U0
 
 
 //Inistantiate Credits_Handler
-Credits_Handler_SBTX  Credits_Handler_U0
+Credits_Handler_SBTX #(.CNT_WIDTH(4)) Credits_Handler_U0
 (
     .CLK(LCLK)                            , 
     .RST_n(RST_n)                         ,
     .Comp_Sent(Sel[1])                    ,
-    .D2D_PHY_Marker(o_D2D_PHY_Marker_AF)  ,
-    .Data_Marker(o_Data_Marker_AF)        ,
-    .Comp_Marker(o_Comp_Marker_AF)        ,
+    .fifo_crd(fifo_crd_sync)              ,
     .Credit(Credit)                       ,  
     .UIE(Error_Handler)                   ,            
     .pl_cfg_crd(pl_cfg_crd)
 );
 
 
- //Inistantiate Pulse Synchronizers for Credits_Handler
+// Combine Async FIFO credit condition in SBCLK domain before CDC (prevents multi-bit skew)
+assign fifo_crd_sb = o_D2D_PHY_Marker & ~o_Data_Marker & ~o_Comp_Marker;
+
+//Inistantiate Pulse Synchronizer for Credits_Handler (single-bit CDC)
 Pulse_synchronizer_sf_SBTX  Pulse_synchronizer_sf_U0
 (
     .slow_clk        (SBCLK)            ,  // Slow clock  
     .fast_clk        (LCLK)             ,  // Fast clock  
     .s_rst_n         (SB_RST_n)         ,  // Slow active-low reset  
     .f_rst_n         (RST_n)            ,  // Fast active-low reset  
-    .event_in        (o_Data_Marker)    ,  // Event signal from the slow clock domain  
-    .event_out       (o_Data_Marker_AF)   // Synchronized event signal in the fast clock domain  
-);
-
-Pulse_synchronizer_sf_SBTX  Pulse_synchronizer_sf_U1
-(
-    .slow_clk        (SBCLK)               ,  
-    .fast_clk        (LCLK)                , 
-    .s_rst_n         (SB_RST_n)            ,   
-    .f_rst_n         (RST_n)               ,    
-    .event_in        (o_D2D_PHY_Marker)    ,   
-    .event_out       (o_D2D_PHY_Marker_AF)           
-);
-
-Pulse_synchronizer_sf_SBTX  Pulse_synchronizer_sf_U2
-(
-    .slow_clk        (SBCLK)               ,  
-    .fast_clk        (LCLK)                , 
-    .s_rst_n         (SB_RST_n)            ,   
-    .f_rst_n         (RST_n)               ,    
-    .event_in        (o_Comp_Marker)       ,   
-    .event_out       (o_Comp_Marker_AF)           
+    .event_in        (fifo_crd_sb)      ,  // Combined credit pulse in SBCLK domain  
+    .event_out       (fifo_crd_sync)       // Synchronized credit pulse in LCLK domain  
 );
 
 
@@ -356,7 +335,7 @@ TX_FSM_SBTX TX_FSM_U0
 
 
 //Inistantiate Data Sync for State
-Gray_Synchronizer_SBTX  #(.DATA_SIZE(2)) Gray_Synchronizer_U0
+Gray_Synchronizer_SBTX  #(.DATA_SIZE(3)) Gray_Synchronizer_U0
 (
   .CLK(SBCLK),     
   .RST_n(SB_RST_n),      

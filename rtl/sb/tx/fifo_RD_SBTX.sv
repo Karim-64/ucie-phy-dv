@@ -10,47 +10,30 @@ module fifo_rd_SBTX #(parameter P_SIZE = 7)
    output logic  [P_SIZE-1:0]       gray_rd_ptr         // generated gray coded read address
 );
 
-logic [P_SIZE-1:0]  rd_ptr ;
-integer i;
+logic [P_SIZE-1:0] rd_ptr;
+logic [P_SIZE-1:0] rd_ptr_next;
+logic [P_SIZE-1:0] gray_rd_ptr_next;
 
-// increment binary pointer
+// Compute next binary & Gray pointers combinationally so gray_rd_ptr stays
+// aligned with rd_ptr on every clock edge (no 1-cycle lag on empty).
+assign rd_ptr_next      = rd_ptr + ((!empty && r_inc) ? {{(P_SIZE-1){1'b0}}, 1'b1} : '0);
+assign gray_rd_ptr_next = (rd_ptr_next >> 1) ^ rd_ptr_next;
+
 always_ff @(posedge r_clk or negedge r_rstn) begin
-
-    if(!r_rstn) begin
-
-    rd_ptr <= 0 ;
-
-    end  else if (!empty && r_inc) begin
-
-    rd_ptr <= rd_ptr + 1;
-
-    end
-
- end
-
+  if (!r_rstn) begin
+    rd_ptr      <= '0;
+    gray_rd_ptr <= '0;
+  end else begin
+    rd_ptr      <= rd_ptr_next;
+    gray_rd_ptr <= gray_rd_ptr_next;
+  end
+end
 
 // generation of read address
 assign rd_addr = rd_ptr[P_SIZE-2:0];
 
-// converting binary read pointer to gray coded
-always @(posedge r_clk or negedge r_rstn) begin
-
- if(!r_rstn) begin
-
-    gray_rd_ptr <= 0 ;
-
- end else begin
-
-   gray_rd_ptr[P_SIZE-1]<=rd_ptr[P_SIZE-1];
-   for(i=P_SIZE-2;i>=0;i=i-1)
-   gray_rd_ptr[i]<=rd_ptr[i+1]^rd_ptr[i];
-
- end
- 
-end
-
 // generation of empty flag
-assign empty = (sync_wr_ptr == gray_rd_ptr) ;
+assign empty = (sync_wr_ptr == gray_rd_ptr);
 
 endmodule
 
