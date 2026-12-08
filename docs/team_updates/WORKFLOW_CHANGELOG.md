@@ -13,6 +13,35 @@
 
 ---
 
+## Day 2 — `uvm_gen` Integration Upgrade: SVA Bind, Multi-Clock Domains, Direct RTL Paths & `pytest` *(2026-12-08)*
+
+### What Changed
+* **Standardized SVA Bind Module Generation (`sva/<name>_sva.sv`):**
+  * Both single-agent and multi-agent modes now automatically generate `sva/<name>_sva.sv` (enabled by default via `<has_sva>true</has_sva>`, 100% backwards-compatible with existing XML specs).
+  * Includes `default clocking`, auto-detected or explicit `<reset name="..." active_low="true|false"/>` for `default disable iff`, starter X-check/protocol assertion + cover skeletons, and a real IEEE 1800 `bind <DUT_MODULE> <name>_sva` in `tb/tb_top.sv` (vertical-reuse ready!).
+  * Wired automatically into `sim/compile.f` and `sim/run.do` (including `coverage report -assert -summary`).
+* **Multi-Clock Domain Support (`<clocks>`):**
+  * Multi-agent specs now support `<clocks><clock name="wr_clk" period="10"/><clock name="rd_clk" period="4"/></clocks>` and per-agent `clock="..."` attributes — generating independent clock generators in `tb_top.sv`, clock-domain-aware interfaces, multi-clock DUT port mapping, and multi-clock `dump.do` wave groups.
+* **Direct Shared Repo RTL Paths (`<rtl_dir>` + `<incdir>`):**
+  * `<dut>` now accepts `<rtl_dir>../../../../rtl/sb/tx</rtl_dir>` and `<incdir>../../../../rtl/pkg</incdir>` so `compile.f` and `run.do` point **directly** to the shared `rtl/` tree (skipping local `RTL/` copies that drift out of sync!).
+* **Cleaner `renderer.py` + `tb_top.sv` Fix + Integration Example + `pytest` Suite:**
+  * Refactored `scripts/uvm_gen/uvm_gen/renderer.py`, fixed empty `#()` on parameterless single-agent `tb_top.sv`, added `scripts/uvm_gen/examples/dual_clk_integration_spec.xml`, and added `scripts/uvm_gen/tests/test_uvm_gen.py` (automatically executed in GitHub Actions CI on every PR).
+  * Verified with real QuestaSim `vlog` + `vopt` (0 errors, 0 warnings) on both `pe_sbtx` (real `Priority_Encoder_SBTX.sv`) and dual-clock `cdc_bridge`.
+
+### How This Affects Your Daily Work
+| Before | Now |
+| :--- | :--- |
+| Hand-writing SVA files, `bind` statements, and `compile.f` / `run.do` edits on every block | Generated & wired automatically (`sva/<name>_sva.sv` + `bind` + `-assert` coverage report). |
+| Hand-editing `tb_top.sv` and interfaces for dual-clock blocks (`SB_TX_TOP`, `MB_TX_TOP`, CDC FIFOs) | Declare `<clocks>` and `clock="..."` in XML (see `examples/dual_clk_integration_spec.xml`). |
+| Copying RTL files into every block's local `RTL/` folder (creating stale copies when RTL is fixed) | Set `<rtl_dir>` under `<dut>` to compile directly against shared `rtl/`. |
+| Risk of silently breaking `uvm_gen` when adding features | `scripts/uvm_gen/tests/test_uvm_gen.py` runs automatically in CI on every PR. |
+
+### Action Needed From Teammates
+* For any new `top_level` or IP testbench you generate, use `<rtl_dir>` pointing to `rtl/` and fill in your protocol assertions directly inside the generated `sva/<name>_sva.sv`.
+* All existing XML specs continue to work unchanged (set `<has_sva>false</has_sva>` under `<env>` only if you want to omit `sva/`).
+
+---
+
 ## Day 1 — Repo Hygiene, Smart `.gitignore` & GitHub Actions CI *(2026-12-08)*
 
 ### What Changed

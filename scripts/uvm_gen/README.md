@@ -21,6 +21,9 @@ python generate_uvm.py --config examples/pe_sbtx_spec.xml --out-dir ./generated 
 # Preview files without writing anything
 python generate_uvm.py --config examples/pe_sbtx_spec.xml --out-dir ./generated --dry-run
 
+# Multi-clock integration example (dual clocks + direct repo RTL paths + SVA bind)
+python generate_uvm.py --config examples/dual_clk_integration_spec.xml --out-dir ./generated --force
+
 # Single-agent example
 python generate_uvm.py --config examples/mem_spec.xml --out-dir ./generated --force
 ```
@@ -52,7 +55,10 @@ vsim -do run.do
 | **TLM-FIFO scoreboard** | `uvm_analysis_export` + `uvm_tlm_analysis_fifo` per connected agent, `run_phase` (skipping cycle 0), `ref_model()` stub, auto-generated `check_results()` (including `foreach` for unpacked arrays), and `report_phase()` summary | Set `<has_scoreboard>true</has_scoreboard>` in `<env>` and `scoreboard="true\|false"` per `<agent>` |
 | **Multi-agent coverage collector** | Extends `uvm_component` with `` `uvm_analysis_imp_decl(_<agt>) ``, `write_<agt>()`, cycle-synchronized `all_valid()` -> `sample_and_advance()` -> `update_state()`, and generic per-agent covergroups | Set `<has_coverage>true</has_coverage>` in `<env>` and `coverage="true\|false"` per `<agent>` |
 | **Parameters, localparams & arrays** | Overridable `<parameter>`s, interface-only `<localparam>`s (auto-inlined in package code), expression widths (`2*NC`, `$clog2(N)`), packed 2D (`depth`), unpacked (`unpacked`), and idle defaults (`idle`) | Declare under `<parameters>` and use `width`, `depth`, `unpacked`, `idle` attributes on `<signal>` |
-| **DUT wiring & Questa `run.do`** | Instantiates DUT in `tb_top.sv`, registers VIFs in `uvm_config_db`, and generates `sim/run.do` with ordered RTL compilation and code/functional coverage reports | Add `<dut>` with `<module_name>`, optional `<rtl_file>`, and `<port>` mappings |
+| **SVA bind module** | Generates `sva/<name>_sva.sv` with `default clocking`, reset-aware `default disable iff`, starter assertions/covers, IEEE 1800 `bind` in `tb_top.sv`, and assertion coverage reporting in `run.do` | Enabled by default (`<has_sva>true</has_sva>` under `<env>`); optionally set `<reset name="rst_n" active_low="true"/>` |
+| **Multi-clock domains** | Supports multiple independent clocks (`<clocks><clock name="..." period="..."/></clocks>`), per-agent clock binding (`clock="..."`), and multi-clock `tb_top.sv` + `dump.do` | Replace `<clock .../>` with `<clocks>` and tag agents via `clock="..."` (see `examples/dual_clk_integration_spec.xml`) |
+| **Direct repo RTL paths** | Points `compile.f` and `run.do` straight to shared `rtl/` directories instead of copying RTL locally, skipping unused `RTL/` folders | Add `<rtl_dir>../../../../rtl/sb/tx</rtl_dir>` and optional `<incdir>` under `<dut>` |
+| **DUT wiring & Questa `run.do`** | Instantiates DUT in `tb_top.sv`, registers VIFs in `uvm_config_db`, and generates `sim/run.do` with ordered RTL compilation and code/functional/SVA coverage reports | Add `<dut>` with `<module_name>`, optional `<rtl_dir>`, `<incdir>`, `<rtl_file>`, and `<port>` mappings |
 | **Fail-fast XML validation & CLI flags** | Validates all identifiers, agent counts, widths, interfaces, and DUT ports before writing any file | Use `--dry-run` to validate/preview and `--force` to overwrite an existing output folder |
 
 ## XML reference

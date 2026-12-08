@@ -1,23 +1,27 @@
-`timescale 1ns/1ns
+`timescale 1ns/1ps
 module tb_top();
   import uvm_pkg::*;
   `include "uvm_macros.svh"
 
   import {{ spec.name }}_pkg::*;
 
-  bit {{ spec.clock_name }};
+{% for clk in spec.clocks %}
+  bit {{ clk.name }};
+{% endfor %}
 
-  // Clock generator
+  // Clock generator(s)
+{% for clk in spec.clocks %}
   initial begin
-    {{ spec.clock_name }} = 0;
+    {{ clk.name }} = 0;
     forever begin
-      #1 {{ spec.clock_name }} = ~{{ spec.clock_name }};
+      #{{ clk.half_period }} {{ clk.name }} = ~{{ clk.name }};
     end
   end
+{% endfor %}
 
   // Interface instantiations (one per agent)
 {% for a in spec.agents %}
-  {{ a.interface.type_name }} {{ spec.param_overrides ~ " " if spec.param_overrides }}{{ a.if_inst }} (.{{ spec.clock_name }}({{ spec.clock_name }}));
+  {{ a.interface.type_name }} {{ spec.param_overrides ~ " " if spec.param_overrides }}{{ a.if_inst }} (.{{ a.interface.clock_name }}({{ a.clock_name }}));
 {% endfor %}
 {% if spec.dut %}
 
@@ -29,12 +33,38 @@ module tb_top();
   ) {% endif %}{{ spec.dut.instance_name }} (
 {% for port in spec.dut.ports %}
 {% if port.agent is none %}
-    .{{ port.dut_port }}({{ spec.clock_name }}){{ "," if not loop.last }}
+    .{{ port.dut_port }}({{ port.signal }}){{ "," if not loop.last }}
 {% else %}
     .{{ port.dut_port }}({{ spec.agent(port.agent).if_inst }}.{{ port.signal }}){{ "," if not loop.last }}
 {% endif %}
 {% endfor %}
   );
+{% endif %}
+{% if spec.env.has_sva %}
+
+{% if spec.dut %}
+  // SVA bind (vertical-reuse ready: binds directly to DUT module scope)
+  bind {{ spec.dut.module_name }} {{ spec.name }}_sva {% if spec.parameters %}#(
+{% for p in spec.parameters %}
+    .{{ p.name }}({{ p.name }}){{ "," if not loop.last }}
+{% endfor %}
+  ) {% endif %}u_{{ spec.name }}_sva (
+{% for p in spec.sva_ports %}
+    .{{ p.port_name }}({{ p.bind_expr }}){{ "," if not loop.last }}
+{% endfor %}
+  );
+{% else %}
+  // SVA checker instantiation (replace with `bind <DUT_MODULE>` once DUT is added)
+  {{ spec.name }}_sva {% if spec.parameters %}#(
+{% for p in spec.parameters %}
+    .{{ p.name }}({{ p.name }}){{ "," if not loop.last }}
+{% endfor %}
+  ) {% endif %}u_{{ spec.name }}_sva (
+{% for p in spec.sva_ports %}
+    .{{ p.port_name }}({{ p.bind_expr }}){{ "," if not loop.last }}
+{% endfor %}
+  );
+{% endif %}
 {% endif %}
 
   // Config DB & test start

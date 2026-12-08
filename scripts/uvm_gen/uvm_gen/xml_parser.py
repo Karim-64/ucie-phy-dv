@@ -13,7 +13,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from xml.etree import ElementTree as ET
 
-from .model import DutPortSpec, DutSpec, EnvFlags, ParamSpec, SignalSpec, UvmEnvSpec
+from .model import (ClockSpec, DutPortSpec, DutSpec, EnvFlags, ParamSpec, ResetSpec,
+                    SignalSpec, UvmEnvSpec)
 
 if TYPE_CHECKING:
     from .multi_model import MultiEnvSpec
@@ -208,15 +209,73 @@ def parse_bool(node: ET.Element | None, tag: str, default: bool) -> bool:
     return val == "true"
 
 
+def parse_clock_node(clock_node: ET.Element, where: str = "clock") -> ClockSpec:
+    """Parse one `<clock name="..." [period="..."]/>` element."""
+    name = _require_identifier(clock_node.get("name", ""), f"{where}/@name")
+    period_raw = clock_node.get("period")
+    if period_raw is None:
+        return ClockSpec(name=name, period="2")
+    period_str = period_raw.strip()
+    try:
+        period_val = float(period_str)
+    except ValueError as e:
+        raise SpecError(
+            f"{where} '{name}' has invalid @period {period_raw!r}; must be a positive number"
+        ) from e
+    if period_val <= 0:
+        raise SpecError(
+            f"{where} '{name}' @period must be > 0, got: {period_raw!r}"
+        )
+    return ClockSpec(name=name, period=period_str)
+
+
+def parse_reset_node(root: ET.Element) -> ResetSpec | None:
+    """Parse optional `<reset name="..." active_low="true|false"/>`."""
+    reset_node = root.find("reset")
+    if reset_node is None:
+        return None
+    name = _require_identifier(reset_node.get("name", ""), "reset/@name")
+    raw_pol = reset_node.get("active_low")
+    if raw_pol is None:
+        active_low = True
+    else:
+        val = raw_pol.strip().lower()
+        if val not in ("true", "false"):
+            raise SpecError(f"reset/@active_low must be 'true' or 'false', got: {raw_pol!r}")
+        active_low = val == "true"
+    return ResetSpec(name=name, active_low=active_low)
+
+
+def parse_dut_paths(dut_node: ET.Element) -> tuple[str, list[str], list[str]]:
+    """Parse optional `<rtl_dir>`, `<incdir>`, and `<rtl_file>` children of `<dut>`."""
+    rtl_dir_node = dut_node.find("rtl_dir")
+    rtl_dir = (
+        _text(rtl_dir_node, "rtl_dir", "<dut>").replace("\\", "/")
+        if rtl_dir_node is not None
+        else "../RTL"
+    )
+    incdirs = [
+        _text(node, "incdir", "<dut>").replace("\\", "/")
+        for node in dut_node.findall("incdir")
+    ]
+    rtl_files = [
+        _text(node, "rtl_file", "<dut>").replace("\\", "/")
+        for node in dut_node.findall("rtl_file")
+    ]
+    return rtl_dir, incdirs, rtl_files
+
+
 def _parse_single(root: ET.Element) -> UvmEnvSpec:
     agent_name = _require_identifier(root.get("name", ""), "uvm_env/@name")
     parameters, localparams, seen_params = parse_parameters(root)
 
-    # ---- clock ----
+    # ---- clock & optional reset ----
     clock_node = root.find("clock")
     if clock_node is None:
         raise SpecError("Missing required <clock name=\"...\"/> element")
-    clock_name = _require_identifier(clock_node.get("name", ""), "clock/@name")
+    clock_spec = parse_clock_node(clock_node)
+    clock_name = clock_spec.name
+    reset_spec = parse_reset_node(root)
 
     # ---- signals ----
     signals: list[SignalSpec] = []
@@ -277,29 +336,29 @@ def _parse_single(root: ET.Element) -> UvmEnvSpec:
         # don't require full coverage -- partial port lists are valid (e.g. DUT has extra
         # unused ports). We DO require the reverse (above): every mapped signal must exist.
 
-        dut = DutSpec(module_name=module_name, instance_name=instance_name, ports=ports)
+        rtl_dir, incdirs, rtl_files = parse_dut_paths(dut_node)
+        dut = DutSpec(
+            module_name=module_name,
+            instance_name=instance_name,
+            ports=ports,
+            rtl_files=rtl_files,
+            rtl_dir=rtl_dir,
+            incdirs=incdirs,
+        )
 
     # ---- env flags ----
     env_flags = EnvFlags()
     env_node = root.find("env")
     if env_node is not None:
-        has_sb_node = env_node.find("has_scoreboard")
-        if has_sb_node is not None:
-            val = (has_sb_node.text or "").strip().lower()
-            if val not in ("true", "false"):
-                raise SpecError(
-                    f"<has_scoreboard> must be 'true' or 'false', got: {has_sb_node.text!r}"
-                )
-            env_flags.has_scoreboard = val == "true"
-
-        has_sub_node = env_node.find("has_subscriber")
-        if has_sub_node is not None:
-            val = (has_sub_node.text or "").strip().lower()
-            if val not in ("true", "false"):
-                raise SpecError(
-                    f"<has_subscriber> must be 'true' or 'false', got: {has_sub_node.text!r}"
-                )
-            env_flags.has_subscriber = val == "true"
+        env_flags.has_scoreboard = parse_bool(
+            env_node.find("has_scoreboard"), "has_scoreboard", True
+        )
+        env_flags.has_subscriber = parse_bool(
+            env_node.find("has_subscriber"), "has_subscriber", True
+        )
+        env_flags.has_sva = parse_bool(
+            env_node.find("has_sva"), "has_sva", True
+        )
 
     return UvmEnvSpec(
         name=agent_name,
@@ -309,4 +368,6 @@ def _parse_single(root: ET.Element) -> UvmEnvSpec:
         signals=signals,
         dut=dut,
         env=env_flags,
+        clock_period=clock_spec.period,
+        reset=reset_spec,
     )

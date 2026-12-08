@@ -1,14 +1,14 @@
 vlib work
 
 # 1. Compile RTL with code coverage enabled
-{% if spec.rtl_files %}
-vlog {% for f in spec.rtl_files %}../RTL/{{ f }} {% endfor %}+cover
+{% if spec.resolved_rtl_files %}
+vlog {% for inc in spec.incdirs %}+incdir+{{ inc }} {% endfor %}{% for f in spec.resolved_rtl_files %}{{ f }} {% endfor %}+cover
 {% else %}
-vlog ../RTL/*.sv +cover
+vlog {% for inc in spec.incdirs %}+incdir+{{ inc }} {% endfor %}{{ spec.rtl_dir }}/*.sv +cover
 {% endif %}
 
-# 2. Compile UVM package, interfaces, and testbench
-vlog +incdir+../ {% for i in spec.interfaces %}../interfaces/{{ i.file_name }} {% endfor %}../packages/{{ spec.name }}_pkg.sv ../tb/tb_top.sv +cover -covercells
+# 2. Compile UVM package, interfaces, SVA, and testbench
+vlog +incdir+../ {% for i in spec.interfaces %}../interfaces/{{ i.file_name }} {% endfor %}../packages/{{ spec.name }}_pkg.sv {% if spec.env.has_sva %}../sva/{{ spec.name }}_sva.sv {% endif %}../tb/tb_top.sv +cover -covercells
 
 # 3. Elaborate and simulate
 #    -onfinish stop: UVM ends the test with $finish. By default vsim then exits (batch mode)
@@ -36,10 +36,20 @@ echo "=================================================="
 echo ">>> FUNCTIONAL COVERAGE (COVERGROUPS) SUMMARY"
 echo "=================================================="
 coverage report -cvg -summary
+{% if spec.env.has_sva %}
 
-# Detailed breakdown to file: DUT code coverage first, then covergroups appended
+echo "=================================================="
+echo ">>> SVA ASSERTION COVERAGE SUMMARY"
+echo "=================================================="
+coverage report -assert -summary
+{% endif %}
+
+# Detailed breakdown to file: DUT code coverage, covergroups, and SVA assertions
 coverage report -output coverage_detailed_report.txt -details -du=work.{{ dut }} -code bcesft
 coverage report -output coverage_detailed_report.txt -append -details -cvg
+{% if spec.env.has_sva %}
+coverage report -output coverage_detailed_report.txt -append -details -assert
+{% endif %}
 
 echo ">>> Detailed coverage written to coverage_detailed_report.txt"
 

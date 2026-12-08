@@ -170,6 +170,64 @@ class SignalSpec:
         return f"{base} {self.unpacked_dims}" if self.is_unpacked else base
 
 
+@dataclass(frozen=True)
+class ClockSpec:
+    name: str
+    period: str = "2"  # ns (default "2" preserves legacy #1 half-period)
+
+    @property
+    def half_period(self) -> str:
+        val = float(self.period) / 2.0
+        return str(int(val)) if val.is_integer() else f"{val:g}"
+
+
+@dataclass(frozen=True)
+class ResetSpec:
+    name: str
+    active_low: bool = True
+
+    @property
+    def disable_expr(self) -> str:
+        return f"!{self.name}" if self.active_low else self.name
+
+
+@dataclass(frozen=True)
+class SvaPortSpec:
+    """Single input port on the generated `<name>_sva` bind/checker module."""
+
+    port_name: str
+    sv_type: str
+    unpacked_dims: str
+    bind_expr: str
+    is_clock: bool = False
+    is_output: bool = False
+
+    @property
+    def port_decl(self) -> str:
+        base = f"input {self.sv_type} {self.port_name}"
+        return f"{base} {self.unpacked_dims}" if self.unpacked_dims else base
+
+
+def detect_reset_spec(ports: list[SvaPortSpec]) -> ResetSpec | None:
+    """Best-effort detection of a scalar reset port from SVA ports."""
+    candidates = [
+        p
+        for p in ports
+        if not p.is_clock and not p.is_output and p.sv_type == "logic" and not p.unpacked_dims
+    ]
+    for p in candidates:
+        low = p.port_name.lower()
+        if low in {"rst_n", "reset_n", "aresetn", "srst_n", "sys_rst_n", "arst_n"} or (
+            ("rst" in low or "reset" in low) and (low.endswith("_n") or low.endswith("_b") or low.endswith("rstn"))
+        ):
+            return ResetSpec(name=p.port_name, active_low=True)
+    for p in candidates:
+        low = p.port_name.lower()
+        if low in {"rst", "reset", "sys_rst", "arst", "srst"} or "rst" in low or "reset" in low:
+            return ResetSpec(name=p.port_name, active_low=False)
+    return None
+
+
 @dataclass
 class DutPortSpec:
     dut_port: str
@@ -181,6 +239,25 @@ class DutSpec:
     module_name: str
     instance_name: str
     ports: list[DutPortSpec] = field(default_factory=list)
+    rtl_files: list[str] = field(default_factory=list)
+    rtl_dir: str = "../RTL"
+    incdirs: list[str] = field(default_factory=list)
+
+    @property
+    def uses_local_rtl_dir(self) -> bool:
+        return self.rtl_dir.rstrip("/") == "../RTL"
+
+    @property
+    def resolved_rtl_files(self) -> list[str]:
+        base = self.rtl_dir.rstrip("/")
+        resolved: list[str] = []
+        for f in self.rtl_files:
+            norm = f.replace("\\", "/")
+            if norm.startswith(("..", "/")):
+                resolved.append(norm)
+            else:
+                resolved.append(f"{base}/{norm}")
+        return resolved
 
 
 @dataclass
@@ -190,6 +267,8 @@ class EnvFlags:
     has_agent: bool = True
     # generic (semantics-free) coverage subscriber; one coverpoint per signal
     has_subscriber: bool = True
+    # standardized SVA bind module skeleton under sva/<name>_sva.sv
+    has_sva: bool = True
 
 
 @dataclass
@@ -205,6 +284,8 @@ class UvmEnvSpec:
     signals: list[SignalSpec] = field(default_factory=list)
     dut: DutSpec | None = None
     env: EnvFlags = field(default_factory=EnvFlags)
+    clock_period: str = "2"
+    reset: ResetSpec | None = None
 
     # ---- convenience views used heavily by templates ----
     @property
@@ -254,3 +335,95 @@ class UvmEnvSpec:
     def if_param_port_list(self) -> str:
         """e.g. 'DATA_WIDTH, ADDRESS_WIDTH' for virtual <name>_if#(...) references."""
         return ", ".join(self.param_names)
+
+    @property
+    def clocks(self) -> list[ClockSpec]:
+        return [ClockSpec(name=self.clock_name, period=self.clock_period)]
+
+    @property
+    def uses_local_rtl_dir(self) -> bool:
+        return self.dut is None or self.dut.uses_local_rtl_dir
+
+    @property
+    def rtl_dir(self) -> str:
+        return self.dut.rtl_dir if self.dut is not None else "../RTL"
+
+    @property
+    def rtl_files(self) -> list[str]:
+        return self.dut.resolved_rtl_files if self.dut is not None else []
+
+    @property
+    def incdirs(self) -> list[str]:
+        return self.dut.incdirs if self.dut is not None else []
+
+    @property
+    def sva_ports(self) -> list[SvaPortSpec]:
+        """Input ports for `<name>_sva`: matches DUT ports when `<dut>` is present,
+        otherwise matches the clock and interface signals."""
+        pkg_by_name = {s.name: s for s in self.pkg_signals}
+        ports: list[SvaPortSpec] = []
+        if self.dut is not None:
+            for dp in self.dut.ports:
+                if dp.signal == self.clock_name:
+                    ports.append(
+                        SvaPortSpec(
+                            port_name=dp.dut_port,
+                            sv_type="logic",
+                            unpacked_dims="",
+                            bind_expr=dp.dut_port,
+                            is_clock=True,
+                        )
+                    )
+                else:
+                    sig = pkg_by_name[dp.signal]
+                    ports.append(
+                        SvaPortSpec(
+                            port_name=dp.dut_port,
+                            sv_type=sig.sv_type,
+                            unpacked_dims=sig.unpacked_dims,
+                            bind_expr=dp.dut_port,
+                            is_output=sig.is_monitored,
+                        )
+                    )
+            return ports
+
+        ports.append(
+            SvaPortSpec(
+                port_name=self.clock_name,
+                sv_type="logic",
+                unpacked_dims="",
+                bind_expr=self.clock_name,
+                is_clock=True,
+            )
+        )
+        for sig in self.pkg_signals:
+            ports.append(
+                SvaPortSpec(
+                    port_name=sig.name,
+                    sv_type=sig.sv_type,
+                    unpacked_dims=sig.unpacked_dims,
+                    bind_expr=f"{self.name}_if_inst.{sig.name}",
+                    is_output=sig.is_monitored,
+                )
+            )
+        return ports
+
+    @property
+    def sva_clock_port(self) -> str:
+        for p in self.sva_ports:
+            if p.is_clock:
+                return p.port_name
+        return self.clock_name
+
+    @property
+    def sva_reset(self) -> ResetSpec | None:
+        if self.reset is not None:
+            return self.reset
+        return detect_reset_spec(self.sva_ports)
+
+    @property
+    def sva_sample_output(self) -> str | None:
+        for p in self.sva_ports:
+            if p.is_output and not p.unpacked_dims:
+                return p.port_name
+        return None

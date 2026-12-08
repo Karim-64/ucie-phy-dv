@@ -9,11 +9,11 @@ from __future__ import annotations
 
 from xml.etree import ElementTree as ET
 
-from .model import DutSpec
+from .model import ClockSpec, DutSpec
 from .multi_model import (AgentSpec, InterfaceSpec, MultiDutPortSpec, MultiEnvFlags,
                           MultiEnvSpec)
-from .xml_parser import (SpecError, _require_identifier, _text, parse_bool, parse_parameters,
-                         parse_signal)
+from .xml_parser import (SpecError, _require_identifier, _text, parse_bool, parse_clock_node,
+                         parse_dut_paths, parse_parameters, parse_reset_node, parse_signal)
 
 
 def _parse_flag_attr(node: ET.Element, attr: str, default: bool, what: str) -> bool:
@@ -30,11 +30,31 @@ def parse_multi(root: ET.Element) -> MultiEnvSpec:
     env_name = _require_identifier(root.get("name", ""), "uvm_env/@name")
     parameters, localparams, consts = parse_parameters(root)
 
-    # ---- clock ----
-    clock_node = root.find("clock")
-    if clock_node is None:
-        raise SpecError("Missing required <clock name=\"...\"/> element")
-    clock_name = _require_identifier(clock_node.get("name", ""), "clock/@name")
+    # ---- clocks (single <clock .../> or multi-domain <clocks><clock .../>...</clocks>) ----
+    single_clk_node = root.find("clock")
+    clocks_node = root.find("clocks")
+    if single_clk_node is not None and clocks_node is not None:
+        raise SpecError("Specify either <clock .../> or <clocks>...</clocks>, not both")
+    clocks: list[ClockSpec] = []
+    if clocks_node is not None:
+        clk_elems = clocks_node.findall("clock")
+        if not clk_elems:
+            raise SpecError("<clocks> must contain at least one <clock name=\"...\"/>")
+        seen_clks: set[str] = set()
+        for cnode in clk_elems:
+            cspec = parse_clock_node(cnode, "clocks/clock")
+            if cspec.name in seen_clks:
+                raise SpecError(f"Duplicate clock name in <clocks>: '{cspec.name}'")
+            seen_clks.add(cspec.name)
+            clocks.append(cspec)
+    elif single_clk_node is not None:
+        clocks.append(parse_clock_node(single_clk_node))
+    else:
+        raise SpecError("Missing required <clock name=\"...\"/> or <clocks> element")
+
+    clock_name = clocks[0].name
+    clock_names = {c.name for c in clocks}
+    reset_spec = parse_reset_node(root)
 
     # ---- interfaces ----
     ifs_node = root.find("interfaces")
@@ -53,13 +73,17 @@ def parse_multi(root: ET.Element) -> MultiEnvSpec:
         signals = []
         seen: set[str] = set()
         for s in sig_nodes:
-            sig = parse_signal(s, consts, set(), clock_name, where)
+            sig = parse_signal(s, consts, clock_names, clock_name, where)
             if sig.name in seen:
                 raise SpecError(f"{where}duplicate signal name '{sig.name}'")
             seen.add(sig.name)
             signals.append(sig)
-        interfaces[iname] = InterfaceSpec(name=iname, type_name=f"{env_name}_{iname}_if",
-                                          signals=signals)
+        interfaces[iname] = InterfaceSpec(
+            name=iname,
+            type_name=f"{env_name}_{iname}_if",
+            signals=signals,
+            clock_name=clock_name,
+        )
 
     # ---- env flags ----
     env_flags = MultiEnvFlags()
@@ -71,6 +95,7 @@ def parse_multi(root: ET.Element) -> MultiEnvSpec:
         if cov_node is None:
             cov_node = env_node.find("has_subscriber")  # accepted alias
         env_flags.has_coverage = parse_bool(cov_node, "has_coverage", True)
+        env_flags.has_sva = parse_bool(env_node.find("has_sva"), "has_sva", True)
 
     # ---- agents ----
     agents_node = root.find("agents")
@@ -121,6 +146,17 @@ def parse_multi(root: ET.Element) -> MultiEnvSpec:
                 f"signal (nothing to drive); make it mode=\"passive\""
             )
 
+        agt_clk_raw = anode.get("clock")
+        if agt_clk_raw is None:
+            agt_clk = clock_name
+        else:
+            agt_clk = agt_clk_raw.strip()
+            if agt_clk not in clock_names:
+                raise SpecError(
+                    f"{what} references clock '{agt_clk}', which is not declared "
+                    f"(declared: {', '.join(c.name for c in clocks)})"
+                )
+
         agents.append(AgentSpec(
             name=aname,
             env_name=env_name,
@@ -128,7 +164,21 @@ def parse_multi(root: ET.Element) -> MultiEnvSpec:
             is_active=is_active,
             to_scoreboard=_parse_flag_attr(anode, "scoreboard", True, what),
             to_coverage=_parse_flag_attr(anode, "coverage", True, what),
+            clock_name=agt_clk,
         ))
+
+    # Align each interface's clock port name with the clock domain(s) of its agents
+    for iname, intf in interfaces.items():
+        agt_clks = {a.clock_name for a in agents if a.interface.name == iname}
+        if len(agt_clks) == 1:
+            intf.clock_name = next(iter(agt_clks))
+        elif len(agt_clks) > 1:
+            if any(s.name == "clk" for s in intf.signals):
+                raise SpecError(
+                    f"interface '{iname}' is shared across multiple clock domains and "
+                    f"cannot declare a signal named 'clk'"
+                )
+            intf.clock_name = "clk"
 
     unused = [n for n in interfaces if n not in used_ifs]
     if unused:
@@ -147,6 +197,8 @@ def parse_multi(root: ET.Element) -> MultiEnvSpec:
         interfaces=list(interfaces.values()),
         agents=agents,
         env=env_flags,
+        clocks=clocks,
+        reset=reset_spec,
     )
 
     # package-side signal views: localparams substituted by their values
@@ -166,9 +218,7 @@ def parse_multi(root: ET.Element) -> MultiEnvSpec:
             if inst_node is not None else "dut"
         )
 
-        rtl_files = []
-        for f in dut_node.findall("rtl_file"):
-            rtl_files.append(_text(f, "rtl_file", "<dut>"))
+        rtl_dir, incdirs, rtl_files = parse_dut_paths(dut_node)
         spec.rtl_files = rtl_files
 
         port_nodes = dut_node.findall("port")
@@ -185,10 +235,10 @@ def parse_multi(root: ET.Element) -> MultiEnvSpec:
             sig_ref = _require_identifier(p.get("signal", ""), "dut/port/@signal")
             agent_ref = p.get("agent")
             if agent_ref is None:
-                if sig_ref != clock_name:
+                if sig_ref not in clock_names:
                     raise SpecError(
-                        f"<dut> port '{dut_port}' has no @agent; only the clock "
-                        f"('{clock_name}') may be connected without an agent"
+                        f"<dut> port '{dut_port}' has no @agent; only declared clock(s) "
+                        f"({', '.join(c.name for c in clocks)}) may be connected without an agent"
                     )
                 ports.append(MultiDutPortSpec(dut_port=dut_port, signal=sig_ref))
                 continue
@@ -206,7 +256,13 @@ def parse_multi(root: ET.Element) -> MultiEnvSpec:
                 )
             ports.append(MultiDutPortSpec(dut_port=dut_port, signal=sig_ref, agent=agent_ref))
 
-        spec.dut = DutSpec(module_name=module_name, instance_name=instance_name,
-                           ports=ports)  # type: ignore[arg-type]
+        spec.dut = DutSpec(
+            module_name=module_name,
+            instance_name=instance_name,
+            ports=ports,  # type: ignore[arg-type]
+            rtl_files=rtl_files,
+            rtl_dir=rtl_dir,
+            incdirs=incdirs,
+        )
 
     return spec
