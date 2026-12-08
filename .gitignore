@@ -1,22 +1,52 @@
-# simulator outputs
+# --- QuestaSim / VCS / Xcelium simulator outputs ---
+work/
 simv
 simv.daidir/
 csrc/
-work/
 xcelium.d/
 INCA_libs/
 transcript
 vsim.wlf
+vsim.dbg
+modelsim.ini
+design.bin
+qwave.db
+ucli.key
 *.log
 *.vcd
 *.fsdb
 *.wlf
 *.vpd
-ucli.key
-# coverage databases
+*.vstf
+
+# --- Coverage databases & heavy HTML dumps ---
 *.vdb
-cov_work/
 *.ucdb
-# regression results
+cov_work/
+cov_html/
+cov_html_cvg/
+
+# --- Regression runs: ignore heavy outputs, keep lightweight summaries ---
+**/sim_runs/*
+!**/sim_runs/summary.json
+!**/sim_runs/cov_report.txt
+!**/sim_runs/summary.md
 regress/results/*
 !regress/results/.gitkeep
+
+# --- Tooling generated scratch output ---
+scripts/uvm_gen/generated/
+
+# --- Python & pytest ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# --- OS & Editor clutter ---
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.swp

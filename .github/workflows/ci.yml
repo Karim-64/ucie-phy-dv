@@ -1,0 +1,90 @@
+name: UCIe PHY DV CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-check:
+    name: Repo Hygiene Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check tracked files for build/cache clutter
+        run: python scripts/ci/check_repo_hygiene.py
+
+  rtl-lint:
+    name: RTL Lint Summary (Non-Blocking)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Verilator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq verilator
+
+      - name: Run non-blocking Verilator RTL lint radar
+        run: python scripts/ci/run_rtl_lint.py
+
+  python-tests:
+    name: Python Automation & Smoke Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip jinja2 pytest
+
+      - name: Syntax-check all Python scripts
+        run: |
+          python - <<'PY'
+          import pathlib, py_compile, sys
+
+          files = sorted(pathlib.Path("scripts").rglob("*.py"))
+          for path in files:
+              py_compile.compile(str(path), doraise=True)
+          print(f"Compiled {len(files)} Python script(s) cleanly.")
+          PY
+
+      - name: Smoke-test uvm_gen and regress.py dry-runs
+        run: |
+          python scripts/uvm_gen/generate_uvm.py \
+            --config scripts/uvm_gen/examples/mem_spec.xml \
+            --out-dir /tmp/uvm_gen_smoke \
+            --dry-run
+          python scripts/uvm_gen/generate_uvm.py \
+            --config scripts/uvm_gen/examples/pe_sbtx_spec.xml \
+            --out-dir /tmp/uvm_gen_smoke \
+            --dry-run
+          python scripts/uvm_regression_runner/regress.py \
+            --config scripts/uvm_regression_runner/regress_list.json \
+            --dry-run
+
+      - name: Run pytest suite
+        run: pytest scripts -v

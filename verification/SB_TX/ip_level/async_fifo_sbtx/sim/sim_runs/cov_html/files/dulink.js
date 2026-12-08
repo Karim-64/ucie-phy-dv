@@ -1,2 +1,0 @@
-var g_data = {"4":["work.Async_fifo_SBTX",98.35,1],"7":["work.BIT_SYNC_SBTX",97.91,1],"1":["work.async_fifo_sbrx_if",99.64,1],"2":["work.async_fifo_sbrx_pkg",33.70,1],"9":["work.async_fifo_sbtx_assertions",85.99,1],"5":["work.fifo_mem_SBTX",82.54,1],"6":["work.fifo_rd_SBTX",98.88,1],"8":["work.fifo_wr_SBTX",68.88,1],"3":["work.tb_top",100.00,1]};
-processDuLinks(g_data);

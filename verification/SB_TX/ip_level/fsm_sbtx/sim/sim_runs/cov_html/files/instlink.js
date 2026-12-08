@@ -1,2 +1,0 @@
-var g_data = {"12":[11,"fsm_sbtx_if_inst",1],"13":[11,"fifo_bfm_if_inst",1],"14":[11,"dut",1],"15":[11,"timer_64_inst",1],"16":[11,"timer_32_inst",1],"17":[11,"timer_1ms_inst",1],"18":[11,"u_fifo_bfm",1],"11":[-1,"tb_top",1],"19":[-1,"fsm_sbtx_pkg",1],"20":[-1,"Universal_pkg",1]};
-processInstLinks(g_data);
