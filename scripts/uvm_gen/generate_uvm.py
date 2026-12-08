@@ -55,19 +55,20 @@ def main(argv: list[str] | None = None) -> int:
 
     written = render_spec(spec, args.out_dir, dry_run=args.dry_run)
 
-    # --- RTL Folder Generation ---
-    rtl_dir = target_dir / "RTL"
-    readme_file = rtl_dir / "README.md"
+    # --- Local RTL Folder Generation (skipped when <rtl_dir> points to shared repo RTL) ---
+    if spec.uses_local_rtl_dir:
+        rtl_dir = target_dir / "RTL"
+        readme_file = rtl_dir / "README.md"
 
-    if not args.dry_run:
-        rtl_dir.mkdir(parents=True, exist_ok=True)
-        readme_file.write_text(
-            "Place your SystemVerilog/Verilog design files (.sv, .v) in this directory.\n",
-            encoding="utf-8",
-        )
+        if not args.dry_run:
+            rtl_dir.mkdir(parents=True, exist_ok=True)
+            readme_file.write_text(
+                "Place your SystemVerilog/Verilog design files (.sv, .v) in this directory.\n",
+                encoding="utf-8",
+            )
 
-    written.append(readme_file)
-    # -----------------------------
+        written.append(readme_file)
+    # --------------------------------------------------------------------------------------
 
     verb = "Would generate" if args.dry_run else "Generated"
     print(f"{verb} {len(written)} files for '{spec.name}':")

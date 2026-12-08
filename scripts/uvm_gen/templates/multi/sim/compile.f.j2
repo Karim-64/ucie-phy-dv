@@ -2,15 +2,18 @@
 # Paths are relative to sim/ (cwd of vlog in regress.py)
 
 +incdir+..
-+incdir+../RTL
++incdir+{{ spec.rtl_dir }}
+{% for inc in spec.incdirs %}
++incdir+{{ inc }}
+{% endfor %}
 
 # 1. RTL Files
-{% if spec.rtl_files %}
-{% for f in spec.rtl_files %}
-../RTL/{{ f }}
+{% if spec.resolved_rtl_files %}
+{% for f in spec.resolved_rtl_files %}
+{{ f }}
 {% endfor %}
 {% else %}
-../RTL/*.sv
+{{ spec.rtl_dir }}/*.sv
 {% endif %}
 
 # 2. Interfaces
@@ -20,6 +23,11 @@
 
 # 3. Verification Packages
 ../packages/{{ spec.name }}_pkg.sv
+{% if spec.env.has_sva %}
 
-# 4. Top-Level Testbench
+# 4. SystemVerilog Assertions (SVA Bind Module)
+../sva/{{ spec.name }}_sva.sv
+{% endif %}
+
+# {% if spec.env.has_sva %}5{% else %}4{% endif %}. Top-Level Testbench
 ../tb/tb_top.sv

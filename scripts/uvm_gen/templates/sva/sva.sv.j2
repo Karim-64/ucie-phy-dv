@@ -1,0 +1,56 @@
+`timescale 1ns/1ps
+// ==============================================================================
+// SystemVerilog Assertions (SVA) Bind Module for {{ spec.name }}
+// ------------------------------------------------------------------------------
+// Bound to {% if spec.dut %}{{ spec.dut.module_name }}{% else %}tb_top{% endif %} in tb/tb_top.sv (vertical-reuse ready:
+// keeps checking internal protocol rules when this block is integrated into
+// a higher-level subsystem such as SB_TX_TOP / MB_TX_TOP / PHY_TOP).
+// ==============================================================================
+module {{ spec.name }}_sva{% if spec.parameters %} #(
+{% for p in spec.parameters %}
+  parameter {{ p.name }} = {{ p.value }}{{ "," if not loop.last }}
+{% endfor %}
+){% endif %} (
+{% for p in spec.sva_ports %}
+  {{ p.port_decl }}{{ "," if not loop.last }}
+{% endfor %}
+);
+
+  // Default sampling clock & reset disable condition
+  default clocking cb @(posedge {{ spec.sva_clock_port }});
+  endclocking
+{% if spec.sva_reset %}
+
+  default disable iff ({{ spec.sva_reset.disable_expr }});
+{% else %}
+
+  // TODO: add your reset disable condition, e.g.: default disable iff (!rst_n);
+  default disable iff (1'b0);
+{% endif %}
+
+  // ----------------------------------------------------------------------------
+  // 1. Sanity / X-Check Assertion (Template — refine for DUT reset behavior)
+  // ----------------------------------------------------------------------------
+{% if spec.sva_sample_output %}
+  property p_no_x_on_{{ spec.sva_sample_output }};
+    !$isunknown({{ spec.sva_sample_output }});
+  endproperty
+  a_no_x_on_{{ spec.sva_sample_output }}: assert property (p_no_x_on_{{ spec.sva_sample_output }})
+    else $error("[{{ spec.upper }}_SVA] Unknown (X/Z) detected on '{{ spec.sva_sample_output }}'");
+  c_valid_{{ spec.sva_sample_output }}: cover property (!$isunknown({{ spec.sva_sample_output }}));
+{% else %}
+  // TODO: add assertions & cover properties for {{ spec.name }} protocol rules:
+  // property p_example;
+  //   req |-> ##[1:4] ack;
+  // endproperty
+  // a_example: assert property (p_example)
+  //   else $error("[{{ spec.upper }}_SVA] Protocol violation");
+  // c_example: cover property (p_example);
+{% endif %}
+
+  // ----------------------------------------------------------------------------
+  // 2. Protocol & Handshake Assertions (Add UCIe 3.0 Spec Rules Here)
+  // ----------------------------------------------------------------------------
+  // TODO: Map each assertion to its Req_ID in docs/vplan/ucie_phy_vplan.csv
+
+endmodule : {{ spec.name }}_sva

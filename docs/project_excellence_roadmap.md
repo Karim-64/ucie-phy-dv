@@ -12,7 +12,7 @@
 | Day | Phase | Initiative | Thesis Ch. | Owner | Status | PR / Link |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
 | **Day 1** | DV-Ops & Tooling | Repo Hygiene & Fast GitHub Actions CI | Ch. 4 | _Team_ | `[x]` Done (ready to push) | `.github/workflows/ci.yml` |
-| **Day 2** | DV-Ops & Tooling | `uvm_gen` Upgrade (`SVA` Bind + `multi` `regress_list` + `pytest`) | Ch. 4 | _TBD_ | `[ ]` Pending | — |
+| **Day 2** | DV-Ops & Tooling | `uvm_gen` Upgrade (`SVA` Bind + Multi-Clock + `<rtl_dir>` + `pytest`) | Ch. 4 | _Team_ | `[x]` Done | `scripts/uvm_gen/` |
 | **Day 3** | DV-Ops & Tooling | Unified Multi-Block Regression Aggregator (`regress_all.py`) | Ch. 4 | _TBD_ | `[ ]` Pending | — |
 | **Day 4** | DV-Ops & Tooling | Interactive HTML Sign-Off Dashboard + GitHub Pages | Ch. 4, 8 | _TBD_ | `[ ]` Pending | — |
 | **Day 5** | Sign-Off Rigor | UCIe 3.0 Spec-to-Verification Traceability Matrix (`vPlan`) | Ch. 3, App. | _TBD_ | `[ ]` Pending | — |
@@ -57,17 +57,17 @@ Alongside each teammate's assigned PHY blocks (`SB_TX`, `SB_RX`, `MB_TX`, `MB_RX
 
 ---
 
-### Day 2 — `uvm_gen` Upgrade (`SVA` Bind + `multi` `regress_list` + `pytest`)
-- **Status:** `[ ]`
-- **Goal:** Bring `multi`-agent mode to full parity with single-agent mode, add standardized `SVA` bind-module generation to both modes, and lock `uvm_gen` down with `pytest`.
-- **Why it helps the team:** Every upcoming `top_level` and remaining IP environment generates ready-to-run `regress.py` configs and SVA bind skeletons in seconds with zero manual setup drift.
+### Day 2 — `uvm_gen` Upgrade (`SVA` Bind + Multi-Clock + `<rtl_dir>` + `pytest`)
+- **Status:** `[x]` Done
+- **Goal:** Add vertical-reuse SVA bind-module generation, multi-clock domain support, direct shared repo `<rtl_dir>` paths, clean `renderer.py` architecture, and a full `pytest` suite to `scripts/uvm_gen`.
+- **Why it helps the team:** Every upcoming `top_level` (including dual-clock `SB_TX_TOP`/`MB_TX_TOP`/CDC) and IP environment generates SVA-bound, regression-ready, directly-wired-to-`rtl/` scaffolds in seconds with zero manual drift.
 - **Deliverables:**
-  - `scripts/uvm_gen/templates/multi/sim/regress_list.json.j2` (matching single-agent parity).
-  - `sva/<env>_sva.sv.j2` bind-module skeleton wired into both single-agent and multi-agent `renderer.py` + `compile.f.j2` + `tb_top.sv.j2`.
-  - `scripts/uvm_gen/tests/` `pytest` suite covering XML parsing, validation failure cases, single-agent generation, and multi-agent generation (executed automatically by Day 1 CI).
+  - `scripts/uvm_gen/templates/sva/sva.sv.j2` bind-module template wired into both single-agent & multi-agent `renderer.py`, `tb_top.sv.j2`, `compile.f.j2`, and `run.do.j2`.
+  - Multi-clock `<clocks>` + per-agent `@clock` support + `<rtl_dir>` / `<incdir>` support + `examples/dual_clk_integration_spec.xml`.
+  - `scripts/uvm_gen/tests/test_uvm_gen.py` `pytest` suite covering all examples, SVA bind, multi-clock, `<rtl_dir>`, and fail-fast validation (executed automatically by CI).
 - **Definition of Done:**
-  - [ ] `pytest scripts/uvm_gen/tests` passes locally and in GitHub Actions CI.
-  - [ ] Generated single-agent and multi-agent examples both pass `regress.py --dry-run` with zero edits.
+  - [x] `test_uvm_gen.py` passes locally and runs automatically in GitHub Actions CI (`pytest scripts -v`).
+  - [x] Generated `pe_sbtx` and dual-clock `cdc_bridge` environments compile and elaborate cleanly with QuestaSim `vlog` + `vopt` (0 errors) and pass `regress.py --dry-run`.
 
 ---
 

@@ -18,7 +18,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .model import DutSpec, ParamSpec, SignalSpec, _substitute
+from .model import (ClockSpec, DutSpec, ParamSpec, ResetSpec, SignalSpec, SvaPortSpec,
+                    _substitute, detect_reset_spec)
 
 
 @dataclass
@@ -26,6 +27,7 @@ class InterfaceSpec:
     name: str                    # short name from the XML, e.g. "in"
     type_name: str               # SystemVerilog interface type, e.g. "pe_sbtx_in_if"
     signals: list[SignalSpec] = field(default_factory=list)
+    clock_name: str = "clk"      # port name on the interface header
 
     @property
     def driven_signals(self) -> list[SignalSpec]:
@@ -48,6 +50,7 @@ class AgentSpec:
     is_active: bool = True       # XML mode="active" -> driver + sequencer are generated
     to_scoreboard: bool = True   # connect agt_aport to the scoreboard
     to_coverage: bool = True     # connect agt_aport to the coverage collector
+    clock_name: str = ""         # clock signal name in tb_top (defaults to primary clock)
     pkg_signals: list[SignalSpec] = field(default_factory=list)  # localparams inlined
 
     # ---- naming ----
@@ -148,6 +151,7 @@ class MultiDutPortSpec:
 class MultiEnvFlags:
     has_scoreboard: bool = True
     has_coverage: bool = True
+    has_sva: bool = True
 
 
 @dataclass
@@ -161,8 +165,17 @@ class MultiEnvSpec:
     dut: DutSpec | None = None           # ports are MultiDutPortSpec
     rtl_files: list[str] = field(default_factory=list)
     env: MultiEnvFlags = field(default_factory=MultiEnvFlags)
+    clocks: list[ClockSpec] = field(default_factory=list)
+    reset: ResetSpec | None = None
 
     is_multi: bool = True
+
+    def __post_init__(self) -> None:
+        if not self.clocks:
+            self.clocks = [ClockSpec(name=self.clock_name)]
+        for a in self.agents:
+            if not a.clock_name:
+                a.clock_name = self.clock_name
 
     @property
     def upper(self) -> str:
@@ -227,3 +240,102 @@ class MultiEnvSpec:
             if a.name == name:
                 return a
         raise KeyError(name)
+
+    @property
+    def uses_local_rtl_dir(self) -> bool:
+        return self.dut is None or self.dut.uses_local_rtl_dir
+
+    @property
+    def rtl_dir(self) -> str:
+        return self.dut.rtl_dir if self.dut is not None else "../RTL"
+
+    @property
+    def resolved_rtl_files(self) -> list[str]:
+        if self.dut is not None and self.dut.rtl_files:
+            return self.dut.resolved_rtl_files
+        if not self.rtl_files:
+            return []
+        base = self.rtl_dir.rstrip("/")
+        return [
+            f.replace("\\", "/") if f.replace("\\", "/").startswith(("..", "/"))
+            else f"{base}/{f.replace(chr(92), '/')}"
+            for f in self.rtl_files
+        ]
+
+    @property
+    def incdirs(self) -> list[str]:
+        return self.dut.incdirs if self.dut is not None else []
+
+    @property
+    def sva_ports(self) -> list[SvaPortSpec]:
+        """Input ports for `<name>_sva`: matches DUT ports when `<dut>` is present,
+        otherwise exposes all clocks plus per-agent interface signals."""
+        ports: list[SvaPortSpec] = []
+        if self.dut is not None:
+            for dp in self.dut.ports:
+                if dp.agent is None:  # type: ignore[attr-defined]
+                    ports.append(
+                        SvaPortSpec(
+                            port_name=dp.dut_port,
+                            sv_type="logic",
+                            unpacked_dims="",
+                            bind_expr=dp.dut_port,
+                            is_clock=True,
+                        )
+                    )
+                else:
+                    agt = self.agent(dp.agent)  # type: ignore[attr-defined]
+                    sig = next(s for s in agt.pkg_signals if s.name == dp.signal)
+                    ports.append(
+                        SvaPortSpec(
+                            port_name=dp.dut_port,
+                            sv_type=sig.sv_type,
+                            unpacked_dims=sig.unpacked_dims,
+                            bind_expr=dp.dut_port,
+                            is_output=sig.is_monitored,
+                        )
+                    )
+            return ports
+
+        for clk in self.clocks:
+            ports.append(
+                SvaPortSpec(
+                    port_name=clk.name,
+                    sv_type="logic",
+                    unpacked_dims="",
+                    bind_expr=clk.name,
+                    is_clock=True,
+                )
+            )
+        for agt in self.agents:
+            for sig in agt.pkg_signals:
+                ports.append(
+                    SvaPortSpec(
+                        port_name=f"{agt.lower}_{sig.name}",
+                        sv_type=sig.sv_type,
+                        unpacked_dims=sig.unpacked_dims,
+                        bind_expr=f"{agt.if_inst}.{sig.name}",
+                        is_output=sig.is_monitored,
+                    )
+                )
+        return ports
+
+    @property
+    def sva_clock_port(self) -> str:
+        for p in self.sva_ports:
+            if p.is_clock:
+                return p.port_name
+        return self.clock_name
+
+    @property
+    def sva_reset(self) -> ResetSpec | None:
+        if self.reset is not None:
+            return self.reset
+        return detect_reset_spec(self.sva_ports)
+
+    @property
+    def sva_sample_output(self) -> str | None:
+        for p in self.sva_ports:
+            if p.is_output and not p.unpacked_dims:
+                return p.port_name
+        return None

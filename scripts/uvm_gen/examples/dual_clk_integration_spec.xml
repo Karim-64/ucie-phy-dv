@@ -1,0 +1,59 @@
+<!-- Example integration spec showing multi-clock domains, direct repo RTL paths, and SVA bind -->
+<uvm_env name="cdc_bridge">
+  <parameters>
+    <parameter name="DATA_WIDTH" value="64"/>
+  </parameters>
+
+  <clocks>
+    <clock name="wr_clk" period="10"/>
+    <clock name="rd_clk" period="4"/>
+  </clocks>
+
+  <reset name="wr_rst_n" active_low="true"/>
+
+  <interfaces>
+    <interface name="wr">
+      <signal name="rst_n" width="1"          direction="drv" idle="1'b1"/>
+      <signal name="valid" width="1"          direction="drv"/>
+      <signal name="data"  width="DATA_WIDTH" direction="drv"/>
+      <signal name="full"  width="1"          direction="mon"/>
+    </interface>
+
+    <interface name="rd">
+      <signal name="rst_n" width="1"          direction="drv" idle="1'b1"/>
+      <signal name="ren"   width="1"          direction="drv"/>
+      <signal name="rdata" width="DATA_WIDTH" direction="mon"/>
+      <signal name="empty" width="1"          direction="mon"/>
+    </interface>
+  </interfaces>
+
+  <agents count="2">
+    <agent name="WR" interface="wr" mode="active" clock="wr_clk" scoreboard="true" coverage="true"/>
+    <agent name="RD" interface="rd" mode="active" clock="rd_clk" scoreboard="true" coverage="true"/>
+  </agents>
+
+  <dut>
+    <module_name>Async_Bridge_Top</module_name>
+    <instance_name>dut</instance_name>
+    <rtl_dir>../../../../rtl/sb/tx</rtl_dir>
+    <incdir>../../../../rtl/pkg</incdir>
+    <rtl_file>../../../../rtl/pkg/Universal_pkg.sv</rtl_file>
+    <rtl_file>Async_Bridge_Top.sv</rtl_file>
+    <port dut_port="wr_clk"   signal="wr_clk"/>
+    <port dut_port="rd_clk"   signal="rd_clk"/>
+    <port dut_port="wr_rst_n" agent="WR" signal="rst_n"/>
+    <port dut_port="wr_valid" agent="WR" signal="valid"/>
+    <port dut_port="wr_data"  agent="WR" signal="data"/>
+    <port dut_port="wr_full"  agent="WR" signal="full"/>
+    <port dut_port="rd_rst_n" agent="RD" signal="rst_n"/>
+    <port dut_port="rd_en"    agent="RD" signal="ren"/>
+    <port dut_port="rd_data"  agent="RD" signal="rdata"/>
+    <port dut_port="rd_empty" agent="RD" signal="empty"/>
+  </dut>
+
+  <env>
+    <has_scoreboard>true</has_scoreboard>
+    <has_coverage>true</has_coverage>
+    <has_sva>true</has_sva>
+  </env>
+</uvm_env>

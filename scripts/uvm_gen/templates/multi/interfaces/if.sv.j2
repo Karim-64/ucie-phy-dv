@@ -3,7 +3,7 @@ interface {{ intf.type_name }}{% if spec.parameters %} #(
   parameter {{ p.name }} = {{ p.value }}{{ "," if not loop.last }}
 {% endfor %}
 ){% endif %} (
-  input wire logic {{ spec.clock_name }}
+  input wire logic {{ intf.clock_name }}
 );
 {% if spec.localparams %}
   // Localparams (not overridable; declared only here -- the package sees their values inlined)
@@ -17,7 +17,7 @@ interface {{ intf.type_name }}{% if spec.parameters %} #(
 {% endfor %}
 {% if intf.driven_signals %}
 
-  clocking drv_cb @(posedge {{ spec.clock_name }});
+  clocking drv_cb @(posedge {{ intf.clock_name }});
     // signals driven by the driver
 {% for s in intf.driven_signals %}
     output {{ s.name }};
@@ -25,7 +25,7 @@ interface {{ intf.type_name }}{% if spec.parameters %} #(
   endclocking
 {% endif %}
 
-  clocking mon_cb @(posedge {{ spec.clock_name }});
+  clocking mon_cb @(posedge {{ intf.clock_name }});
     // signals sampled by the monitor
 {% for s in intf.signals %}
     input  {{ s.name }};

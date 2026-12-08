@@ -7,8 +7,10 @@
 #              -do dump.do
 # ==============================================================================
 
-# 1. Clock
-wave add -group "Clock" /tb_top/{{ spec.clock_name }}
+# 1. Clock(s)
+{% for clk in spec.clocks %}
+wave add -group "Clock" /tb_top/{{ clk.name }}
+{% endfor %}
 {% for a in spec.agents %}
 
 # {{ loop.index + 1 }}. {{ a.name }} Interface ({{ a.if_inst }})
