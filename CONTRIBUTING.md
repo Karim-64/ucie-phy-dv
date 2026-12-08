@@ -43,12 +43,11 @@ Open a Pull Request into `main` when your regression passes and all required CI 
 
 ## 3. Automated GitHub Actions CI Checks
 
-Every Pull Request automatically runs `.github/workflows/ci.yml` (runs in `<2 min`, no Questa license needed):
+Every Pull Request automatically runs `.github/workflows/ci.yml` (runs in `~20 sec`, no Questa license needed):
 
 | Check | Blocking? | What It Does |
 | :--- | :---: | :--- |
-| **Repo Hygiene Guard** (`hygiene-check`) | **Yes** | Blocks PRs that accidentally commit `work/`, `cov_html/`, `design.bin`, `.wlf`, `.ucdb`, `__pycache__/`, `~$*` lock files, or duplicate `(N).sv` files. |
-| **RTL Lint Summary** (`rtl-lint`) | **No** *(Info only)* | Runs Verilator `--lint-only -Wall` across `rtl/` and posts a clean DV warning summary (`LATCH`, `UNDRIVEN`, `WIDTH`, etc.) in the Actions Job Summary. |
+| **Repo Hygiene Guard** (`hygiene-check`) | **Yes** | Blocks PRs that accidentally commit `work/`, `cov_html/`, `design.bin`, `.wlf`, `.ucdb`, `*.bkp`, `__pycache__/`, `~$*` lock files, or duplicate `(N).sv` files. |
 | **Python Automation & Smoke Tests** (`python-tests`) | **Yes** | Compiles all Python scripts, runs `--dry-run` checks on `uvm_gen` & `regress.py`, and executes `pytest scripts`. |
 
 You can also run the hygiene check locally anytime:
@@ -60,7 +59,7 @@ python scripts/ci/check_repo_hygiene.py
 
 ## 4. Verification Quality & Sign-Off Rules
 
-* **RTL Bugs:** Whenever your testbench or lint radar catches an RTL bug, file it using the **RTL Bug** GitHub Issue template (`.github/ISSUE_TEMPLATE/rtl_bug.yml`) and link the issue in the fix PR.
+* **RTL Bugs:** Whenever your testbench catches an RTL bug, file it using the **RTL Bug** GitHub Issue template (`.github/ISSUE_TEMPLATE/rtl_bug.yml`) and link the issue in the fix PR.
 * **Coverage Exclusions:** Every waived line/branch/expression in a `.do` exclusion file must include a clear technical justification (why it is unreachable/waived) for sign-off review.
 * **Tooling Edits (`scripts/`):** When changing `uvm_gen`, `regress.py`, or CI scripts, run `pytest scripts -v` before opening your PR.
 
