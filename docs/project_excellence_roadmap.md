@@ -3,7 +3,7 @@
 > **Core Principle:** Zero wasted effort. Every item below **directly helps the team** (saves hours, catches real RTL bugs, or builds graduation-thesis content automatically) while elevating `ucie-phy-dv` into an industry-grade silicon verification portfolio.
 >
 > **Execution Order:** 4 focused phases — **DV-Ops & Tooling (Days 1–4) → Sign-Off Rigor (Days 5–6) → Technical Depth (Days 7–10) → Storytelling & Showcase (Days 11–12)**.
-> **Cadence:** Work through **1 focused item per day** (1 clean PR per item).
+> **Cadence:** Work through **1 focused item per day** (1 clean PR per item), and log every completed feature + workflow impact in `docs/team_updates/WORKFLOW_CHANGELOG.md`.
 
 ---
 
@@ -54,7 +54,7 @@ Alongside each teammate's assigned PHY blocks (`SB_TX`, `SB_RX`, `MB_TX`, `MB_RX
 - **Definition of Done:**
   - [x] CI workflow passes local checks (`check_repo_hygiene.py`, dry-runs, unit tests) and triggers on PRs to `main`.
   - [x] Zero tracked `__pycache__/`, `sim_runs/` heavy dumps, or duplicate `(N).sv` artifacts remain in git.
-  - [x] `CONTRIBUTING.md` and team update guide (`docs/team_updates/day1_ci_and_hygiene_update.md`) created.
+  - [x] `CONTRIBUTING.md` and living team workflow log (`docs/team_updates/WORKFLOW_CHANGELOG.md`) created.
 
 ---
 

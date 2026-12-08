@@ -63,6 +63,7 @@ FORBIDDEN_EXTENSIONS = frozenset(
         ".pyc",
         ".pyo",
         ".swp",
+        ".bkp",
     }
 )
 

@@ -36,6 +36,7 @@ def test_hygiene_blocks_clutter_and_heavy_sim_outputs() -> None:
         "verification/SB_RX/ip_level/up_down_counter/sim/modelsim.ini",
         "verification/SB_RX/ip_level/Sync_fifo_SBRX/~$Sync_FIFO_SBRX_Verification_Plan.xlsx",
         "verification/MB_TX/ip_level/Synchronizer/sim/vsim_stacktrace.vstf",
+        "verification/SB_TX/top_level/docs/.$SB_TX_Top_UVM_Architecture.drawio.bkp",
     ]
     for rel_path in forbidden:
         assert hygiene.classify_file(rel_path) is not None, f"Missed violation: {rel_path}"
