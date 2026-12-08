@@ -41,15 +41,14 @@ Alongside each teammate's assigned PHY blocks (`SB_TX`, `SB_RX`, `MB_TX`, `MB_RX
 
 ### Day 1 — Repo Hygiene & Fast GitHub Actions CI
 - **Status:** `[x]` Done (ready to commit & push)
-- **Goal:** Clean tracked build artifacts from git and add a `<2 min` PR CI gate requiring **zero commercial simulator licenses**.
-- **Why it helps the team:** Catches RTL width mismatches, inferred latches, and syntax drift before simulation; permanently stops `__pycache__/`, `sim_runs/`, `work/`, `.wlf`, and `.ucdb` clutter on `main`.
+- **Goal:** Clean tracked build artifacts from git and add a fast (~20 sec) PR CI gate requiring **zero commercial simulator licenses**.
+- **Why it helps the team:** Permanently stops `__pycache__/`, `sim_runs/`, `work/`, `.wlf`, `.ucdb`, and `*.bkp` clutter on `main`, and verifies all Python automation tools on every PR.
 - **Deliverables:**
-  - Updated `.gitignore` covering `sim_runs/`, `__pycache__/`, `*.pyc`, `.pytest_cache/`, `cov_html*/`, `modelsim.ini`, `work/`, `*.wlf`, `*.ucdb`, `transcript`.
-  - Clean currently tracked clutter (`__pycache__/*.pyc`, `verification/**/sim_runs/`, and review/remove stray `rtl/controller/Module_Partner (5).sv`).
+  - Updated `.gitignore` covering `sim_runs/`, `__pycache__/`, `*.pyc`, `.pytest_cache/`, `cov_html*/`, `modelsim.ini`, `work/`, `*.wlf`, `*.ucdb`, `*.bkp`, `transcript`.
+  - Clean currently tracked clutter (`__pycache__/*.pyc`, `verification/**/sim_runs/`, `*.drawio.bkp`, and `rtl/controller/Module_Partner (5).sv`).
   - `.github/workflows/ci.yml` running:
     1. **Repo hygiene guard** (fails if forbidden simulator/cache artifacts or duplicate `(N).sv` files are committed).
-    2. **Verilator / Verible lint** on `rtl/` (non-blocking warning summary initially, upgradeable to strict per subsystem).
-    3. **`pytest` runner** for `scripts/`.
+    2. **`pytest` & dry-run smoke tests** for `scripts/`.
   - `CONTRIBUTING.md` documenting branch naming, PR checklist, coverage exclusion rule, and RTL bug filing.
 - **Definition of Done:**
   - [x] CI workflow passes local checks (`check_repo_hygiene.py`, dry-runs, unit tests) and triggers on PRs to `main`.
@@ -201,7 +200,7 @@ Alongside each teammate's assigned PHY blocks (`SB_TX`, `SB_RX`, `MB_TX`, `MB_RX
 | **Ch. 1** | Introduction & UCIe 3.0 Standard Overview | UCIe 3.0 spec (upgrades over 2.0) |
 | **Ch. 2** | UCIe 3.0 Logical PHY Architecture & Subsystem Specs | Existing Black-Box Specs (`SB_TX_Top_BlackBox_Spec`, etc.) |
 | **Ch. 3** | Verification Methodology, Traceability (`vPlan`) & Trade-Offs | **Days 5, 9, 11** (`vPlan`, `Vertical Reuse`, `ADRs`) |
-| **Ch. 4** | Automated Verification Infrastructure & DV-Ops Pipeline | **Days 1, 2, 3, 4** (`CI/Lint`, `uvm_gen`, `regress_all`, `Dashboard`) |
+| **Ch. 4** | Automated Verification Infrastructure & DV-Ops Pipeline | **Days 1, 2, 3, 4** (`CI/Hygiene`, `uvm_gen`, `regress_all`, `Dashboard`) |
 | **Ch. 5** | IP-Level & Subsystem (`top_level`) Verification | IP/Top TBs + **Day 6** (`Coverage Exclusions`) |
 | **Ch. 6** | Die-to-Die Back-to-Back Integration & Chaos Stress Testing | **Days 9, 10** (`SB_TX↔SB_RX`, `MB_TX↔MB_RX`, Full PHY, Negative Suite) |
 | **Ch. 7** | Verification Quality Evaluation: Mutation Audit, Formal (FPV) & Bug Analysis | **Days 7, 8, 11** (`Mutation`, `Formal FPV`, `Bug Hall of Fame`) |

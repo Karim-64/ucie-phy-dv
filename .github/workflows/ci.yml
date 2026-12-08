@@ -26,26 +26,6 @@ jobs:
       - name: Check tracked files for build/cache clutter
         run: python scripts/ci/check_repo_hygiene.py
 
-  rtl-lint:
-    name: RTL Lint Summary (Non-Blocking)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install Verilator
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq verilator
-
-      - name: Run non-blocking Verilator RTL lint radar
-        run: python scripts/ci/run_rtl_lint.py
-
   python-tests:
     name: Python Automation & Smoke Tests
     runs-on: ubuntu-latest

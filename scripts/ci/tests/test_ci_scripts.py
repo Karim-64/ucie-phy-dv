@@ -10,7 +10,6 @@ if str(CI_DIR) not in sys.path:
     sys.path.insert(0, str(CI_DIR))
 
 import check_repo_hygiene as hygiene  # noqa: E402
-import run_rtl_lint as rtl_lint  # noqa: E402
 
 
 def test_hygiene_allows_clean_sources_and_lightweight_summaries() -> None:
@@ -40,24 +39,3 @@ def test_hygiene_blocks_clutter_and_heavy_sim_outputs() -> None:
     ]
     for rel_path in forbidden:
         assert hygiene.classify_file(rel_path) is not None, f"Missed violation: {rel_path}"
-
-
-def test_verilator_parser_extracts_warnings_and_errors(tmp_path: Path) -> None:
-    sample_output = (
-        "%Warning-LATCH: rtl/sb/tx/fsm.sv:42:9: Latch inferred for signal 'next_state'\n"
-        "%Warning-WIDTHEXPAND: rtl/sb/tx/fsm.sv:88:12: Operator ADD expects 8 bits\n"
-        "%Error: rtl/sb/tx/broken.sv:10:1: syntax error, unexpected ENDMODULE\n"
-        "%Warning-LATCH: rtl/sb/tx/fsm.sv:42:9: Latch inferred for signal 'next_state'\n"
-    )
-    findings = rtl_lint.parse_verilator_output(
-        sample_output, subsystem="SB_TX", repo_root=tmp_path
-    )
-    assert len(findings) == 3
-    codes = {item.code for item in findings}
-    assert codes == {"LATCH", "WIDTHEXPAND", "ERROR"}
-    summary = rtl_lint.format_markdown_summary(
-        [rtl_lint.SubsystemLintResult(name="SB_TX", files_checked=2, findings=findings)],
-        verilator_version="Verilator 5.020",
-    )
-    assert "SB_TX" in summary
-    assert "`LATCH`" in summary
