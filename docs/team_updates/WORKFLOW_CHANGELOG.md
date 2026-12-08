@@ -13,6 +13,34 @@
 
 ---
 
+## Regression Coverage Upgrade — 3 Separate Detailed HTML Reports & Clean `cov_report.txt` *(2026-12-08)*
+
+### What Changed
+* **3 Separate Local HTML Coverage Reports (`python regress.py -j 4 --html-cov`):**
+  * `sim_runs/cov_html_code/index.html` — Detailed **Code Coverage** (`-code bcesft -details`, scoped strictly to your DUT when `dut_module` or `dut_instance` is set).
+  * `sim_runs/cov_html_cvg/index.html` — Detailed **Functional Coverage** (`-cvg -details -binrhs`, every covergroup/coverpoint/bin RHS).
+  * `sim_runs/cov_html_assert/index.html` — Detailed **SVA Assertions & Cover Directives** (`-assert -directive -details`).
+  * All `cov_html*/` folders stay **strictly local** (ignored by `.gitignore` and guarded by CI).
+* **Clean, Zero-Noise `cov_report.txt` (~60–100 lines instead of 7,000+ lines):**
+  * Replaced the noisy all-instance dump with 3 concise sections: **1. DUT Code Coverage Summary**, **2. Functional Coverage Summary**, and **3. SVA Assertions & Cover Directives**.
+* **Parsed Coverage Metrics in `summary.json` + Auto-Wired `dut_module` in `uvm_gen`:**
+  * `summary.json` now includes a structured `"coverage"` block (`code_pct`, `code_metrics`, `functional_pct`, `covergroup_types`, `assertions_total/passed/failed`).
+  * `uvm_gen` now populates `"dut_module"` in generated `sim/regress_list.json` automatically when `<dut>` is declared.
+  * Added `scripts/uvm_regression_runner/tests/test_regress.py` (executed automatically in GitHub Actions CI).
+
+### How This Affects Your Daily Work
+| Before | Now |
+| :--- | :--- |
+| Mixed `cov_html/` + no separate Code or Assertion HTML reports | `--html-cov` builds **3 dedicated local HTML reports** (`cov_html_code/`, `cov_html_cvg/`, `cov_html_assert/`). |
+| 7,000+ lines of TB interface toggle noise in `cov_report.txt` | Clean ~65-line DUT + Covergroup + SVA summary readable directly on GitHub. |
+| `summary.json` only had pass/fail test counts | `summary.json` now carries full parsed code/functional/SVA coverage numbers automatically. |
+
+### Action Needed From Teammates
+* Add `"dut_module": "<Your_DUT_Module_Name>"` (or `"dut_instance": "/tb_top/dut"` for `top_level` hierarchies) to your existing block's `regress_list.json`, or pass `--dut-module <NAME>` on the CLI.
+* Copy the updated `scripts/uvm_regression_runner/regress.py` into existing block `sim/` folders (or run `python ../../../../scripts/uvm_regression_runner/regress.py -j 4 --html-cov`).
+
+---
+
 ## Day 2 — `uvm_gen` Integration Upgrade: SVA Bind, Multi-Clock Domains, Direct RTL Paths & `pytest` *(2026-12-08)*
 
 ### What Changed

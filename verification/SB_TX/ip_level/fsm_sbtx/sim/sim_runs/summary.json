@@ -2,6 +2,22 @@
   "total": 19,
   "passed": 19,
   "failed": 0,
+  "coverage": {
+    "code_pct": 99.44,
+    "code_metrics": {
+      "branches": 100.0,
+      "conditions": 96.66,
+      "fsm_states": 100.0,
+      "fsm_transitions": 100.0,
+      "statements": 100.0,
+      "toggles": 100.0
+    },
+    "functional_pct": 98.88,
+    "covergroup_types": 5,
+    "assertions_total": 1,
+    "assertions_passed": 1,
+    "assertions_failed": 0
+  },
   "results": [
     {
       "job": {

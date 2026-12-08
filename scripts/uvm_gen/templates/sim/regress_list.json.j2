@@ -1,5 +1,8 @@
 {
   "top_module": "tb_top",
+{% if spec.dut %}
+  "dut_module": "{{ spec.dut.module_name }}",
+{% endif %}
   "compile_file": "compile.f",
   "default_timeout_sec": 300,
   "vlog_opts": [],

@@ -50,6 +50,7 @@ vsim -version
 ```json
 {
   "top_module": "top_tb",
+  "dut_module": "TX_FSM_SBTX",
   "compile_file": "compile.f",
   "default_timeout_sec": 300,
   "vlog_opts": [],
@@ -80,6 +81,8 @@ vsim -version
 ### Field Reference
 
 * `top_module` *(required)*: Name of your top-level testbench module (e.g., `top_tb`).
+* `dut_module` *(optional, recommended)*: DUT module name used to scope code coverage strictly to your DUT (`-du=work.<dut_module>`), removing noisy TB/interface lines from `cov_report.txt` and `cov_html_code/`.
+* `dut_instance` *(optional)*: Hierarchical DUT instance path (e.g., `"/tb_top/dut"`) for recursive subsystem/top-level code coverage (`-instance=<path>`). Takes precedence over `dut_module` when both are set.
 * `compile_file` *(required)*: Path to your `.f` file list, resolved relative to the JSON config file.
 * `default_timeout_sec` *(optional, default `300`)*: Wall-clock timeout per `vsim` job in seconds.
 * `vlog_opts`, `vopt_opts`, `vsim_opts` *(optional)*: Extra simulator flags appended globally.
@@ -101,8 +104,10 @@ vsim -version
 | `-j, --jobs N` | `4` | Number of parallel `vsim` workers. |
 | `-t, --test SUBSTR` | `None` | Run only tests whose name contains `SUBSTR`. |
 | `--seed INT` | `None` | Override all seeds and run each matched test once with this exact seed. |
-| `--cov` | `False` | Compile with `+cover=bcesft`, save `cov.ucdb` per run, merge into `merged.ucdb`, and generate `cov_report.txt`. |
-| `--html-cov` | `False` | Same as `--cov`, plus generates detailed HTML reports at `sim_runs/cov_html/index.html` (code + functional) and `sim_runs/cov_html_cvg/index.html` (detailed functional covergroups with bin RHS). |
+| `--cov` | `False` | Compile with `+cover=bcesft`, save `cov.ucdb` per run, merge into `merged.ucdb`, generate clean 3-section `cov_report.txt`, and embed parsed coverage metrics in `summary.json`. |
+| `--html-cov` | `False` | Same as `--cov`, plus generates **3 separate detailed local HTML reports**: `sim_runs/cov_html_code/index.html` (DUT code), `sim_runs/cov_html_cvg/index.html` (functional covergroups with bin RHS), and `sim_runs/cov_html_assert/index.html` (SVA assertions & cover directives). |
+| `--dut-module NAME` | `None` | CLI override for `dut_module` (`-du=work.<NAME>`). |
+| `--dut-instance PATH` | `None` | CLI override for `dut_instance` (`-instance=<PATH>`). |
 | `--waves` | `False` | Logs full waveforms (`log -r /*`) for every run. Keep off during large regressions to avoid disk I/O bottlenecks. |
 | `--skip-compile` | `False` | Skips `vlib`/`vlog`/`vopt` and reuses the existing `sim_runs/work` library. |
 | `--no-repro` | `False` | Hides the copy-pasteable Questa GUI & Visualizer repro commands printed after failures. |

@@ -24,7 +24,7 @@ ucli.key
 *.ucdb
 cov_work/
 cov_html/
-cov_html_cvg/
+cov_html_*/
 
 # --- Regression runs: ignore heavy outputs, keep lightweight summaries ---
 **/sim_runs/*
