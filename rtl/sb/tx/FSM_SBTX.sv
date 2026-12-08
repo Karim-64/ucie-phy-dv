@@ -10,12 +10,13 @@ to achieve some functions including :
 //---------------------------------------*/
 
 
+`timescale 1ns/1ps
 import Universal_pkg::*;
 
 module TX_FSM_SBTX 
 (
 input  logic  CLK,RST_n        ,        //  SB clock&reset signals
-input  logic [1:0] OPCODE      ,        //  opcode signal that indicate whether we are in the reset/sbinit states (pattern states) or active/training states (operational states)
+input  logic [2:0] OPCODE      ,        //  3-bit LTSM_state opcode (RESET vs SBINIT vs operational states)
 input  logic  Empty_Flag       ,        //  empty flag of the fifo to load the serializer
 input  logic  Patt_Recev       ,        //  signal from the pattern detector to mark that it received the pattern
 input  logic  Send_Pattern     ,        //  signal from the Controller to mark starting the clock pattern cycle
@@ -37,7 +38,7 @@ output logic  Ser_Done                  //  signal to indicate that the Whole Me
 logic [$clog2(PATTERN_CYCLES)-1:0] count_pattern_times;  // counter to count the 4 times the pattern is sent after being detected on the Receiver
 logic [$clog2(TIMER_CYCLES)-1:0]   count_timer_times;    // counter to count the 8 times we alternate between sending the pattern 1ms and holding for 1ms
 logic Patt_Recev_reg;                                    // register to save the pattern received signal from the controller
-logic alarm_64_reg,patt_alarm_reg,Data_Marker_Out_reg,Patt_Sent; 
+logic alarm_64_reg,patt_alarm_reg,Data_Marker_Out_reg,Patt_Sent,fifo_frame_reg; 
 
 //******************************************************************//
 
@@ -69,8 +70,12 @@ case (current_state)
 IDLE : begin 
 
   case (OPCODE)
-        
-        RESET_SBINIT: begin 
+
+        RESET: begin
+              next_state = IDLE;
+        end
+
+        SBINIT: begin 
              
               if (Patt_Sent) begin            
 
@@ -111,7 +116,7 @@ Pattern_Operational: begin
 
      if(alarm_32) begin 
 
-        if(Patt_Recev_reg) 
+        if(Patt_Recev || Patt_Recev_reg) 
          next_state=Pattern_Detected;
         else 
          next_state=current_state;
@@ -128,7 +133,11 @@ end
 
 Pattern_Not_Operational: begin 
 
- if(~alarm_1ms) begin 
+ if(Patt_Recev || Patt_Recev_reg) begin
+
+   next_state=Pattern_Detected;
+
+ end else if(~alarm_1ms) begin 
 
    next_state=current_state;
 
@@ -175,25 +184,25 @@ if(!RST_n) begin
   count_pattern_times<='b0;
   count_timer_times<='b0;
 
-end else if (alarm_1ms) begin 
+end else begin
 
-  if(count_timer_times == TIMER_CYCLES-1)
-     count_timer_times<='b0;
-  else 
-     count_timer_times<=count_timer_times+1;
+  if (next_state == Pattern_Detected || OPCODE != SBINIT) begin
+    count_timer_times <= 'b0;
+  end else if (alarm_1ms) begin
+    if (count_timer_times == TIMER_CYCLES-1)
+      count_timer_times <= 'b0;
+    else
+      count_timer_times <= count_timer_times + 1;
+  end
 
-end else if (current_state== Pattern_Detected) begin 
+  if (current_state == Pattern_Detected && alarm_32) begin
+    if (count_pattern_times == PATTERN_CYCLES-1)
+      count_pattern_times <= 'b0;
+    else
+      count_pattern_times <= count_pattern_times + 1;
+  end
 
-  if(alarm_32) begin 
-
-   if(count_pattern_times == PATTERN_CYCLES-1)
-     count_pattern_times<='b0;
-   else 
-     count_pattern_times<=count_pattern_times+1; 
-
-  end 
-
-end 
+end
 
 end
 
@@ -214,8 +223,13 @@ case (current_state)
 IDLE: begin 
 
 case (OPCODE)
-        
-        RESET_SBINIT: begin 
+
+        RESET: begin
+              FIFO_RD        = 1'b0;
+              Out_Reset_Mess = 1'b0;
+        end
+
+        SBINIT: begin 
              
              if (Patt_Sent) begin             
 
@@ -284,7 +298,7 @@ Ser_En=1'b1;
 
 if(alarm_32) begin 
  
- if(~Data_Marker_Out_reg & ~Send_Pattern)
+ if(fifo_frame_reg && ~Data_Marker_Out_reg)
     Ser_Done=1'b1;
 
 end 
@@ -304,27 +318,35 @@ always_ff @(posedge CLK or negedge RST_n) begin
         patt_alarm_reg       <= 'b0;
         Data_Marker_Out_reg  <= 'b0;
         Patt_Sent            <= 'b0;
+        fifo_frame_reg       <= 'b0;
     end else begin  
         // Save control signals when asserted
         if (Patt_Cycle_Done)       Patt_Sent <= 1'b1;
         if (Patt_Recev)            Patt_Recev_reg <= 1'b1;
         if (alarm_64)              alarm_64_reg <= 1'b1;
         if (patt_alarm)            patt_alarm_reg <= 1'b1;
-        if (FIFO_RD)               Data_Marker_Out_reg <=Data_Marker_Out;
+        if (FIFO_RD) begin
+            Data_Marker_Out_reg <= Data_Marker_Out;
+            fifo_frame_reg      <= 1'b1;
+        end
+        if (Out_Reset_Mess)        fifo_frame_reg <= 1'b0;
 
         // Clear signals on specific conditions
         if (alarm_32) begin
             alarm_64_reg        <= 'b0;
             Data_Marker_Out_reg <= 'b0;
+            fifo_frame_reg      <= 'b0;
         end
 
         if (alarm_1ms) begin
             patt_alarm_reg <= 'b0;
+            alarm_64_reg   <= 'b0;
         end
 
-        // Reset Patt_Sent when leaving RESET_SBINIT state
-        if (OPCODE != RESET_SBINIT) begin
-            Patt_Sent <= 'b0;
+        // Reset Patt_Sent & Patt_Recev_reg when leaving SBINIT state
+        if (OPCODE != SBINIT) begin
+            Patt_Sent      <= 'b0;
+            Patt_Recev_reg <= 'b0;
         end
     end
 end

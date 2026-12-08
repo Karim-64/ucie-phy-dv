@@ -13,7 +13,7 @@ module Decoder_SBTX #(parameter NC=32)
 (
 input  logic  CLK,RST_n                             ,     // LCLK and its domain reset
 
-input  logic [1:0] state                            ,     // state of the LTSM to indicate the operation mode of the Decoder 
+input  logic [2:0] state                            ,     // 3-bit LTSM_state to indicate the operation mode of the Decoder 
 
 input logic Progress_Stop                           ,     //signal to stop decoding Messages from the D2D to prepare for TRAINERROR State
 
@@ -167,8 +167,8 @@ always_comb begin                    //************ State Transition Logic *****
 
         IDLE: begin
 
-            next_state = (state == RESET_SBINIT || state == Other_State) ? (~Empty_Flag ? Unsupported_Request_Header : current_state) :
-                         ((state == active & ~Progress_Stop) ?                          // stop writing Messages to the Async FIFO to prepare for the TRAINERROR/PHYRETRAIN State
+            next_state = (state != ACTIVE) ? (~Empty_Flag ? Unsupported_Request_Header : current_state) :
+                         ((state == ACTIVE & ~Progress_Stop) ?                          // stop writing Messages to the Async FIFO to prepare for the TRAINERROR/PHYRETRAIN State
                          (~Empty_Flag ? D2D_Header : current_state) : current_state); 
                             
         end
@@ -226,11 +226,11 @@ Comp_Marker=1'b0;
     
     if(~Empty_Flag) begin 
 
-     if(state == RESET_SBINIT || state == Other_State)
+     if(state != ACTIVE)
         
         RD_EN=1'b1;
 
-      else if (state == active & ~Progress_Stop)
+      else if (state == ACTIVE & ~Progress_Stop)
 
         RD_EN=1'b1;
 

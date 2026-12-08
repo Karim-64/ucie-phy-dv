@@ -1,2 +1,0 @@
-var g_data = {"7":["work.TX_FSM_SBTX",99.44,1],"8":["work.Timer_SBTX",77.50,1],"9":["work.Timer_ms_SBTX",100.00,1],"5":["work.Universal_pkg",0.00,1],"10":["work.fifo_bfm",91.66,1],"2":["work.fifo_bfm_if",100.00,1],"1":["work.fsm_sbtx_if",100.00,1],"3":["work.fsm_sbtx_pkg",63.06,1],"4":["work.tb_top",100.00,1]};
-processDuLinks(g_data);
