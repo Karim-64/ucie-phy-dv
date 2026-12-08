@@ -61,6 +61,8 @@ class RegressionConfig:
     vopt_opts: list[str]
     vsim_opts: list[str]
     jobs: list[SimJob]
+    dut_module: str | None = None
+    dut_instance: str | None = None
 
 
 @dataclass
@@ -85,6 +87,8 @@ def load_config(
     config_path: Path,
     test_filter: str | None = None,
     seed_override: int | None = None,
+    dut_module_override: str | None = None,
+    dut_instance_override: str | None = None,
 ) -> RegressionConfig:
     """Parse and validate the JSON regression testlist."""
     if not config_path.is_file():
@@ -99,6 +103,12 @@ def load_config(
     top_module: str = str(raw["top_module"])
     compile_file: Path = (config_path.parent / raw["compile_file"]).resolve()
     default_timeout: int = int(raw.get("default_timeout_sec", 300))
+    dut_module_raw = dut_module_override if dut_module_override is not None else raw.get("dut_module")
+    dut_instance_raw = (
+        dut_instance_override if dut_instance_override is not None else raw.get("dut_instance")
+    )
+    dut_module: str | None = str(dut_module_raw).strip() if dut_module_raw else None
+    dut_instance: str | None = str(dut_instance_raw).strip() if dut_instance_raw else None
 
     if not compile_file.is_file():
         raise FileNotFoundError(f"Compile file list not found: {compile_file}")
@@ -145,6 +155,8 @@ def load_config(
         vopt_opts=vopt_opts,
         vsim_opts=vsim_opts,
         jobs=jobs,
+        dut_module=dut_module,
+        dut_instance=dut_instance,
     )
 
 
@@ -553,99 +565,252 @@ class LocalQuestaRunner(RunnerBackend):
 # Coverage Merging & Reporting
 # ---------------------------------------------------------------------------
 
+_CODE_METRIC_RE = re.compile(
+    r"^\s*(Statements|Branches|Conditions|Expressions|FSM States|FSM Transitions|Toggles)"
+    r"\s+\d+\s+\d+\s+\d+\s+(?:[\d.]+\s+)?([\d.]+)%",
+    re.MULTILINE,
+)
+_CVG_TOTAL_RE = re.compile(
+    r"TOTAL\s+COVERGROUP\s+COVERAGE:\s*([\d.]+)%(?:\s+COVERGROUP\s+TYPES:\s*(\d+))?",
+    re.IGNORECASE,
+)
+_CVG_SUMMARY_ROW_RE = re.compile(
+    r"^\s*Covergroups\s+(\d+)\s+\S+\s+\S+\s+\S+\s+([\d.]+)%",
+    re.MULTILINE,
+)
+_ASSERT_ROW_RE = re.compile(r"^\s+(\d+)\s+(\d+)\s*$")
 
-def merge_coverage(results: list[SimResult], run_root: Path, html_report: bool) -> None:
-    """Merge all .ucdb databases and generate text (and optional HTML) reports."""
+
+def build_dut_scope_args(
+    dut_module: str | None = None, dut_instance: str | None = None
+) -> list[str]:
+    """Return Questa `vcover report` scope flags (-instance=... or -du=...)."""
+    if dut_instance:
+        return [f"-instance={dut_instance}"]
+    if dut_module:
+        du = dut_module if "." in dut_module else f"work.{dut_module}"
+        return [f"-du={du}"]
+    return []
+
+
+def parse_cov_report_summary(text: str) -> dict[str, Any]:
+    """Extract clean code, functional, and assertion metrics from cov_report.txt."""
+    code_metrics: dict[str, float] = {}
+    for match in _CODE_METRIC_RE.finditer(text):
+        key = match.group(1).lower().replace(" ", "_")
+        # Keep the first occurrence (the DUT-scoped code section)
+        code_metrics.setdefault(key, float(match.group(2)))
+
+    code_avg = (
+        round(sum(code_metrics.values()) / len(code_metrics), 2)
+        if code_metrics
+        else None
+    )
+
+    cvg_match = _CVG_TOTAL_RE.search(text)
+    if cvg_match:
+        functional_pct = float(cvg_match.group(1))
+        covergroup_types = int(cvg_match.group(2)) if cvg_match.group(2) else None
+    else:
+        cvg_row = _CVG_SUMMARY_ROW_RE.search(text)
+        functional_pct = float(cvg_row.group(2)) if cvg_row else None
+        covergroup_types = int(cvg_row.group(1)) if cvg_row else None
+
+    assertions_total = 0
+    assertions_failed = 0
+    assertions_passed = 0
+    in_assert_section = False
+    for raw_line in text.splitlines():
+        stripped = raw_line.strip()
+        if stripped.startswith("ASSERTION RESULTS"):
+            in_assert_section = True
+            continue
+        if in_assert_section and (
+            stripped.startswith("DIRECTIVE")
+            or stripped.startswith("Total Coverage")
+            or stripped.startswith("===")
+        ):
+            in_assert_section = False
+            continue
+        if in_assert_section:
+            row_match = _ASSERT_ROW_RE.match(raw_line)
+            if row_match:
+                fail_cnt = int(row_match.group(1))
+                pass_cnt = int(row_match.group(2))
+                assertions_total += 1
+                if fail_cnt > 0:
+                    assertions_failed += 1
+                elif pass_cnt > 0:
+                    assertions_passed += 1
+
+    return {
+        "code_pct": code_avg,
+        "code_metrics": code_metrics,
+        "functional_pct": functional_pct,
+        "covergroup_types": covergroup_types,
+        "assertions_total": assertions_total,
+        "assertions_passed": assertions_passed,
+        "assertions_failed": assertions_failed,
+    }
+
+
+def _append_section_header(report_txt: Path, title: str, first: bool = False) -> None:
+    """Write a readable section banner to cov_report.txt."""
+    mode = "w" if first else "a"
+    banner = ("" if first else "\n") + "=" * 78 + f"\n>>> {title}\n" + "=" * 78 + "\n"
+    with report_txt.open(mode, encoding="utf-8") as fh:
+        fh.write(banner)
+
+
+def merge_coverage(
+    results: list[SimResult],
+    run_root: Path,
+    html_report: bool,
+    dut_module: str | None = None,
+    dut_instance: str | None = None,
+) -> dict[str, Any] | None:
+    """Merge all .ucdb databases and generate clean text + 3 separate detailed HTML reports."""
     ucdbs = [str(r.ucdb_path) for r in results if r.ucdb_path is not None]
     if not ucdbs:
         log.warning("No .ucdb coverage files found to merge.")
-        return
+        return None
 
     merged_ucdb = run_root / "merged.ucdb"
     report_txt = run_root / "cov_report.txt"
     merge_log = run_root / "vcover.log"
+    dut_scope = build_dut_scope_args(dut_module=dut_module, dut_instance=dut_instance)
+    scope_label = dut_instance or dut_module or "ALL INSTANCES (set dut_module in regress_list.json to filter)"
 
     log.info("Merging %d coverage database(s) into %s", len(ucdbs), merged_ucdb)
     rc = run_cmd(["vcover", "merge", str(merged_ucdb), *ucdbs], cwd=run_root, log_file=merge_log)
     if rc != 0:
         log.error("vcover merge failed. Check %s", merge_log)
-        return
+        return None
 
+    # Clean, executive-readable cov_report.txt (3 focused sections, zero TB noise)
+    # Note: QuestaSim ignores -summary with -du=<module> (vcover-17225), so omit -summary for -du.
+    code_summary_flag = [] if (dut_module and not dut_instance) else ["-summary"]
+    _append_section_header(report_txt, f"1. DUT CODE COVERAGE SUMMARY ({scope_label})", first=True)
+    size_before_code = report_txt.stat().st_size
     run_cmd(
-        ["vcover", "report", "-details", "-output", str(report_txt), str(merged_ucdb)],
+        [
+            "vcover",
+            "report",
+            *dut_scope,
+            "-code",
+            "bcesft",
+            *code_summary_flag,
+            "-append",
+            "-output",
+            str(report_txt),
+            str(merged_ucdb),
+        ],
         cwd=run_root,
         log_file=merge_log,
         append=True,
     )
-    log.info("Text coverage report written to %s", report_txt)
+    if dut_scope and report_txt.stat().st_size == size_before_code:
+        log.warning(
+            "DUT coverage filter %s produced empty output — verify dut_module/dut_instance spelling.",
+            " ".join(dut_scope),
+        )
+
+    _append_section_header(report_txt, "2. FUNCTIONAL COVERAGE (COVERGROUPS) SUMMARY")
+    run_cmd(
+        [
+            "vcover",
+            "report",
+            "-cvg",
+            "-summary",
+            "-append",
+            "-output",
+            str(report_txt),
+            str(merged_ucdb),
+        ],
+        cwd=run_root,
+        log_file=merge_log,
+        append=True,
+    )
+
+    _append_section_header(report_txt, "3. SVA ASSERTIONS & COVER DIRECTIVES")
+    run_cmd(
+        [
+            "vcover",
+            "report",
+            "-assert",
+            "-directive",
+            "-details",
+            "-append",
+            "-output",
+            str(report_txt),
+            str(merged_ucdb),
+        ],
+        cwd=run_root,
+        log_file=merge_log,
+        append=True,
+    )
+    log.info("Clean text coverage report written to %s", report_txt)
 
     if html_report:
-        html_dir = run_root / "cov_html"
-        rc_html = run_cmd(
-            [
-                "vcover",
-                "report",
-                "-html",
-                "-details",
-                "-binrhs",
-                "-output",
-                str(html_dir),
-                str(merged_ucdb),
-            ],
-            cwd=run_root,
-            log_file=merge_log,
-            append=True,
-        )
-        if rc_html != 0:
-            log.error("vcover HTML coverage report failed. Check %s", merge_log)
-        else:
-            log.info("HTML coverage report written to %s", html_dir / "index.html")
-
-        cvg_html_dir = run_root / "cov_html_cvg"
-        rc_cvg = run_cmd(
-            [
-                "vcover",
-                "report",
-                "-html",
-                "-details",
-                "-cvg",
-                "-binrhs",
-                "-output",
-                str(cvg_html_dir),
-                str(merged_ucdb),
-            ],
-            cwd=run_root,
-            log_file=merge_log,
-            append=True,
-        )
-        if rc_cvg != 0:
-            log.error("vcover functional (covergroup) HTML report failed. Check %s", merge_log)
-        else:
-            log.info(
-                "HTML functional (covergroup) report written to %s",
-                cvg_html_dir / "index.html",
+        html_targets: list[tuple[str, Path, list[str]]] = [
+            (
+                "Code Coverage",
+                run_root / "cov_html_code",
+                ["-html", "-details", "-code", "bcesft", *dut_scope],
+            ),
+            (
+                "Functional Coverage (Covergroups)",
+                run_root / "cov_html_cvg",
+                ["-html", "-details", "-cvg", "-binrhs"],
+            ),
+            (
+                "Assertions & Directives (SVA)",
+                run_root / "cov_html_assert",
+                ["-html", "-details", "-assert", "-directive"],
+            ),
+        ]
+        for label, out_dir, flags in html_targets:
+            rc_html = run_cmd(
+                ["vcover", "report", *flags, "-output", str(out_dir), str(merged_ucdb)],
+                cwd=run_root,
+                log_file=merge_log,
+                append=True,
             )
+            if rc_html != 0:
+                log.error("vcover %s HTML report failed. Check %s", label, merge_log)
+            else:
+                log.info("HTML %-34s -> %s", label, out_dir / "index.html")
+
+    if report_txt.is_file():
+        return parse_cov_report_summary(report_txt.read_text(encoding="utf-8", errors="ignore"))
+    return None
 
 
-def write_json_summary(results: list[SimResult], run_root: Path) -> Path:
+def write_json_summary(
+    results: list[SimResult],
+    run_root: Path,
+    coverage: dict[str, Any] | None = None,
+) -> Path:
     """Write a machine-readable JSON summary for CI dashboards or post-processing."""
     summary_path = run_root / "summary.json"
     passed_cnt = sum(1 for r in results if r.status == "PASS")
     failed_cnt = len(results) - passed_cnt
 
-    payload = {
+    payload: dict[str, Any] = {
         "total": len(results),
         "passed": passed_cnt,
         "failed": failed_cnt,
-        "results": [
-            {
-                **asdict(r),
-                "log_path": str(r.log_path),
-                "ucdb_path": str(r.ucdb_path) if r.ucdb_path else None,
-            }
-            for r in results
-        ],
     }
+    if coverage is not None:
+        payload["coverage"] = coverage
+    payload["results"] = [
+        {
+            **asdict(r),
+            "log_path": str(r.log_path),
+            "ucdb_path": str(r.ucdb_path) if r.ucdb_path else None,
+        }
+        for r in results
+    ]
     summary_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return summary_path
 
@@ -746,7 +911,23 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--html-cov",
         action="store_true",
-        help="Generate detailed HTML coverage reports: cov_html/ (code+functional) and cov_html_cvg/ (functional covergroups) (implies --cov)",
+        help=(
+            "Generate 3 separate detailed HTML reports: cov_html_code/ (DUT code), "
+            "cov_html_cvg/ (functional covergroups), and cov_html_assert/ (SVA assertions/covers) "
+            "(implies --cov)"
+        ),
+    )
+    parser.add_argument(
+        "--dut-module",
+        type=str,
+        default=None,
+        help="Override dut_module for DUT-scoped code coverage (-du=work.<module>)",
+    )
+    parser.add_argument(
+        "--dut-instance",
+        type=str,
+        default=None,
+        help="Override dut_instance for hierarchical DUT code coverage (-instance=<path>)",
     )
     parser.add_argument(
         "--waves",
@@ -780,7 +961,13 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     try:
-        cfg = load_config(args.config.resolve(), test_filter=args.test, seed_override=args.seed)
+        cfg = load_config(
+            args.config.resolve(),
+            test_filter=args.test,
+            seed_override=args.seed,
+            dut_module_override=args.dut_module,
+            dut_instance_override=args.dut_instance,
+        )
     except (FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
         log.error("Configuration error: %s", exc)
         return 2
@@ -819,10 +1006,17 @@ def main(argv: list[str] | None = None) -> int:
         max_workers=args.jobs,
     )
 
+    coverage_summary: dict[str, Any] | None = None
     if enable_cov:
-        merge_coverage(results, run_root, html_report=args.html_cov)
+        coverage_summary = merge_coverage(
+            results,
+            run_root,
+            html_report=args.html_cov,
+            dut_module=cfg.dut_module,
+            dut_instance=cfg.dut_instance,
+        )
 
-    summary_json = write_json_summary(results, run_root)
+    summary_json = write_json_summary(results, run_root, coverage=coverage_summary)
     log.info("JSON summary written to %s", summary_json)
 
     return print_summary(results, show_repro=not args.no_repro)

@@ -30,7 +30,9 @@ FORBIDDEN_DIR_NAMES = frozenset(
         "INCA_libs",
         "cov_work",
         "cov_html",
+        "cov_html_code",
         "cov_html_cvg",
+        "cov_html_assert",
         "__pycache__",
         ".pytest_cache",
     }
