@@ -6,10 +6,6 @@ class fsm_sbtx_sequencer extends uvm_sequencer #(fsm_sbtx_sequence_item);
 
   uvm_analysis_port#(fsm_sbtx_sequence_item) seqr_aport;
 
-  // Virtual interfaces exposed to sequences via p_sequencer for BFM/alarm sync
-  virtual fsm_sbtx_if#() vif;
-  virtual fifo_bfm_if    fifo_vif;
-
   function new(string name = "fsm_sbtx_sequencer", uvm_component parent = null);
     super.new(name, parent);
   endfunction

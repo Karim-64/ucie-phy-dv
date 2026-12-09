@@ -30,8 +30,6 @@ class fsm_sbtx_agent extends uvm_agent;
 
     if (cfg.is_active == UVM_ACTIVE) begin
       seqr = fsm_sbtx_sequencer::type_id::create("seqr", this);
-      seqr.vif      = cfg.fsm_sbtx_vif;
-      seqr.fifo_vif = cfg.fifo_bfm_vif;
       drv = fsm_sbtx_driver::type_id::create("drv", this);
     end
 

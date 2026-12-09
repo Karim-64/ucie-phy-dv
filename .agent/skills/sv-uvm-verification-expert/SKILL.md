@@ -33,7 +33,15 @@ Act as a senior digital design verification engineer specializing in clean, synt
   - Objects/Transactions: `function new(string name = "obj_name"); super.new(name); endfunction`
 - **Phase Discipline:** Build hierarchy and fetch config DB entries in `build_phase`; wire TLM ports/exports/FIFOs in `connect_phase`; run stimulus and objection management (`phase.raise_objection(this)` / `phase.drop_objection(this)`) strictly in `run_phase`.
 - **Transaction Cloning:** Always `clone()` or copy sequence items before broadcasting them through `uvm_analysis_port` in monitors or before modifying shared items in drivers/scoreboards so downstream subscribers do not read mutated handles.
-- **Avoid Redundant Sequence Items During Holds/Waits:** When holding constant pin values for multiple cycles or waiting for a DUT/BFM event (e.g., `wait_for_*` or `drive_cycles`), drive **one** sequence item to establish the steady pin values (clearing any 1-cycle strobes such as `fifo_wr = 0`) and then wait on `@(p_sequencer.vif.drv_cb)` while the driver remains blocked in `get_next_item()`—never allocate and send duplicate `seq_item` objects on every wait cycle.
+- **Avoid Redundant Sequence Items During Holds/Waits:** When holding constant pin values for multiple cycles or waiting for a DUT/BFM event (e.g., `wait_for_*` or `drive_cycles`), drive **one** sequence item to establish the steady pin values (clearing any 1-cycle strobes such as `fifo_wr = 0`) and then wait on `@(vif.drv_cb)` (with `vif` fetched from `uvm_config_db` via `m_sequencer`, not stored on the sequencer) while the driver remains blocked in `get_next_item()`—never allocate and send duplicate `seq_item` objects on every wait cycle.
+- **Team `uvm_gen` Component Conventions (Driver, Sequencer, Monitor, Sequence):** Always preserve the repository's `uvm_gen` coding style when editing or writing IP-level UVMs:
+  - **Driver:** Keep `run_phase` as a clean `forever` loop: `seq_item_port.get_next_item(seq_item)` → `@(cfg.<name>_vif.drv_cb)` → non-blocking (`<=`) drives on `drv_cb` → `seq_item_port.item_done()`. Do not add extra time-0 pre-loop default drives or redundant null-check boilerplate unless explicitly requested.
+  - **Sequencer:** Keep the sequencer clean with `seqr_aport` (plus `seqr_aexport`/`seqr_fifo` in multi-agent reactive setups). Do **not** attach `virtual` interface handles directly onto the sequencer; sequences that need `vif` for holds/waits must retrieve the agent's `drv_mon_cfg` via `uvm_config_db#(<name>_drv_mon_cfg_obj)::get(m_sequencer, "", "cfg", drv_mon_cfg)`.
+  - **Monitor:** Preserve the `seqr_item` + non-blocking (`<=`) + `#1step mon_aport.write(seq_item)` pattern:
+    - Implement `write(t)` to allocate `seqr_item` and copy sequence-driven input fields from `t` with blocking `=`.
+    - In `run_phase`, allocate a fresh `seq_item`, wait on `@(cfg.<name>_vif.mon_cb)`, copy sequence-driven inputs from `seqr_item` inside `if (seqr_item)` using **non-blocking (`<=`)**, sample any BFM-driven inputs and all DUT outputs from `mon_cb` using **non-blocking (`<=`)**, and broadcast via `#1step mon_aport.write(seq_item);`.
+    - Never rewrite monitors to blocking (`=`) sampling from `mon_cb` or gut `write()`/`seqr_item`.
+  - **Sequence:** Publish every driven transaction to the monitor via `p_sequencer.seqr_aport.write(req);` immediately after `finish_item(req);` (or `` `uvm_do_with ``) so `seqr_item` stays synchronized with the bus.
 - **Messaging:** Use `` `uvm_info ``, `` `uvm_warning ``, `` `uvm_error ``, and `` `uvm_fatal `` with meaningful IDs (or `get_type_name()`) instead of `$display` inside UVM classes.
 
 ### 3. Automated Compilation and Simulation Verification (`vlog` & `vsim`)
@@ -44,3 +52,4 @@ You have access to `vlog` and `vsim` in the terminal. Whenever you write, modify
 2. **Compile with `vlog`:** Ensure `work` library exists (`vlib work` if missing) and compile SystemVerilog with UVM support:
    ```bash
    vlog -sv +acc +incdir+<tb_dir> <file_list_or_files>
+   ```
