@@ -9,9 +9,24 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
   localparam int unsigned T1MS_CYCLES      = 800;
   localparam int unsigned PATT_ALARM_DELTA = 31; // (COUNT_MAX-1) - (COUNT_MAX-32)
 
+  virtual fsm_sbtx_if#() vif;
+
   function new(string name = "fsm_sbtx_base_sequence");
     super.new(name);
   endfunction
+
+  protected function void ensure_vif();
+    if (vif == null) begin
+      fsm_sbtx_drv_mon_cfg_obj drv_mon_cfg;
+      if (!uvm_config_db#(fsm_sbtx_drv_mon_cfg_obj)::get(m_sequencer, "", "cfg", drv_mon_cfg))
+        `uvm_fatal(get_type_name(), "fsm_sbtx_drv_mon_cfg_obj not found in config_db")
+      vif = drv_mon_cfg.fsm_sbtx_vif;
+    end
+  endfunction
+
+  virtual task pre_body();
+    ensure_vif();
+  endtask
 
   // Drive a single clock cycle of controller + FIFO BFM write pins
   virtual task drive_cycle(
@@ -23,6 +38,7 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
     logic       data_marker_in = 1'b0
   );
     fsm_sbtx_sequence_item req;
+    ensure_vif();
     req = fsm_sbtx_sequence_item::type_id::create("req");
     start_item(req);
     req.RST_n          = rst_n;
@@ -32,6 +48,7 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
     req.fifo_wr        = fifo_wr;
     req.data_marker_in = data_marker_in;
     finish_item(req);
+    p_sequencer.seqr_aport.write(req);
   endtask
 
   // Hold constant control pins for n clock cycles (1 item driven, then hold on drv_cb)
@@ -44,7 +61,7 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
   );
     if (n == 0) return;
     drive_cycle(rst_n, opcode, send_pattern, patt_recev, 1'b0, 1'b0);
-    repeat (n - 1) @(p_sequencer.vif.drv_cb);
+    repeat (n - 1) @(vif.drv_cb);
   endtask
 
   // Assert asynchronous active-low reset for n cycles (1 item driven, then hold on drv_cb)
@@ -58,7 +75,7 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
   );
     if (n == 0) return;
     drive_cycle(1'b0, opcode, send_pattern, patt_recev, fifo_wr, data_marker_in);
-    repeat (n - 1) @(p_sequencer.vif.drv_cb);
+    repeat (n - 1) @(vif.drv_cb);
   endtask
 
   // Push one 64-bit word descriptor into fifo_bfm (1 cycle of fifo_wr=1)
@@ -106,12 +123,12 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
   );
     int unsigned cnt = 1;
     drive_cycle(1'b1, opcode, send_pattern, patt_recev, 1'b0, 1'b0);
-    if (p_sequencer.vif.drv_cb.Patt_Cycle_Done === 1'b1) return;
+    if (vif.drv_cb.Patt_Cycle_Done === 1'b1) return;
 
     while (cnt < max_cycles) begin
-      @(p_sequencer.vif.drv_cb);
+      @(vif.drv_cb);
       cnt++;
-      if (p_sequencer.vif.drv_cb.Patt_Cycle_Done === 1'b1)
+      if (vif.drv_cb.Patt_Cycle_Done === 1'b1)
         return;
     end
     `uvm_warning(get_type_name(), $sformatf("wait_for_patt_cycle_done timed out after %0d cycles", max_cycles))
@@ -126,12 +143,12 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
   );
     int unsigned cnt = 1;
     drive_cycle(1'b1, opcode, send_pattern, patt_recev, 1'b0, 1'b0);
-    if (p_sequencer.vif.drv_cb.alarm_64 === 1'b1) return;
+    if (vif.drv_cb.alarm_64 === 1'b1) return;
 
     while (cnt < max_cycles) begin
-      @(p_sequencer.vif.drv_cb);
+      @(vif.drv_cb);
       cnt++;
-      if (p_sequencer.vif.drv_cb.alarm_64 === 1'b1)
+      if (vif.drv_cb.alarm_64 === 1'b1)
         return;
     end
     `uvm_warning(get_type_name(), $sformatf("wait_for_alarm_64 timed out after %0d cycles", max_cycles))
@@ -146,12 +163,12 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
   );
     int unsigned cnt = 1;
     drive_cycle(1'b1, opcode, send_pattern, patt_recev, 1'b0, 1'b0);
-    if (p_sequencer.vif.drv_cb.alarm_32 === 1'b1) return;
+    if (vif.drv_cb.alarm_32 === 1'b1) return;
 
     while (cnt < max_cycles) begin
-      @(p_sequencer.vif.drv_cb);
+      @(vif.drv_cb);
       cnt++;
-      if (p_sequencer.vif.drv_cb.alarm_32 === 1'b1)
+      if (vif.drv_cb.alarm_32 === 1'b1)
         return;
     end
     `uvm_warning(get_type_name(), $sformatf("wait_for_alarm_32 timed out after %0d cycles", max_cycles))
@@ -166,12 +183,12 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
   );
     int unsigned cnt = 1;
     drive_cycle(1'b1, opcode, send_pattern, patt_recev, 1'b0, 1'b0);
-    if (p_sequencer.vif.drv_cb.patt_alarm === 1'b1) return;
+    if (vif.drv_cb.patt_alarm === 1'b1) return;
 
     while (cnt < max_cycles) begin
-      @(p_sequencer.vif.drv_cb);
+      @(vif.drv_cb);
       cnt++;
-      if (p_sequencer.vif.drv_cb.patt_alarm === 1'b1)
+      if (vif.drv_cb.patt_alarm === 1'b1)
         return;
     end
     `uvm_warning(get_type_name(), $sformatf("wait_for_patt_alarm timed out after %0d cycles", max_cycles))
@@ -186,12 +203,12 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
   );
     int unsigned cnt = 1;
     drive_cycle(1'b1, opcode, send_pattern, patt_recev, 1'b0, 1'b0);
-    if (p_sequencer.vif.drv_cb.alarm_1ms === 1'b1) return;
+    if (vif.drv_cb.alarm_1ms === 1'b1) return;
 
     while (cnt < max_cycles) begin
-      @(p_sequencer.vif.drv_cb);
+      @(vif.drv_cb);
       cnt++;
-      if (p_sequencer.vif.drv_cb.alarm_1ms === 1'b1)
+      if (vif.drv_cb.alarm_1ms === 1'b1)
         return;
     end
     `uvm_warning(get_type_name(), $sformatf("wait_for_alarm_1ms timed out after %0d cycles", max_cycles))
@@ -206,12 +223,12 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
   );
     int unsigned cnt = 1;
     drive_cycle(1'b1, opcode, send_pattern, patt_recev, 1'b0, 1'b0);
-    if (p_sequencer.vif.drv_cb.Start_1ms === 1'b1) return;
+    if (vif.drv_cb.Start_1ms === 1'b1) return;
 
     while (cnt < max_cycles) begin
-      @(p_sequencer.vif.drv_cb);
+      @(vif.drv_cb);
       cnt++;
-      if (p_sequencer.vif.drv_cb.Start_1ms === 1'b1)
+      if (vif.drv_cb.Start_1ms === 1'b1)
         return;
     end
     `uvm_warning(get_type_name(), $sformatf("wait_for_start_1ms timed out after %0d cycles", max_cycles))
@@ -230,16 +247,16 @@ class fsm_sbtx_base_sequence extends uvm_sequence #(fsm_sbtx_sequence_item);
     cnt = 1;
 
     while (cnt < max_cycles) begin
-      if ((p_sequencer.vif.drv_cb.Empty_Flag === 1'b1) &&
-          (p_sequencer.vif.drv_cb.Ser_En     === 1'b0) &&
-          (p_sequencer.vif.drv_cb.FIFO_RD    === 1'b0)) begin
+      if ((vif.drv_cb.Empty_Flag === 1'b1) &&
+          (vif.drv_cb.Ser_En     === 1'b0) &&
+          (vif.drv_cb.FIFO_RD    === 1'b0)) begin
         quiet_cnt++;
         if (quiet_cnt >= 36)
           return;
       end else begin
         quiet_cnt = 0;
       end
-      @(p_sequencer.vif.drv_cb);
+      @(vif.drv_cb);
       cnt++;
     end
     `uvm_warning(get_type_name(), $sformatf("wait_for_fifo_drain timed out after %0d cycles", max_cycles))
