@@ -1,0 +1,901 @@
+Byte_Mapper (DUT) - combined code + functional coverage report
+Database: Byte_Mapper_coverage_final.ucdb (exclusions applied)
+
+Coverage Report Summary Data by DU
+
+=================================================================================
+=== Design Unit: work.Byte_Mapper
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        22        22         0   100.00%
+    Conditions                       7         7         0   100.00%
+    Statements                      80        80         0   100.00%
+    Toggles                       2090      2090         0   100.00%
+
+
+Total Coverage By Design Unit (filtered view): 100.00%
+
+Coverage Report Totals BY INSTANCES: Number of Instances 4
+
+    Enabled Coverage              Bins      Hits    Misses    Weight  Coverage
+    ----------------              ----      ----    ------    ------  --------
+    Covergroups                      1        na        na         1   100.00%
+        Coverpoints/Crosses         17        na        na         1        na
+            Covergroup Bins         71        71         0         1   100.00%
+Total coverage (filtered view): 100.00%
+
+Coverage Report by DU with details
+
+=================================================================================
+=== Design Unit: work.Byte_Mapper
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        22        22         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for Design Unit work.Byte_Mapper
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/Byte_Mapper.sv
+------------------------------------IF Branch------------------------------------
+    31                                     45190     Count coming in to IF
+    31              1                      39260     
+    214             1                       5930     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    34                                     39260     Count coming in to IF
+    34              1                       8920     
+    197             1                      30340     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    36                                      8920     Count coming in to IF
+    36              1                       4350     
+    182             1                       4570     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    40                                      4350     Count coming in to IF
+    40              1                        754     
+                                            3596     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    53                                      4350     Count coming in to CASE
+    55              1                        107     
+    68              1                       1672     
+    106             1                       1658     
+    146             1                        913     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    81                                      1672     Count coming in to IF
+    81              1                       1463     
+    87              1                        209     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    121                                     1658     Count coming in to IF
+    121             1                       1451     
+    127             1                        207     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    155                                      913     Count coming in to IF
+    155             1                        686     
+    161             1                        227     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    200                                    30340     Count coming in to IF
+    200             1                       4332     
+                                           26008     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    205                                    30340     Count coming in to IF
+    205             1                        643     
+                                           29697     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       7         7         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for Design Unit work.Byte_Mapper --
+
+  File ../RTL/Byte_Mapper.sv
+----------------Focused Condition View-------------------
+Line       34 Item    1  (counter == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       81 Item    1  ((byte_index + 8) < 64)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       121 Item    1  ((byte_index + 8) < 64)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       155 Item    1  ((byte_index + 16) < 64)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       200 Item    1  (counter == 7)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       205 Item    1  ((counter == 7) && flag_2)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      80        80         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for Design Unit work.Byte_Mapper --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/Byte_Mapper.sv
+    28              1                      45190     
+    39              1                       4350     
+    42              1                        754     
+    42              2                      48256     
+    43              1                      48256     
+    45              1                      48256     
+    48              1                        754     
+    56              1                        107     
+    56              2                       1712     
+    57              1                       1712     
+    59              1                        107     
+    60              1                        107     
+    61              1                        107     
+    62              1                        107     
+    63              1                        107     
+    64              1                        107     
+    65              1                        107     
+    69              1                       1672     
+    69              2                      13376     
+    70              1                      13376     
+    75              1                       1672     
+    75              2                      13376     
+    76              1                      13376     
+    83              1                       1463     
+    85              1                       1463     
+    89              1                        209     
+    93              1                        209     
+    95              1                        209     
+    96              1                        209     
+    101             1                       1672     
+    102             1                       1672     
+    103             1                       1672     
+    107             1                       1658     
+    107             2                      13264     
+    108             1                      13264     
+    113             1                       1658     
+    113             2                      13264     
+    114             1                      13264     
+    123             1                       1451     
+    125             1                       1451     
+    129             1                        207     
+    133             1                        207     
+    135             1                        207     
+    136             1                        207     
+    141             1                       1658     
+    142             1                       1658     
+    143             1                       1658     
+    149             1                        913     
+    149             2                      14608     
+    150             1                      14608     
+    157             1                        686     
+    159             1                        686     
+    163             1                        227     
+    167             1                        227     
+    169             1                        227     
+    170             1                        227     
+    175             1                        913     
+    176             1                        913     
+    177             1                        913     
+    184             1                       4570     
+    185             1                       4570     
+    187             1                       4570     
+    189             1                       4570     
+    190             1                       4570     
+    190             2                      73120     
+    191             1                      73120     
+    199             1                      30340     
+    201             1                       4332     
+    206             1                        643     
+    217             1                       5930     
+    217             2                      94880     
+    218             1                      94880     
+    220             1                       5930     
+    221             1                       5930     
+    222             1                       5930     
+    223             1                       5930     
+    224             1                       5930     
+    226             1                       5930     
+    227             1                       5930     
+    228             1                       5930     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                       2090      2090         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for Design Unit work.Byte_Mapper
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =       1045 
+Toggled Node Count   =       1045 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (2090 of 2090 bins)
+
+
+Total Coverage By Design Unit (filtered view): 100.00%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /Byte_Mapper_pkg
+=== Design Unit: work.Byte_Mapper_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses         17        na        na        na
+            Covergroup Bins         71        71         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /Byte_Mapper_pkg/Byte_Mapper_subscriber/Byte_Mapper_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    71         71          -                      
+    missing/total bins:                                     0         71          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_en                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      6006          1          -    Covered              
+        bin auto[1]                                     42526          1          -    Covered              
+    Coverpoint cp_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin w00                                          1869          1          -    Covered              
+        bin low                                         15326          1          -    Covered              
+        bin up                                          18914          1          -    Covered              
+        bin full                                        12423          1          -    Covered              
+    Coverpoint cp_lanes_lo                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        32822          1          -    Covered              
+        bin used                                        15719          1          -    Covered              
+    Coverpoint cp_lanes_hi                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        32326          1          -    Covered              
+        bin used                                        16215          1          -    Covered              
+    Coverpoint cp_data_class                          100.00%        100          -    Covered              
+        covered/total bins:                                 5          5          -                      
+        missing/total bins:                                 0          5          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[DC_ALL0]                                  34          1          -    Covered              
+        bin auto[DC_ALL1]                                  28          1          -    Covered              
+        bin auto[DC_ALT]                                   56          1          -    Covered              
+        bin auto[DC_HALF]                                 206          1          -    Covered              
+        bin auto[DC_RANDOM]                               337          1          -    Covered              
+    Coverpoint cp_valid                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        14604          1          -    Covered              
+        bin on                                          33928          1          -    Covered              
+        default bin other                                   9                     -    Occurred             
+    Coverpoint cp_vld_ser_en                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     14604          1          -    Covered              
+        bin auto[1]                                     33928          1          -    Covered              
+    Coverpoint cp_lane_ser_en                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     14604          1          -    Covered              
+        bin auto[1]                                     33928          1          -    Covered              
+    Coverpoint cp_done2                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     47889          1          -    Covered              
+        bin auto[1]                                       643          1          -    Covered              
+    Coverpoint cp_en_rise                             100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                          661          1          -    Covered              
+    Coverpoint cp_en_fall                             100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                          656          1          -    Covered              
+    Coverpoint cp_data_change                         100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                        30519          1          -    Covered              
+    Coverpoint cp_width_chg                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                         3853          1          -    Covered              
+    Cross cx_en_x_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],w00>                             919          1          -    Covered              
+            bin <auto[1],full>                          10738          1          -    Covered              
+            bin <auto[0],full>                           1685          1          -    Covered              
+            bin <auto[1],up>                            17199          1          -    Covered              
+            bin <auto[0],up>                             1715          1          -    Covered              
+            bin <auto[1],low>                           13670          1          -    Covered              
+            bin <auto[0],low>                            1656          1          -    Covered              
+            bin <auto[0],w00>                             950          1          -    Covered              
+    Cross cx_width_x_lanes                            100.00%        100          -    Covered              
+        covered/total bins:                                 9          9          -                      
+        missing/total bins:                                 0          9          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,used,zero>                          148          1          -    Covered              
+            bin <full,zero,used>                           32          1          -    Covered              
+            bin <full,used,used>                         5457          1          -    Covered              
+            bin <low,used,zero>                          9987          1          -    Covered              
+            bin <up,zero,used>                          10696          1          -    Covered              
+            bin <full,zero,zero>                         6786          1          -    Covered              
+            bin <up,zero,zero>                           8163          1          -    Covered              
+            bin <low,zero,zero>                          5333          1          -    Covered              
+            bin <w00,zero,zero>                          1812          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin up_lo_used                          55                     -    Occurred             
+            ignore_bin low_hi_used                          6                     -    Occurred             
+            ignore_bin w00_any_lane_used                   57                     -    Occurred             
+    Cross cx_width_x_data                             100.00%        100          -    Covered              
+        covered/total bins:                                20         20          -                      
+        missing/total bins:                                 0         20          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,auto[DC_ALL1]>                       11          1          -    Covered              
+            bin <w00,auto[DC_ALL0]>                         1          1          -    Covered              
+            bin <up,auto[DC_HALF]>                         59          1          -    Covered              
+            bin <up,auto[DC_ALT]>                          13          1          -    Covered              
+            bin <up,auto[DC_ALL1]>                          8          1          -    Covered              
+            bin <up,auto[DC_ALL0]>                          9          1          -    Covered              
+            bin <low,auto[DC_HALF]>                        65          1          -    Covered              
+            bin <low,auto[DC_ALT]>                         21          1          -    Covered              
+            bin <low,auto[DC_ALL1]>                         8          1          -    Covered              
+            bin <low,auto[DC_ALL0]>                        13          1          -    Covered              
+            bin <full,auto[DC_HALF]>                       77          1          -    Covered              
+            bin <full,auto[DC_ALT]>                        18          1          -    Covered              
+            bin <full,auto[DC_ALL0]>                       11          1          -    Covered              
+            bin <w00,auto[DC_RANDOM]>                       4          1          -    Covered              
+            bin <w00,auto[DC_HALF]>                         5          1          -    Covered              
+            bin <w00,auto[DC_ALT]>                          4          1          -    Covered              
+            bin <w00,auto[DC_ALL1]>                         1          1          -    Covered              
+            bin <full,auto[DC_RANDOM]>                    112          1          -    Covered              
+            bin <up,auto[DC_RANDOM]>                      119          1          -    Covered              
+            bin <low,auto[DC_RANDOM]>                     102          1          -    Covered              
+    Cross cx_width_x_done2                            100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,auto[1]>                            241          1          -    Covered              
+            bin <up,auto[1]>                              221          1          -    Covered              
+            bin <low,auto[1]>                             171          1          -    Covered              
+            bin <full,auto[0]>                          12182          1          -    Covered              
+            bin <low,auto[0]>                           15155          1          -    Covered              
+            bin <up,auto[0]>                            18693          1          -    Covered              
+            bin <w00,auto[0]>                            1859          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin w00_done2                           10                     -    Occurred             
+ Covergroup instance \/Byte_Mapper_pkg::Byte_Mapper_subscriber::Byte_Mapper_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    71         71          -                      
+    missing/total bins:                                     0         71          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_en                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      6006          1          -    Covered              
+        bin auto[1]                                     42526          1          -    Covered              
+    Coverpoint cp_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin w00                                          1869          1          -    Covered              
+        bin low                                         15326          1          -    Covered              
+        bin up                                          18914          1          -    Covered              
+        bin full                                        12423          1          -    Covered              
+    Coverpoint cp_lanes_lo                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        32822          1          -    Covered              
+        bin used                                        15719          1          -    Covered              
+    Coverpoint cp_lanes_hi                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        32326          1          -    Covered              
+        bin used                                        16215          1          -    Covered              
+    Coverpoint cp_data_class                          100.00%        100          -    Covered              
+        covered/total bins:                                 5          5          -                      
+        missing/total bins:                                 0          5          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[DC_ALL0]                                  34          1          -    Covered              
+        bin auto[DC_ALL1]                                  28          1          -    Covered              
+        bin auto[DC_ALT]                                   56          1          -    Covered              
+        bin auto[DC_HALF]                                 206          1          -    Covered              
+        bin auto[DC_RANDOM]                               337          1          -    Covered              
+    Coverpoint cp_valid                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        14604          1          -    Covered              
+        bin on                                          33928          1          -    Covered              
+        default bin other                                   9                     -    Occurred             
+    Coverpoint cp_vld_ser_en                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     14604          1          -    Covered              
+        bin auto[1]                                     33928          1          -    Covered              
+    Coverpoint cp_lane_ser_en                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     14604          1          -    Covered              
+        bin auto[1]                                     33928          1          -    Covered              
+    Coverpoint cp_done2                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     47889          1          -    Covered              
+        bin auto[1]                                       643          1          -    Covered              
+    Coverpoint cp_en_rise                             100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                          661          1          -    Covered              
+    Coverpoint cp_en_fall                             100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                          656          1          -    Covered              
+    Coverpoint cp_data_change                         100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                        30519          1          -    Covered              
+    Coverpoint cp_width_chg                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                         3853          1          -    Covered              
+    Cross cx_en_x_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],w00>                             919          1          -    Covered              
+            bin <auto[1],full>                          10738          1          -    Covered              
+            bin <auto[0],full>                           1685          1          -    Covered              
+            bin <auto[1],up>                            17199          1          -    Covered              
+            bin <auto[0],up>                             1715          1          -    Covered              
+            bin <auto[1],low>                           13670          1          -    Covered              
+            bin <auto[0],low>                            1656          1          -    Covered              
+            bin <auto[0],w00>                             950          1          -    Covered              
+    Cross cx_width_x_lanes                            100.00%        100          -    Covered              
+        covered/total bins:                                 9          9          -                      
+        missing/total bins:                                 0          9          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,used,zero>                          148          1          -    Covered              
+            bin <full,zero,used>                           32          1          -    Covered              
+            bin <full,used,used>                         5457          1          -    Covered              
+            bin <low,used,zero>                          9987          1          -    Covered              
+            bin <up,zero,used>                          10696          1          -    Covered              
+            bin <full,zero,zero>                         6786          1          -    Covered              
+            bin <up,zero,zero>                           8163          1          -    Covered              
+            bin <low,zero,zero>                          5333          1          -    Covered              
+            bin <w00,zero,zero>                          1812          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin up_lo_used                          55                     -    Occurred             
+            ignore_bin low_hi_used                          6                     -    Occurred             
+            ignore_bin w00_any_lane_used                   57                     -    Occurred             
+    Cross cx_width_x_data                             100.00%        100          -    Covered              
+        covered/total bins:                                20         20          -                      
+        missing/total bins:                                 0         20          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,auto[DC_ALL1]>                       11          1          -    Covered              
+            bin <w00,auto[DC_ALL0]>                         1          1          -    Covered              
+            bin <up,auto[DC_HALF]>                         59          1          -    Covered              
+            bin <up,auto[DC_ALT]>                          13          1          -    Covered              
+            bin <up,auto[DC_ALL1]>                          8          1          -    Covered              
+            bin <up,auto[DC_ALL0]>                          9          1          -    Covered              
+            bin <low,auto[DC_HALF]>                        65          1          -    Covered              
+            bin <low,auto[DC_ALT]>                         21          1          -    Covered              
+            bin <low,auto[DC_ALL1]>                         8          1          -    Covered              
+            bin <low,auto[DC_ALL0]>                        13          1          -    Covered              
+            bin <full,auto[DC_HALF]>                       77          1          -    Covered              
+            bin <full,auto[DC_ALT]>                        18          1          -    Covered              
+            bin <full,auto[DC_ALL0]>                       11          1          -    Covered              
+            bin <w00,auto[DC_RANDOM]>                       4          1          -    Covered              
+            bin <w00,auto[DC_HALF]>                         5          1          -    Covered              
+            bin <w00,auto[DC_ALT]>                          4          1          -    Covered              
+            bin <w00,auto[DC_ALL1]>                         1          1          -    Covered              
+            bin <full,auto[DC_RANDOM]>                    112          1          -    Covered              
+            bin <up,auto[DC_RANDOM]>                      119          1          -    Covered              
+            bin <low,auto[DC_RANDOM]>                     102          1          -    Covered              
+    Cross cx_width_x_done2                            100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,auto[1]>                            241          1          -    Covered              
+            bin <up,auto[1]>                              221          1          -    Covered              
+            bin <low,auto[1]>                             171          1          -    Covered              
+            bin <full,auto[0]>                          12182          1          -    Covered              
+            bin <low,auto[0]>                           15155          1          -    Covered              
+            bin <up,auto[0]>                            18693          1          -    Covered              
+            bin <w00,auto[0]>                            1859          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin w00_done2                           10                     -    Occurred             
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /Byte_Mapper_pkg/Byte_Mapper_subscriber/Byte_Mapper_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    71         71          -                      
+    missing/total bins:                                     0         71          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_en                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      6006          1          -    Covered              
+        bin auto[1]                                     42526          1          -    Covered              
+    Coverpoint cp_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin w00                                          1869          1          -    Covered              
+        bin low                                         15326          1          -    Covered              
+        bin up                                          18914          1          -    Covered              
+        bin full                                        12423          1          -    Covered              
+    Coverpoint cp_lanes_lo                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        32822          1          -    Covered              
+        bin used                                        15719          1          -    Covered              
+    Coverpoint cp_lanes_hi                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        32326          1          -    Covered              
+        bin used                                        16215          1          -    Covered              
+    Coverpoint cp_data_class                          100.00%        100          -    Covered              
+        covered/total bins:                                 5          5          -                      
+        missing/total bins:                                 0          5          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[DC_ALL0]                                  34          1          -    Covered              
+        bin auto[DC_ALL1]                                  28          1          -    Covered              
+        bin auto[DC_ALT]                                   56          1          -    Covered              
+        bin auto[DC_HALF]                                 206          1          -    Covered              
+        bin auto[DC_RANDOM]                               337          1          -    Covered              
+    Coverpoint cp_valid                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        14604          1          -    Covered              
+        bin on                                          33928          1          -    Covered              
+        default bin other                                   9                     -    Occurred             
+    Coverpoint cp_vld_ser_en                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     14604          1          -    Covered              
+        bin auto[1]                                     33928          1          -    Covered              
+    Coverpoint cp_lane_ser_en                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     14604          1          -    Covered              
+        bin auto[1]                                     33928          1          -    Covered              
+    Coverpoint cp_done2                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     47889          1          -    Covered              
+        bin auto[1]                                       643          1          -    Covered              
+    Coverpoint cp_en_rise                             100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                          661          1          -    Covered              
+    Coverpoint cp_en_fall                             100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                          656          1          -    Covered              
+    Coverpoint cp_data_change                         100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                        30519          1          -    Covered              
+    Coverpoint cp_width_chg                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                         3853          1          -    Covered              
+    Cross cx_en_x_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],w00>                             919          1          -    Covered              
+            bin <auto[1],full>                          10738          1          -    Covered              
+            bin <auto[0],full>                           1685          1          -    Covered              
+            bin <auto[1],up>                            17199          1          -    Covered              
+            bin <auto[0],up>                             1715          1          -    Covered              
+            bin <auto[1],low>                           13670          1          -    Covered              
+            bin <auto[0],low>                            1656          1          -    Covered              
+            bin <auto[0],w00>                             950          1          -    Covered              
+    Cross cx_width_x_lanes                            100.00%        100          -    Covered              
+        covered/total bins:                                 9          9          -                      
+        missing/total bins:                                 0          9          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,used,zero>                          148          1          -    Covered              
+            bin <full,zero,used>                           32          1          -    Covered              
+            bin <full,used,used>                         5457          1          -    Covered              
+            bin <low,used,zero>                          9987          1          -    Covered              
+            bin <up,zero,used>                          10696          1          -    Covered              
+            bin <full,zero,zero>                         6786          1          -    Covered              
+            bin <up,zero,zero>                           8163          1          -    Covered              
+            bin <low,zero,zero>                          5333          1          -    Covered              
+            bin <w00,zero,zero>                          1812          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin up_lo_used                          55                     -    Occurred             
+            ignore_bin low_hi_used                          6                     -    Occurred             
+            ignore_bin w00_any_lane_used                   57                     -    Occurred             
+    Cross cx_width_x_data                             100.00%        100          -    Covered              
+        covered/total bins:                                20         20          -                      
+        missing/total bins:                                 0         20          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,auto[DC_ALL1]>                       11          1          -    Covered              
+            bin <w00,auto[DC_ALL0]>                         1          1          -    Covered              
+            bin <up,auto[DC_HALF]>                         59          1          -    Covered              
+            bin <up,auto[DC_ALT]>                          13          1          -    Covered              
+            bin <up,auto[DC_ALL1]>                          8          1          -    Covered              
+            bin <up,auto[DC_ALL0]>                          9          1          -    Covered              
+            bin <low,auto[DC_HALF]>                        65          1          -    Covered              
+            bin <low,auto[DC_ALT]>                         21          1          -    Covered              
+            bin <low,auto[DC_ALL1]>                         8          1          -    Covered              
+            bin <low,auto[DC_ALL0]>                        13          1          -    Covered              
+            bin <full,auto[DC_HALF]>                       77          1          -    Covered              
+            bin <full,auto[DC_ALT]>                        18          1          -    Covered              
+            bin <full,auto[DC_ALL0]>                       11          1          -    Covered              
+            bin <w00,auto[DC_RANDOM]>                       4          1          -    Covered              
+            bin <w00,auto[DC_HALF]>                         5          1          -    Covered              
+            bin <w00,auto[DC_ALT]>                          4          1          -    Covered              
+            bin <w00,auto[DC_ALL1]>                         1          1          -    Covered              
+            bin <full,auto[DC_RANDOM]>                    112          1          -    Covered              
+            bin <up,auto[DC_RANDOM]>                      119          1          -    Covered              
+            bin <low,auto[DC_RANDOM]>                     102          1          -    Covered              
+    Cross cx_width_x_done2                            100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,auto[1]>                            241          1          -    Covered              
+            bin <up,auto[1]>                              221          1          -    Covered              
+            bin <low,auto[1]>                             171          1          -    Covered              
+            bin <full,auto[0]>                          12182          1          -    Covered              
+            bin <low,auto[0]>                           15155          1          -    Covered              
+            bin <up,auto[0]>                            18693          1          -    Covered              
+            bin <w00,auto[0]>                            1859          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin w00_done2                           10                     -    Occurred             
+ Covergroup instance \/Byte_Mapper_pkg::Byte_Mapper_subscriber::Byte_Mapper_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    71         71          -                      
+    missing/total bins:                                     0         71          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_en                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      6006          1          -    Covered              
+        bin auto[1]                                     42526          1          -    Covered              
+    Coverpoint cp_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin w00                                          1869          1          -    Covered              
+        bin low                                         15326          1          -    Covered              
+        bin up                                          18914          1          -    Covered              
+        bin full                                        12423          1          -    Covered              
+    Coverpoint cp_lanes_lo                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        32822          1          -    Covered              
+        bin used                                        15719          1          -    Covered              
+    Coverpoint cp_lanes_hi                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        32326          1          -    Covered              
+        bin used                                        16215          1          -    Covered              
+    Coverpoint cp_data_class                          100.00%        100          -    Covered              
+        covered/total bins:                                 5          5          -                      
+        missing/total bins:                                 0          5          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[DC_ALL0]                                  34          1          -    Covered              
+        bin auto[DC_ALL1]                                  28          1          -    Covered              
+        bin auto[DC_ALT]                                   56          1          -    Covered              
+        bin auto[DC_HALF]                                 206          1          -    Covered              
+        bin auto[DC_RANDOM]                               337          1          -    Covered              
+    Coverpoint cp_valid                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero                                        14604          1          -    Covered              
+        bin on                                          33928          1          -    Covered              
+        default bin other                                   9                     -    Occurred             
+    Coverpoint cp_vld_ser_en                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     14604          1          -    Covered              
+        bin auto[1]                                     33928          1          -    Covered              
+    Coverpoint cp_lane_ser_en                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     14604          1          -    Covered              
+        bin auto[1]                                     33928          1          -    Covered              
+    Coverpoint cp_done2                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     47889          1          -    Covered              
+        bin auto[1]                                       643          1          -    Covered              
+    Coverpoint cp_en_rise                             100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                          661          1          -    Covered              
+    Coverpoint cp_en_fall                             100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                          656          1          -    Covered              
+    Coverpoint cp_data_change                         100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                        30519          1          -    Covered              
+    Coverpoint cp_width_chg                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin seen                                         3853          1          -    Covered              
+    Cross cx_en_x_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],w00>                             919          1          -    Covered              
+            bin <auto[1],full>                          10738          1          -    Covered              
+            bin <auto[0],full>                           1685          1          -    Covered              
+            bin <auto[1],up>                            17199          1          -    Covered              
+            bin <auto[0],up>                             1715          1          -    Covered              
+            bin <auto[1],low>                           13670          1          -    Covered              
+            bin <auto[0],low>                            1656          1          -    Covered              
+            bin <auto[0],w00>                             950          1          -    Covered              
+    Cross cx_width_x_lanes                            100.00%        100          -    Covered              
+        covered/total bins:                                 9          9          -                      
+        missing/total bins:                                 0          9          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,used,zero>                          148          1          -    Covered              
+            bin <full,zero,used>                           32          1          -    Covered              
+            bin <full,used,used>                         5457          1          -    Covered              
+            bin <low,used,zero>                          9987          1          -    Covered              
+            bin <up,zero,used>                          10696          1          -    Covered              
+            bin <full,zero,zero>                         6786          1          -    Covered              
+            bin <up,zero,zero>                           8163          1          -    Covered              
+            bin <low,zero,zero>                          5333          1          -    Covered              
+            bin <w00,zero,zero>                          1812          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin up_lo_used                          55                     -    Occurred             
+            ignore_bin low_hi_used                          6                     -    Occurred             
+            ignore_bin w00_any_lane_used                   57                     -    Occurred             
+    Cross cx_width_x_data                             100.00%        100          -    Covered              
+        covered/total bins:                                20         20          -                      
+        missing/total bins:                                 0         20          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,auto[DC_ALL1]>                       11          1          -    Covered              
+            bin <w00,auto[DC_ALL0]>                         1          1          -    Covered              
+            bin <up,auto[DC_HALF]>                         59          1          -    Covered              
+            bin <up,auto[DC_ALT]>                          13          1          -    Covered              
+            bin <up,auto[DC_ALL1]>                          8          1          -    Covered              
+            bin <up,auto[DC_ALL0]>                          9          1          -    Covered              
+            bin <low,auto[DC_HALF]>                        65          1          -    Covered              
+            bin <low,auto[DC_ALT]>                         21          1          -    Covered              
+            bin <low,auto[DC_ALL1]>                         8          1          -    Covered              
+            bin <low,auto[DC_ALL0]>                        13          1          -    Covered              
+            bin <full,auto[DC_HALF]>                       77          1          -    Covered              
+            bin <full,auto[DC_ALT]>                        18          1          -    Covered              
+            bin <full,auto[DC_ALL0]>                       11          1          -    Covered              
+            bin <w00,auto[DC_RANDOM]>                       4          1          -    Covered              
+            bin <w00,auto[DC_HALF]>                         5          1          -    Covered              
+            bin <w00,auto[DC_ALT]>                          4          1          -    Covered              
+            bin <w00,auto[DC_ALL1]>                         1          1          -    Covered              
+            bin <full,auto[DC_RANDOM]>                    112          1          -    Covered              
+            bin <up,auto[DC_RANDOM]>                      119          1          -    Covered              
+            bin <low,auto[DC_RANDOM]>                     102          1          -    Covered              
+    Cross cx_width_x_done2                            100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <full,auto[1]>                            241          1          -    Covered              
+            bin <up,auto[1]>                              221          1          -    Covered              
+            bin <low,auto[1]>                             171          1          -    Covered              
+            bin <full,auto[0]>                          12182          1          -    Covered              
+            bin <low,auto[0]>                           15155          1          -    Covered              
+            bin <up,auto[0]>                            18693          1          -    Covered              
+            bin <w00,auto[0]>                            1859          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin w00_done2                           10                     -    Occurred             
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+Total Coverage By Instance (filtered view): 100.00%
+
