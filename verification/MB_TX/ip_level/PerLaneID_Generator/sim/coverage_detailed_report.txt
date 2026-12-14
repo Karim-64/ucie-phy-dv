@@ -1,0 +1,627 @@
+Coverage Report by DU with details
+
+=================================================================================
+=== Design Unit: work.PerLaneID_Generator
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        28        26         2    92.85%
+
+================================Branch Details================================
+
+Branch Coverage for Design Unit work.PerLaneID_Generator
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/PerLaneID_Generator.sv
+------------------------------------IF Branch------------------------------------
+    28                                      3456     Count coming in to IF
+    28              1                       1728     
+    28              2                       1728     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                    220433     Count coming in to IF
+    37              1                     220262     
+    204             1                        171     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    40                                    220262     Count coming in to IF
+    40              1                      27622     
+    182             1                     192640     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    42                                     27622     Count coming in to IF
+    42              1                      27520     
+    169             1                        102     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    46                                     27520     Count coming in to IF
+    46              1                      13760     
+    99              1                      13760     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    53                                     13760     Count coming in to CASE
+    54              1                       6656     
+    63              1                       2176     
+    75              1                       2560     
+    87              1                       2368     
+                                         ***0***     All False Count
+Branch totals: 4 hits of 5 branches = 80.00%
+
+------------------------------------CASE Branch------------------------------------
+    105                                    13760     Count coming in to CASE
+    106             1                       6656     
+    115             1                       2176     
+    127             1                       2560     
+    139             1                       2368     
+                                         ***0***     All False Count
+Branch totals: 4 hits of 5 branches = 80.00%
+
+------------------------------------IF Branch------------------------------------
+    151                                    13760     Count coming in to IF
+    151             1                        107     
+    160             1                      13653     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    185                                   192640     Count coming in to IF
+    185             1                      27520     
+                                          165120     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    189                                   192640     Count coming in to IF
+    189             1                      27520     
+                                          165120     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    191                                    27520     Count coming in to IF
+    191             1                        107     
+    195             1                      27413     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       4         4         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for Design Unit work.PerLaneID_Generator --
+
+  File ../RTL/PerLaneID_Generator.sv
+----------------Focused Condition View-------------------
+Line       40 Item    1  (byte_count == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       151 Item    1  (iteration_count == 127)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       185 Item    1  (byte_count == 7)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       189 Item    1  (byte_count == 7)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                     100       100         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for Design Unit work.PerLaneID_Generator --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/PerLaneID_Generator.sv
+    26              1                        217     
+    27              1                        217     
+    27              2                       3472     
+    28              1                       3472     
+    34              1                     220433     
+    44              1                      27520     
+    48              1                      13760     
+    49              1                      13760     
+    55              1                       6656     
+    55              2                     106496     
+    56              1                     106496     
+    59              1                       6656     
+    60              1                       6656     
+    61              1                       6656     
+    64              1                       2176     
+    64              2                      17408     
+    65              1                      17408     
+    67              1                       2176     
+    67              2                      17408     
+    68              1                      17408     
+    71              1                       2176     
+    72              1                       2176     
+    73              1                       2176     
+    76              1                       2560     
+    76              2                      20480     
+    77              1                      20480     
+    79              1                       2560     
+    79              2                      20480     
+    80              1                      20480     
+    83              1                       2560     
+    84              1                       2560     
+    85              1                       2560     
+    88              1                       2368     
+    88              2                      37888     
+    89              1                      37888     
+    92              1                       2368     
+    93              1                       2368     
+    94              1                       2368     
+    101             1                      13760     
+    107             1                       6656     
+    107             2                     106496     
+    108             1                     106496     
+    111             1                       6656     
+    112             1                       6656     
+    113             1                       6656     
+    116             1                       2176     
+    116             2                      17408     
+    117             1                      17408     
+    119             1                       2176     
+    119             2                      17408     
+    120             1                      17408     
+    123             1                       2176     
+    124             1                       2176     
+    125             1                       2176     
+    128             1                       2560     
+    128             2                      20480     
+    129             1                      20480     
+    131             1                       2560     
+    131             2                      20480     
+    132             1                      20480     
+    135             1                       2560     
+    136             1                       2560     
+    137             1                       2560     
+    140             1                       2368     
+    140             2                      37888     
+    141             1                      37888     
+    144             1                       2368     
+    145             1                       2368     
+    146             1                       2368     
+    150             1                      13760     
+    153             1                        107     
+    157             1                        107     
+    158             1                        107     
+    164             1                      13653     
+    171             1                        102     
+    172             1                        102     
+    173             1                        102     
+    174             1                        102     
+    175             1                        102     
+    175             2                       1632     
+    176             1                       1632     
+    184             1                     192640     
+    186             1                      27520     
+    190             1                      27520     
+    192             1                        107     
+    193             1                        107     
+    196             1                      27413     
+    207             1                        171     
+    207             2                       2736     
+    208             1                       2736     
+    210             1                        171     
+    211             1                        171     
+    212             1                        171     
+    213             1                        171     
+    214             1                        171     
+    215             1                        171     
+    216             1                        171     
+    217             1                        171     
+    219             1                        171     
+    221             1                        171     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         30        30         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for Design Unit work.PerLaneID_Generator
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         15 
+Toggled Node Count   =         15 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (30 of 30 bins)
+
+
+Total Coverage By Design Unit (filtered view): 98.21%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /PerLaneID_Generator_pkg
+=== Design Unit: work.PerLaneID_Generator_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses          7        na        na        na
+            Covergroup Bins         19        19         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /PerLaneID_Generator_pkg/PerLaneID_Generator_subscriber/PerLaneID_Generator_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    19         19          -                      
+    missing/total bins:                                     0         19          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_start_width                         100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled_width                                 52          1          -    Covered              
+        bin lower_x8                                       17          1          -    Covered              
+        bin upper_x8                                       20          1          -    Covered              
+        bin full_x16                                       19          1          -    Covered              
+    Coverpoint cp_lane_pattern                        100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero_width                                 106496          1          -    Covered              
+        bin lower_x8_low                                17408          1          -    Covered              
+        bin lower_x8_high                               17408          1          -    Covered              
+        bin upper_x8_low                                20480          1          -    Covered              
+        bin upper_x8_high                               20480          1          -    Covered              
+        bin full_x16_low                                18944          1          -    Covered              
+        bin full_x16_high                               18944          1          -    Covered              
+    Coverpoint cp_completion_width                    100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled_width                                 52          1          -    Covered              
+        bin lower_x8                                       17          1          -    Covered              
+        bin upper_x8                                       20          1          -    Covered              
+        bin full_x16                                       18          1          -    Covered              
+    Coverpoint cp_idle_clear                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                      272          1          -    Covered              
+    Coverpoint cp_early_abort                         100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                        1          1          -    Covered              
+    Coverpoint cp_restart_after_abort                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                        1          1          -    Covered              
+    Coverpoint cp_x16_held_with_lower_x8_request      100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                     7673          1          -    Covered              
+ Covergroup instance \/PerLaneID_Generator_pkg::PerLaneID_Generator_subscriber::PerLaneID_Generator_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    19         19          -                      
+    missing/total bins:                                     0         19          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_start_width                         100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled_width                                 52          1          -    Covered              
+        bin lower_x8                                       17          1          -    Covered              
+        bin upper_x8                                       20          1          -    Covered              
+        bin full_x16                                       19          1          -    Covered              
+    Coverpoint cp_lane_pattern                        100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero_width                                 106496          1          -    Covered              
+        bin lower_x8_low                                17408          1          -    Covered              
+        bin lower_x8_high                               17408          1          -    Covered              
+        bin upper_x8_low                                20480          1          -    Covered              
+        bin upper_x8_high                               20480          1          -    Covered              
+        bin full_x16_low                                18944          1          -    Covered              
+        bin full_x16_high                               18944          1          -    Covered              
+    Coverpoint cp_completion_width                    100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled_width                                 52          1          -    Covered              
+        bin lower_x8                                       17          1          -    Covered              
+        bin upper_x8                                       20          1          -    Covered              
+        bin full_x16                                       18          1          -    Covered              
+    Coverpoint cp_idle_clear                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                      272          1          -    Covered              
+    Coverpoint cp_early_abort                         100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                        1          1          -    Covered              
+    Coverpoint cp_restart_after_abort                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                        1          1          -    Covered              
+    Coverpoint cp_x16_held_with_lower_x8_request      100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                     7673          1          -    Covered              
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /PerLaneID_Generator_pkg/PerLaneID_Generator_subscriber/PerLaneID_Generator_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    19         19          -                      
+    missing/total bins:                                     0         19          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_start_width                         100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled_width                                 52          1          -    Covered              
+        bin lower_x8                                       17          1          -    Covered              
+        bin upper_x8                                       20          1          -    Covered              
+        bin full_x16                                       19          1          -    Covered              
+    Coverpoint cp_lane_pattern                        100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero_width                                 106496          1          -    Covered              
+        bin lower_x8_low                                17408          1          -    Covered              
+        bin lower_x8_high                               17408          1          -    Covered              
+        bin upper_x8_low                                20480          1          -    Covered              
+        bin upper_x8_high                               20480          1          -    Covered              
+        bin full_x16_low                                18944          1          -    Covered              
+        bin full_x16_high                               18944          1          -    Covered              
+    Coverpoint cp_completion_width                    100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled_width                                 52          1          -    Covered              
+        bin lower_x8                                       17          1          -    Covered              
+        bin upper_x8                                       20          1          -    Covered              
+        bin full_x16                                       18          1          -    Covered              
+    Coverpoint cp_idle_clear                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                      272          1          -    Covered              
+    Coverpoint cp_early_abort                         100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                        1          1          -    Covered              
+    Coverpoint cp_restart_after_abort                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                        1          1          -    Covered              
+    Coverpoint cp_x16_held_with_lower_x8_request      100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                     7673          1          -    Covered              
+ Covergroup instance \/PerLaneID_Generator_pkg::PerLaneID_Generator_subscriber::PerLaneID_Generator_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    19         19          -                      
+    missing/total bins:                                     0         19          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_start_width                         100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled_width                                 52          1          -    Covered              
+        bin lower_x8                                       17          1          -    Covered              
+        bin upper_x8                                       20          1          -    Covered              
+        bin full_x16                                       19          1          -    Covered              
+    Coverpoint cp_lane_pattern                        100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero_width                                 106496          1          -    Covered              
+        bin lower_x8_low                                17408          1          -    Covered              
+        bin lower_x8_high                               17408          1          -    Covered              
+        bin upper_x8_low                                20480          1          -    Covered              
+        bin upper_x8_high                               20480          1          -    Covered              
+        bin full_x16_low                                18944          1          -    Covered              
+        bin full_x16_high                               18944          1          -    Covered              
+    Coverpoint cp_completion_width                    100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled_width                                 52          1          -    Covered              
+        bin lower_x8                                       17          1          -    Covered              
+        bin upper_x8                                       20          1          -    Covered              
+        bin full_x16                                       18          1          -    Covered              
+    Coverpoint cp_idle_clear                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                      272          1          -    Covered              
+    Coverpoint cp_early_abort                         100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                        1          1          -    Covered              
+    Coverpoint cp_restart_after_abort                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                        1          1          -    Covered              
+    Coverpoint cp_x16_held_with_lower_x8_request      100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin observed                                     7673          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+Total Coverage By Instance (filtered view): 100.00%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_top/dut/u_perlaneid_assertions
+=== Design Unit: work.PerLaneID_Generator_assertions
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      20        20         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_perlaneid_assertions/check_lane[15]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[14]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[13]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[12]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[11]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[10]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[9]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[8]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[7]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[6]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[5]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[4]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[3]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[2]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[1]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[0]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/capture_width_when_disabled
+                     ../RTL/PerLaneID_Generator_assertions.sv(26)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/hold_width_when_enabled
+                     ../RTL/PerLaneID_Generator_assertions.sv(29)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/framing_and_serializer_enables
+                     ../RTL/PerLaneID_Generator_assertions.sv(34)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/done_on_final_cycle_only
+                     ../RTL/PerLaneID_Generator_assertions.sv(38)
+                                                        0          1
+
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_perlaneid_assertions/check_lane[15]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[14]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[13]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[12]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[11]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[10]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[9]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[8]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[7]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[6]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[5]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[4]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[3]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[2]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[1]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[0]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/capture_width_when_disabled
+                     ../RTL/PerLaneID_Generator_assertions.sv(26)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/hold_width_when_enabled
+                     ../RTL/PerLaneID_Generator_assertions.sv(29)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/framing_and_serializer_enables
+                     ../RTL/PerLaneID_Generator_assertions.sv(34)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/done_on_final_cycle_only
+                     ../RTL/PerLaneID_Generator_assertions.sv(38)
+                                                        0          1
+
+Total Coverage By Instance (filtered view): 100.00%
+

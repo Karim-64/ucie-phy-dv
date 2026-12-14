@@ -1,0 +1,143 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_top/dut/u_perlaneid_assertions
+=== Design Unit: work.PerLaneID_Generator_assertions
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      20        20         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_perlaneid_assertions/check_lane[15]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[14]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[13]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[12]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[11]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[10]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[9]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[8]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[7]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[6]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[5]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[4]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[3]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[2]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[1]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[0]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/capture_width_when_disabled
+                     ../RTL/PerLaneID_Generator_assertions.sv(26)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/hold_width_when_enabled
+                     ../RTL/PerLaneID_Generator_assertions.sv(29)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/framing_and_serializer_enables
+                     ../RTL/PerLaneID_Generator_assertions.sv(34)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/done_on_final_cycle_only
+                     ../RTL/PerLaneID_Generator_assertions.sv(38)
+                                                        0          1
+
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_perlaneid_assertions/check_lane[15]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[14]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[13]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[12]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[11]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[10]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[9]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[8]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[7]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[6]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[5]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[4]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[3]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[2]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[1]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/check_lane[0]/check_pattern_and_inactive_lane
+                     ../RTL/PerLaneID_Generator_assertions.sv(50)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/capture_width_when_disabled
+                     ../RTL/PerLaneID_Generator_assertions.sv(26)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/hold_width_when_enabled
+                     ../RTL/PerLaneID_Generator_assertions.sv(29)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/framing_and_serializer_enables
+                     ../RTL/PerLaneID_Generator_assertions.sv(34)
+                                                        0          1
+/tb_top/dut/u_perlaneid_assertions/done_on_final_cycle_only
+                     ../RTL/PerLaneID_Generator_assertions.sv(38)
+                                                        0          1
+
+Total Coverage By Instance (filtered view): 100.00%
+
