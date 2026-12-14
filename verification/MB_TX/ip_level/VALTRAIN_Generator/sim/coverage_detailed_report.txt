@@ -1,0 +1,287 @@
+Coverage Report by DU with details
+
+=================================================================================
+=== Design Unit: work.VALTRAIN_Generator
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        14        14         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for Design Unit work.VALTRAIN_Generator
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/VALTRAIN_Generator.sv
+------------------------------------IF Branch------------------------------------
+    22                                    105068     Count coming in to IF
+    22              1                     104961     
+    83              1                        107     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    25                                    104961     Count coming in to IF
+    25              1                      13122     
+    62              1                      91839     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    28                                     13122     Count coming in to IF
+    28              1                      13120     
+    53              1                          2     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    34                                     13120     Count coming in to IF
+    34              1                        102     
+    43              1                      13018     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    65                                     91839     Count coming in to IF
+    65              1                      13119     
+                                           78720     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    69                                     91839     Count coming in to IF
+    69              1                      13119     
+                                           78720     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    71                                     13119     Count coming in to IF
+    71              1                        101     
+    75              1                      13018     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       4         4         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for Design Unit work.VALTRAIN_Generator --
+
+  File ../RTL/VALTRAIN_Generator.sv
+----------------Focused Condition View-------------------
+Line       25 Item    1  (byte_count == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       34 Item    1  (iteration_count == 127)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       65 Item    1  (byte_count == 7)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       69 Item    1  (byte_count == 7)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      25        25         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for Design Unit work.VALTRAIN_Generator --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/VALTRAIN_Generator.sv
+    19              1                     105068     
+    30              1                      13120     
+    32              1                      13120     
+    33              1                      13120     
+    36              1                        102     
+    40              1                        102     
+    41              1                        102     
+    46              1                      13018     
+    50              1                      13120     
+    55              1                          2     
+    56              1                          2     
+    57              1                          2     
+    64              1                      91839     
+    66              1                      13119     
+    70              1                      13119     
+    72              1                        101     
+    73              1                        101     
+    76              1                      13018     
+    85              1                        107     
+    86              1                        107     
+    87              1                        107     
+    88              1                        107     
+    89              1                        107     
+    90              1                        107     
+    92              1                        107     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         18        18         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for Design Unit work.VALTRAIN_Generator
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =          9 
+Toggled Node Count   =          9 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (18 of 18 bins)
+
+
+Total Coverage By Design Unit (filtered view): 100.00%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /VALTRAIN_Generator_pkg
+=== Design Unit: work.VALTRAIN_Generator_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses          4        na        na        na
+            Covergroup Bins          8         8         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /VALTRAIN_Generator_pkg/VALTRAIN_Generator_subscriber/VALTRAIN_Generator_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     8          8          -                      
+    missing/total bins:                                     0          8          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_VALTRAIN_EN                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       120          1          -    Covered              
+        bin auto[1]                                    105934          1          -    Covered              
+    Coverpoint cp_Valid                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin valid_patttern                             104957          1          -    Covered              
+        bin off_pattern                                  1097          1          -    Covered              
+    Coverpoint cp_VLD_SER_EN                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1097          1          -    Covered              
+        bin auto[1]                                    104957          1          -    Covered              
+    Coverpoint cp_Done_1                              100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    105953          1          -    Covered              
+        bin auto[1]                                       101          1          -    Covered              
+ Covergroup instance \/VALTRAIN_Generator_pkg::VALTRAIN_Generator_subscriber::VALTRAIN_Generator_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     8          8          -                      
+    missing/total bins:                                     0          8          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_VALTRAIN_EN                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       120          1          -    Covered              
+        bin auto[1]                                    105934          1          -    Covered              
+    Coverpoint cp_Valid                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin valid_patttern                             104957          1          -    Covered              
+        bin off_pattern                                  1097          1          -    Covered              
+    Coverpoint cp_VLD_SER_EN                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1097          1          -    Covered              
+        bin auto[1]                                    104957          1          -    Covered              
+    Coverpoint cp_Done_1                              100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    105953          1          -    Covered              
+        bin auto[1]                                       101          1          -    Covered              
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /VALTRAIN_Generator_pkg/VALTRAIN_Generator_subscriber/VALTRAIN_Generator_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     8          8          -                      
+    missing/total bins:                                     0          8          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_VALTRAIN_EN                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       120          1          -    Covered              
+        bin auto[1]                                    105934          1          -    Covered              
+    Coverpoint cp_Valid                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin valid_patttern                             104957          1          -    Covered              
+        bin off_pattern                                  1097          1          -    Covered              
+    Coverpoint cp_VLD_SER_EN                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1097          1          -    Covered              
+        bin auto[1]                                    104957          1          -    Covered              
+    Coverpoint cp_Done_1                              100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    105953          1          -    Covered              
+        bin auto[1]                                       101          1          -    Covered              
+ Covergroup instance \/VALTRAIN_Generator_pkg::VALTRAIN_Generator_subscriber::VALTRAIN_Generator_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     8          8          -                      
+    missing/total bins:                                     0          8          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_VALTRAIN_EN                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       120          1          -    Covered              
+        bin auto[1]                                    105934          1          -    Covered              
+    Coverpoint cp_Valid                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin valid_patttern                             104957          1          -    Covered              
+        bin off_pattern                                  1097          1          -    Covered              
+    Coverpoint cp_VLD_SER_EN                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1097          1          -    Covered              
+        bin auto[1]                                    104957          1          -    Covered              
+    Coverpoint cp_Done_1                              100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    105953          1          -    Covered              
+        bin auto[1]                                       101          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+Total Coverage By Instance (filtered view): 100.00%
+
