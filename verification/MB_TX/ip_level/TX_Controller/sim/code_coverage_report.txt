@@ -1,0 +1,414 @@
+Coverage Report by DU with details
+
+=================================================================================
+=== Design Unit: work.TX_Controller
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        49        49         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for Design Unit work.TX_Controller
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/TX_Controller.sv
+------------------------------------IF Branch------------------------------------
+    50                                    164715     Count coming in to IF
+    50              1                       2056     
+    52              1                     162659     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    57                                    164715     Count coming in to IF
+    57              1                       4130     
+                                          160585     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    61                                      4130     Count coming in to IF
+    61              1                         15     
+                                            4115     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    83                                    164715     Count coming in to IF
+    83              1                         50     
+                                          164665     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    87                                    164715     Count coming in to IF
+    87              1                     160182     
+    102             1                       4533     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    89                                    160182     Count coming in to IF
+    89              1                         78     
+    93              1                     160104     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    96                                    160104     Count coming in to IF
+    96              1                         39     
+    98              1                     160065     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    107                                   164715     Count coming in to IF
+    107             1                        126     
+    109             1                     164589     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    112                                   164715     Count coming in to IF
+    112             1                       3953     
+                                          160762     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    139                                     3567     Count coming in to CASE
+    141             1                       2664     
+    197             1                        248     
+    209             1                        110     
+    225             1                        409     
+    253             1                        135     
+    287             1                          1     
+Branch totals: 6 hits of 6 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    157                                     2664     Count coming in to IF
+    157             1                       1677     
+    164             1                         83     
+    170             1                         44     
+    174             1                        111     
+    180             1                         21     
+    186             1                         15     
+    192             1                        713     
+Branch totals: 7 hits of 7 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    200                                      248     Count coming in to IF
+    200             1                         18     
+    205             1                        230     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    214                                      110     Count coming in to IF
+    214             1                         14     
+    221             1                         96     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    227                                      409     Count coming in to IF
+    227             1                        331     
+                                              78     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    234                                      409     Count coming in to IF
+    234             1                         78     
+                                             331     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    241                                      409     Count coming in to IF
+    241             1                         39     
+    248             1                        370     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    258                                      135     Count coming in to IF
+    258             1                         57     
+    260             1                         78     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    264                                      135     Count coming in to IF
+    264             1                        117     
+                                              18     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    270                                      135     Count coming in to IF
+    270             1                         72     
+                                              63     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    275                                      135     Count coming in to IF
+    275             1                         18     
+    282             1                        117     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      52        51         1    98.07%
+
+================================Condition Details================================
+
+Condition Coverage for Design Unit work.TX_Controller --
+
+  File ../RTL/TX_Controller.sv
+----------------Focused Condition View-------------------
+Line       57 Item    1  (current_state == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       61 Item    1  ((((Opcode_Synch == 22) && ~EMPTY_2) && EMPTY) && (width_degrade_LTSM_Synch != 0))
+Condition totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       83 Item    1  ((Done_1 || Done_2) || Done_3)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       87 Item    1  (current_state == 3)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       89 Item    1  (LFSR_counter == 4096)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       96 Item    1  (LFSR_counter == 4095)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       107 Item    1  (current_state == 4)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       112 Item    1  (next_state == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       157 Item    1  ((((((((((((Opcode_Synch == 0) || (Opcode_Synch == 1)) || (Opcode_Synch == 2)) || (Opcode_Synch == 3)) || (Opcode_Synch == 4)) || (Opcode_Synch == 10)) || (Opcode_Synch == 11)) || (Opcode_Synch == 12)) || (Opcode_Synch == 20)) || (Opcode_Synch == 21)) || (Opcode_Synch == 23)) || (Opcode_Synch == 24))
+Condition totals: 12 of 12 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       164 Item    1  (((((Opcode_Synch == 5) || (Opcode_Synch == 8)) || (Opcode_Synch == 13)) || (Opcode_Synch == 14)) && Start_LTSM_Synch)
+Condition totals: 5 of 5 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       170 Item    1  ((((Opcode_Synch == 6) || (Opcode_Synch == 7)) && Start_LTSM_Synch) && (width_degrade_LTSM_Synch != 0))
+Condition totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       174 Item    1  ((((((((Opcode_Synch == 9) || (Opcode_Synch == 15)) || (Opcode_Synch == 16)) || (Opcode_Synch == 17)) || (Opcode_Synch == 18)) || (Opcode_Synch == 19)) && Start_LTSM_Synch) && (width_degrade_LTSM_Synch != 0))
+Condition totals: 8 of 8 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       180 Item    1  (((Opcode_Synch == 22) && ~EMPTY) && (width_degrade_LTSM_Synch != 0))
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       186 Item    1  (((Opcode_Synch == 22) && ~EMPTY_2) && (width_degrade_LTSM_Synch != 0))
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       227 Item    1  (End_LTSM ~| flag_LFSR)
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+    End_LTSM         N  '_1' not hit             Hit '_1'
+   flag_LFSR         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  End_LTSM_0            ~flag_LFSR                    
+  Row   2:    ***0***  End_LTSM_1            ~flag_LFSR                    
+  Row   3:          1  flag_LFSR_0           ~End_LTSM                     
+  Row   4:          1  flag_LFSR_1           ~End_LTSM                     
+
+----------------Focused Condition View-------------------
+Line       270 Item    1  (~End_LTSM && flag)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       5         5         0   100.00%
+    FSM Transitions                  8         8         0   100.00%
+
+================================FSM Details================================
+
+FSM Coverage for Design Unit work.TX_Controller --
+
+FSM_ID: current_state
+    Current State Object : current_state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+ 141                IDLE                   0
+ 253              ACTIVE                   4
+ 225                LFSR                   3
+ 209           PerLaneID                   2
+ 197            VALTRAIN                   1
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE                4130          
+                  ACTIVE                 126          
+                    LFSR              160110          
+               PerLaneID                  92          
+                VALTRAIN                 184          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+ 190                   0                  36          IDLE -> ACTIVE                
+ 177                   1                 111          IDLE -> LFSR                  
+ 171                   2                  38          IDLE -> PerLaneID             
+ 167                   3                  82          IDLE -> VALTRAIN              
+ 277                   4                  36          ACTIVE -> IDLE                
+ 243                   5                 111          LFSR -> IDLE                  
+ 216                   6                  38          PerLaneID -> IDLE             
+ 202                   7                  82          VALTRAIN -> IDLE              
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   5         5         0   100.00%
+        FSM Transitions              8         8         0   100.00%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      98        98         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for Design Unit work.TX_Controller --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/TX_Controller.sv
+    47              1                     164715     
+    51              1                       2056     
+    53              1                     162659     
+    59              1                       4130     
+    63              1                         15     
+    84              1                         50     
+    91              1                         78     
+    95              1                     160104     
+    97              1                         39     
+    99              1                     160065     
+    103             1                       4533     
+    108             1                        126     
+    110             1                     164589     
+    113             1                       3953     
+    116             1                       3953     
+    117             1                       3953     
+    118             1                       3953     
+    126             1                       3567     
+    128             1                       3567     
+    129             1                       3567     
+    130             1                       3567     
+    131             1                       3567     
+    132             1                       3567     
+    133             1                       3567     
+    134             1                       3567     
+    135             1                       3567     
+    136             1                       3567     
+    137             1                       3567     
+    143             1                       2664     
+    144             1                       2664     
+    145             1                       2664     
+    147             1                       2664     
+    148             1                       2664     
+    150             1                       2664     
+    151             1                       2664     
+    152             1                       2664     
+    153             1                       2664     
+    154             1                       2664     
+    161             1                       1677     
+    167             1                         83     
+    171             1                         44     
+    177             1                        111     
+    181             1                         21     
+    182             1                         21     
+    183             1                         21     
+    184             1                         21     
+    187             1                         15     
+    188             1                         15     
+    189             1                         15     
+    190             1                         15     
+    193             1                        713     
+    199             1                        248     
+    202             1                         18     
+    203             1                         18     
+    206             1                        230     
+    211             1                        110     
+    212             1                        110     
+    213             1                        110     
+    216             1                         14     
+    217             1                         14     
+    218             1                         14     
+    219             1                         14     
+    222             1                         96     
+    229             1                        331     
+    230             1                        331     
+    231             1                        331     
+    236             1                         78     
+    237             1                         78     
+    238             1                         78     
+    243             1                         39     
+    244             1                         39     
+    245             1                         39     
+    246             1                         39     
+    249             1                        370     
+    255             1                        135     
+    256             1                        135     
+    259             1                         57     
+    261             1                         78     
+    266             1                        117     
+    267             1                        117     
+    271             1                         72     
+    272             1                         72     
+    277             1                         18     
+    278             1                         18     
+    279             1                         18     
+    280             1                         18     
+    283             1                        117     
+    288             1                          1     
+    289             1                          1     
+    290             1                          1     
+    292             1                          1     
+    293             1                          1     
+    295             1                          1     
+    296             1                          1     
+    297             1                          1     
+    298             1                          1     
+    299             1                          1     
+    301             1                          1     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         98        98         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for Design Unit work.TX_Controller
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         49 
+Toggled Node Count   =         49 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (98 of 98 bins)
+
+
+Total Coverage By Design Unit (filtered view): 99.67%
+

@@ -1,0 +1,224 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_top/dut/u_tx_controller_assertions
+=== Design Unit: work.TX_Controller_assertions
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      15        15         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_tx_controller_assertions/reset_clears_datapath
+                     ../RTL/TX_Controller_assertions.sv(27)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/modes_are_exclusive
+                     ../RTL/TX_Controller_assertions.sv(37)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/valtrain_outputs
+                     ../RTL/TX_Controller_assertions.sv(45)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/perlaneid_outputs
+                     ../RTL/TX_Controller_assertions.sv(52)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/lfsr_outputs
+                     ../RTL/TX_Controller_assertions.sv(59)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/active_outputs
+                     ../RTL/TX_Controller_assertions.sv(66)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/fifo_reads_are_exclusive
+                     ../RTL/TX_Controller_assertions.sv(73)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/fifo1_has_priority
+                     ../RTL/TX_Controller_assertions.sv(82)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/fifo1_read_selects_fifo1
+                     ../RTL/TX_Controller_assertions.sv(88)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/fifo2_read_selects_fifo2
+                     ../RTL/TX_Controller_assertions.sv(94)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/valtrain_done_raises_end_ltsm
+                     ../RTL/TX_Controller_assertions.sv(102)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/perlaneid_done_raises_end_ltsm
+                     ../RTL/TX_Controller_assertions.sv(109)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/active_done_raises_end_ltsm
+                     ../RTL/TX_Controller_assertions.sv(116)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/lfsr_finishes
+                     ../RTL/TX_Controller_assertions.sv(124)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/end_ltsm_is_one_cycle
+                     ../RTL/TX_Controller_assertions.sv(132)
+                                                        0          1
+
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_tx_controller_assertions/reset_clears_datapath
+                     ../RTL/TX_Controller_assertions.sv(27)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/modes_are_exclusive
+                     ../RTL/TX_Controller_assertions.sv(37)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/valtrain_outputs
+                     ../RTL/TX_Controller_assertions.sv(45)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/perlaneid_outputs
+                     ../RTL/TX_Controller_assertions.sv(52)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/lfsr_outputs
+                     ../RTL/TX_Controller_assertions.sv(59)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/active_outputs
+                     ../RTL/TX_Controller_assertions.sv(66)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/fifo_reads_are_exclusive
+                     ../RTL/TX_Controller_assertions.sv(73)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/fifo1_has_priority
+                     ../RTL/TX_Controller_assertions.sv(82)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/fifo1_read_selects_fifo1
+                     ../RTL/TX_Controller_assertions.sv(88)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/fifo2_read_selects_fifo2
+                     ../RTL/TX_Controller_assertions.sv(94)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/valtrain_done_raises_end_ltsm
+                     ../RTL/TX_Controller_assertions.sv(102)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/perlaneid_done_raises_end_ltsm
+                     ../RTL/TX_Controller_assertions.sv(109)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/active_done_raises_end_ltsm
+                     ../RTL/TX_Controller_assertions.sv(116)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/lfsr_finishes
+                     ../RTL/TX_Controller_assertions.sv(124)
+                                                        0          1
+/tb_top/dut/u_tx_controller_assertions/end_ltsm_is_one_cycle
+                     ../RTL/TX_Controller_assertions.sv(132)
+                                                        0          1
+
+Total Coverage By Instance (filtered view): 100.00%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_top/dut/u_tx_controller_assertions
+=== Design Unit: work.TX_Controller_assertions
+=================================================================================
+
+Directive Coverage:
+    Directives                      14        14         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/tb_top/dut/u_tx_controller_assertions/cover_modes_are_exclusive 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(38)
+                                                                              215792 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_valtrain_outputs 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(46)
+                                                                              18706 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_perlaneid_outputs 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(53)
+                                                                              28782 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_lfsr_outputs 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(60)
+                                                                              160071 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_active_outputs 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(67)
+                                                                              1050 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_fifo_reads_are_exclusive 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(74)
+                                                                              215792 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_fifo1_has_priority 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(83)
+                                                                                 9 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_fifo1_read_selects_fifo1 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(89)
+                                                                                21 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_fifo2_read_selects_fifo2 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(95)
+                                                                                15 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_valtrain_done_raises_end_ltsm 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(103)
+                                                                                18 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_perlaneid_done_raises_end_ltsm 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(110)
+                                                                                14 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_active_done_raises_end_ltsm 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(117)
+                                                                                18 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_lfsr_finishes 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(125)
+                                                                                39 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_end_ltsm_is_one_cycle 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(133)
+                                                                                89 Covered   
+
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/tb_top/dut/u_tx_controller_assertions/cover_modes_are_exclusive 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(38)
+                                                                              215792 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_valtrain_outputs 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(46)
+                                                                              18706 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_perlaneid_outputs 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(53)
+                                                                              28782 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_lfsr_outputs 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(60)
+                                                                              160071 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_active_outputs 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(67)
+                                                                              1050 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_fifo_reads_are_exclusive 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(74)
+                                                                              215792 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_fifo1_has_priority 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(83)
+                                                                                 9 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_fifo1_read_selects_fifo1 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(89)
+                                                                                21 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_fifo2_read_selects_fifo2 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(95)
+                                                                                15 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_valtrain_done_raises_end_ltsm 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(103)
+                                                                                18 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_perlaneid_done_raises_end_ltsm 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(110)
+                                                                                14 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_active_done_raises_end_ltsm 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(117)
+                                                                                18 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_lfsr_finishes 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(125)
+                                                                                39 Covered   
+/tb_top/dut/u_tx_controller_assertions/cover_end_ltsm_is_one_cycle 
+                                         TX_Controller_assertions Verilog  SVA  ../RTL/TX_Controller_assertions.sv(133)
+                                                                                89 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 14
+
+Total Coverage By Instance (filtered view): 100.00%
+

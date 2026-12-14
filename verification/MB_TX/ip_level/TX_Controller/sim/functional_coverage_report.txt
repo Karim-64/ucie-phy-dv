@@ -1,0 +1,622 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /TX_Controller_pkg
+=== Design Unit: work.TX_Controller_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na    73.26%
+        Coverpoints/Crosses          9        na        na        na
+            Covergroup Bins        108        65        43    60.18%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /TX_Controller_pkg/TX_Controller_subscriber/TX_Controller_cg 
+                                                       73.26%        100          -    Uncovered            
+    covered/total bins:                                    65        108          -                      
+    missing/total bins:                                    43        108          -                      
+    % Hit:                                             60.18%        100          -                      
+    Coverpoint cp_opcode                              100.00%        100          -    Covered              
+        covered/total bins:                                32         32          -                      
+        missing/total bins:                                 0         32          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      3533          1          -    Covered              
+        bin auto[1]                                       165          1          -    Covered              
+        bin auto[2]                                       165          1          -    Covered              
+        bin auto[3]                                       165          1          -    Covered              
+        bin auto[4]                                       165          1          -    Covered              
+        bin auto[5]                                      6345          1          -    Covered              
+        bin auto[6]                                     20701          1          -    Covered              
+        bin auto[7]                                     12531          1          -    Covered              
+        bin auto[8]                                      4273          1          -    Covered              
+        bin auto[9]                                     32973          1          -    Covered              
+        bin auto[10]                                      165          1          -    Covered              
+        bin auto[11]                                      165          1          -    Covered              
+        bin auto[12]                                      165          1          -    Covered              
+        bin auto[13]                                     4273          1          -    Covered              
+        bin auto[14]                                     4273          1          -    Covered              
+        bin auto[15]                                    24747          1          -    Covered              
+        bin auto[16]                                    24747          1          -    Covered              
+        bin auto[17]                                    24747          1          -    Covered              
+        bin auto[18]                                    24747          1          -    Covered              
+        bin auto[19]                                    24747          1          -    Covered              
+        bin auto[20]                                      165          1          -    Covered              
+        bin auto[21]                                      165          1          -    Covered              
+        bin auto[22]                                     1223          1          -    Covered              
+        bin auto[23]                                      165          1          -    Covered              
+        bin auto[24]                                      165          1          -    Covered              
+        bin auto[25]                                      165          1          -    Covered              
+        bin auto[26]                                      165          1          -    Covered              
+        bin auto[27]                                      165          1          -    Covered              
+        bin auto[28]                                      165          1          -    Covered              
+        bin auto[29]                                      165          1          -    Covered              
+        bin auto[30]                                      165          1          -    Covered              
+        bin auto[31]                                      165          1          -    Covered              
+    Coverpoint cp_reset                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1039          1          -    Covered              
+        bin auto[1]                                    215791          1          -    Covered              
+    Coverpoint cp_start                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    125142          1          -    Covered              
+        bin auto[1]                                     91688          1          -    Covered              
+    Coverpoint cp_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      8601          1          -    Covered              
+        bin auto[1]                                     64005          1          -    Covered              
+        bin auto[2]                                     64006          1          -    Covered              
+        bin auto[3]                                     80218          1          -    Covered              
+    Coverpoint cp_done                                 50.00%        100          -    Uncovered            
+        covered/total bins:                                 4          8          -                      
+        missing/total bins:                                 4          8          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[0]                                    216780          1          -    Covered              
+        bin auto[1]                                        14          1          -    Covered              
+        bin auto[2]                                        18          1          -    Covered              
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                        18          1          -    Covered              
+        bin auto[5]                                         0          1          -    ZERO                 
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+    Coverpoint cp_fifo_empty                          100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      2069          1          -    Covered              
+        bin auto[1]                                      2060          1          -    Covered              
+        bin auto[2]                                      2229          1          -    Covered              
+        bin auto[3]                                    210472          1          -    Covered              
+    Coverpoint cp_mode                                 21.87%        100          -    Uncovered            
+        covered/total bins:                                 7         32          -                      
+        missing/total bins:                                25         32          -                      
+        % Hit:                                         21.87%        100          -                      
+        bin auto[0]                                      8222          1          -    Covered              
+        bin auto[1]                                         0          1          -    ZERO                 
+        bin auto[2]                                        36          1          -    Covered              
+        bin auto[3]                                      1014          1          -    Covered              
+        bin auto[4]                                        39          1          -    Covered              
+        bin auto[5]                                    160032          1          -    Covered              
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+        bin auto[8]                                     28782          1          -    Covered              
+        bin auto[9]                                         0          1          -    ZERO                 
+        bin auto[10]                                        0          1          -    ZERO                 
+        bin auto[11]                                        0          1          -    ZERO                 
+        bin auto[12]                                        0          1          -    ZERO                 
+        bin auto[13]                                        0          1          -    ZERO                 
+        bin auto[14]                                        0          1          -    ZERO                 
+        bin auto[15]                                        0          1          -    ZERO                 
+        bin auto[16]                                    18706          1          -    Covered              
+        bin auto[17]                                        0          1          -    ZERO                 
+        bin auto[18]                                        0          1          -    ZERO                 
+        bin auto[19]                                        0          1          -    ZERO                 
+        bin auto[20]                                        0          1          -    ZERO                 
+        bin auto[21]                                        0          1          -    ZERO                 
+        bin auto[22]                                        0          1          -    ZERO                 
+        bin auto[23]                                        0          1          -    ZERO                 
+        bin auto[24]                                        0          1          -    ZERO                 
+        bin auto[25]                                        0          1          -    ZERO                 
+        bin auto[26]                                        0          1          -    ZERO                 
+        bin auto[27]                                        0          1          -    ZERO                 
+        bin auto[28]                                        0          1          -    ZERO                 
+        bin auto[29]                                        0          1          -    ZERO                 
+        bin auto[30]                                        0          1          -    ZERO                 
+        bin auto[31]                                        0          1          -    ZERO                 
+    Coverpoint cp_select                               37.50%        100          -    Uncovered            
+        covered/total bins:                                 6         16          -                      
+        missing/total bins:                                10         16          -                      
+        % Hit:                                         37.50%        100          -                      
+        bin auto[0]                                     26904          1          -    Covered              
+        bin auto[1]                                        24          1          -    Covered              
+        bin auto[2]                                         0          1          -    ZERO                 
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                       537          1          -    Covered              
+        bin auto[5]                                       513          1          -    Covered              
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+        bin auto[8]                                         0          1          -    ZERO                 
+        bin auto[9]                                         0          1          -    ZERO                 
+        bin auto[10]                                    28782          1          -    Covered              
+        bin auto[11]                                        0          1          -    ZERO                 
+        bin auto[12]                                   160071          1          -    Covered              
+        bin auto[13]                                        0          1          -    ZERO                 
+        bin auto[14]                                        0          1          -    ZERO                 
+        bin auto[15]                                        0          1          -    ZERO                 
+    Coverpoint cp_transfer                             50.00%        100          -    Uncovered            
+        covered/total bins:                                 4          8          -                      
+        missing/total bins:                                 4          8          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[0]                                    216705          1          -    Covered              
+        bin auto[1]                                        15          1          -    Covered              
+        bin auto[2]                                        21          1          -    Covered              
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                        89          1          -    Covered              
+        bin auto[5]                                         0          1          -    ZERO                 
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+ Covergroup instance \/TX_Controller_pkg::TX_Controller_subscriber::TX_Controller_cg  
+                                                       73.26%        100          -    Uncovered            
+    covered/total bins:                                    65        108          -                      
+    missing/total bins:                                    43        108          -                      
+    % Hit:                                             60.18%        100          -                      
+    Coverpoint cp_opcode                              100.00%        100          -    Covered              
+        covered/total bins:                                32         32          -                      
+        missing/total bins:                                 0         32          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      3533          1          -    Covered              
+        bin auto[1]                                       165          1          -    Covered              
+        bin auto[2]                                       165          1          -    Covered              
+        bin auto[3]                                       165          1          -    Covered              
+        bin auto[4]                                       165          1          -    Covered              
+        bin auto[5]                                      6345          1          -    Covered              
+        bin auto[6]                                     20701          1          -    Covered              
+        bin auto[7]                                     12531          1          -    Covered              
+        bin auto[8]                                      4273          1          -    Covered              
+        bin auto[9]                                     32973          1          -    Covered              
+        bin auto[10]                                      165          1          -    Covered              
+        bin auto[11]                                      165          1          -    Covered              
+        bin auto[12]                                      165          1          -    Covered              
+        bin auto[13]                                     4273          1          -    Covered              
+        bin auto[14]                                     4273          1          -    Covered              
+        bin auto[15]                                    24747          1          -    Covered              
+        bin auto[16]                                    24747          1          -    Covered              
+        bin auto[17]                                    24747          1          -    Covered              
+        bin auto[18]                                    24747          1          -    Covered              
+        bin auto[19]                                    24747          1          -    Covered              
+        bin auto[20]                                      165          1          -    Covered              
+        bin auto[21]                                      165          1          -    Covered              
+        bin auto[22]                                     1223          1          -    Covered              
+        bin auto[23]                                      165          1          -    Covered              
+        bin auto[24]                                      165          1          -    Covered              
+        bin auto[25]                                      165          1          -    Covered              
+        bin auto[26]                                      165          1          -    Covered              
+        bin auto[27]                                      165          1          -    Covered              
+        bin auto[28]                                      165          1          -    Covered              
+        bin auto[29]                                      165          1          -    Covered              
+        bin auto[30]                                      165          1          -    Covered              
+        bin auto[31]                                      165          1          -    Covered              
+    Coverpoint cp_reset                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1039          1          -    Covered              
+        bin auto[1]                                    215791          1          -    Covered              
+    Coverpoint cp_start                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    125142          1          -    Covered              
+        bin auto[1]                                     91688          1          -    Covered              
+    Coverpoint cp_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      8601          1          -    Covered              
+        bin auto[1]                                     64005          1          -    Covered              
+        bin auto[2]                                     64006          1          -    Covered              
+        bin auto[3]                                     80218          1          -    Covered              
+    Coverpoint cp_done                                 50.00%        100          -    Uncovered            
+        covered/total bins:                                 4          8          -                      
+        missing/total bins:                                 4          8          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[0]                                    216780          1          -    Covered              
+        bin auto[1]                                        14          1          -    Covered              
+        bin auto[2]                                        18          1          -    Covered              
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                        18          1          -    Covered              
+        bin auto[5]                                         0          1          -    ZERO                 
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+    Coverpoint cp_fifo_empty                          100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      2069          1          -    Covered              
+        bin auto[1]                                      2060          1          -    Covered              
+        bin auto[2]                                      2229          1          -    Covered              
+        bin auto[3]                                    210472          1          -    Covered              
+    Coverpoint cp_mode                                 21.87%        100          -    Uncovered            
+        covered/total bins:                                 7         32          -                      
+        missing/total bins:                                25         32          -                      
+        % Hit:                                         21.87%        100          -                      
+        bin auto[0]                                      8222          1          -    Covered              
+        bin auto[1]                                         0          1          -    ZERO                 
+        bin auto[2]                                        36          1          -    Covered              
+        bin auto[3]                                      1014          1          -    Covered              
+        bin auto[4]                                        39          1          -    Covered              
+        bin auto[5]                                    160032          1          -    Covered              
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+        bin auto[8]                                     28782          1          -    Covered              
+        bin auto[9]                                         0          1          -    ZERO                 
+        bin auto[10]                                        0          1          -    ZERO                 
+        bin auto[11]                                        0          1          -    ZERO                 
+        bin auto[12]                                        0          1          -    ZERO                 
+        bin auto[13]                                        0          1          -    ZERO                 
+        bin auto[14]                                        0          1          -    ZERO                 
+        bin auto[15]                                        0          1          -    ZERO                 
+        bin auto[16]                                    18706          1          -    Covered              
+        bin auto[17]                                        0          1          -    ZERO                 
+        bin auto[18]                                        0          1          -    ZERO                 
+        bin auto[19]                                        0          1          -    ZERO                 
+        bin auto[20]                                        0          1          -    ZERO                 
+        bin auto[21]                                        0          1          -    ZERO                 
+        bin auto[22]                                        0          1          -    ZERO                 
+        bin auto[23]                                        0          1          -    ZERO                 
+        bin auto[24]                                        0          1          -    ZERO                 
+        bin auto[25]                                        0          1          -    ZERO                 
+        bin auto[26]                                        0          1          -    ZERO                 
+        bin auto[27]                                        0          1          -    ZERO                 
+        bin auto[28]                                        0          1          -    ZERO                 
+        bin auto[29]                                        0          1          -    ZERO                 
+        bin auto[30]                                        0          1          -    ZERO                 
+        bin auto[31]                                        0          1          -    ZERO                 
+    Coverpoint cp_select                               37.50%        100          -    Uncovered            
+        covered/total bins:                                 6         16          -                      
+        missing/total bins:                                10         16          -                      
+        % Hit:                                         37.50%        100          -                      
+        bin auto[0]                                     26904          1          -    Covered              
+        bin auto[1]                                        24          1          -    Covered              
+        bin auto[2]                                         0          1          -    ZERO                 
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                       537          1          -    Covered              
+        bin auto[5]                                       513          1          -    Covered              
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+        bin auto[8]                                         0          1          -    ZERO                 
+        bin auto[9]                                         0          1          -    ZERO                 
+        bin auto[10]                                    28782          1          -    Covered              
+        bin auto[11]                                        0          1          -    ZERO                 
+        bin auto[12]                                   160071          1          -    Covered              
+        bin auto[13]                                        0          1          -    ZERO                 
+        bin auto[14]                                        0          1          -    ZERO                 
+        bin auto[15]                                        0          1          -    ZERO                 
+    Coverpoint cp_transfer                             50.00%        100          -    Uncovered            
+        covered/total bins:                                 4          8          -                      
+        missing/total bins:                                 4          8          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[0]                                    216705          1          -    Covered              
+        bin auto[1]                                        15          1          -    Covered              
+        bin auto[2]                                        21          1          -    Covered              
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                        89          1          -    Covered              
+        bin auto[5]                                         0          1          -    ZERO                 
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /TX_Controller_pkg/TX_Controller_subscriber/TX_Controller_cg 
+                                                       73.26%        100          -    Uncovered            
+    covered/total bins:                                    65        108          -                      
+    missing/total bins:                                    43        108          -                      
+    % Hit:                                             60.18%        100          -                      
+    Coverpoint cp_opcode                              100.00%        100          -    Covered              
+        covered/total bins:                                32         32          -                      
+        missing/total bins:                                 0         32          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      3533          1          -    Covered              
+        bin auto[1]                                       165          1          -    Covered              
+        bin auto[2]                                       165          1          -    Covered              
+        bin auto[3]                                       165          1          -    Covered              
+        bin auto[4]                                       165          1          -    Covered              
+        bin auto[5]                                      6345          1          -    Covered              
+        bin auto[6]                                     20701          1          -    Covered              
+        bin auto[7]                                     12531          1          -    Covered              
+        bin auto[8]                                      4273          1          -    Covered              
+        bin auto[9]                                     32973          1          -    Covered              
+        bin auto[10]                                      165          1          -    Covered              
+        bin auto[11]                                      165          1          -    Covered              
+        bin auto[12]                                      165          1          -    Covered              
+        bin auto[13]                                     4273          1          -    Covered              
+        bin auto[14]                                     4273          1          -    Covered              
+        bin auto[15]                                    24747          1          -    Covered              
+        bin auto[16]                                    24747          1          -    Covered              
+        bin auto[17]                                    24747          1          -    Covered              
+        bin auto[18]                                    24747          1          -    Covered              
+        bin auto[19]                                    24747          1          -    Covered              
+        bin auto[20]                                      165          1          -    Covered              
+        bin auto[21]                                      165          1          -    Covered              
+        bin auto[22]                                     1223          1          -    Covered              
+        bin auto[23]                                      165          1          -    Covered              
+        bin auto[24]                                      165          1          -    Covered              
+        bin auto[25]                                      165          1          -    Covered              
+        bin auto[26]                                      165          1          -    Covered              
+        bin auto[27]                                      165          1          -    Covered              
+        bin auto[28]                                      165          1          -    Covered              
+        bin auto[29]                                      165          1          -    Covered              
+        bin auto[30]                                      165          1          -    Covered              
+        bin auto[31]                                      165          1          -    Covered              
+    Coverpoint cp_reset                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1039          1          -    Covered              
+        bin auto[1]                                    215791          1          -    Covered              
+    Coverpoint cp_start                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    125142          1          -    Covered              
+        bin auto[1]                                     91688          1          -    Covered              
+    Coverpoint cp_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      8601          1          -    Covered              
+        bin auto[1]                                     64005          1          -    Covered              
+        bin auto[2]                                     64006          1          -    Covered              
+        bin auto[3]                                     80218          1          -    Covered              
+    Coverpoint cp_done                                 50.00%        100          -    Uncovered            
+        covered/total bins:                                 4          8          -                      
+        missing/total bins:                                 4          8          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[0]                                    216780          1          -    Covered              
+        bin auto[1]                                        14          1          -    Covered              
+        bin auto[2]                                        18          1          -    Covered              
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                        18          1          -    Covered              
+        bin auto[5]                                         0          1          -    ZERO                 
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+    Coverpoint cp_fifo_empty                          100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      2069          1          -    Covered              
+        bin auto[1]                                      2060          1          -    Covered              
+        bin auto[2]                                      2229          1          -    Covered              
+        bin auto[3]                                    210472          1          -    Covered              
+    Coverpoint cp_mode                                 21.87%        100          -    Uncovered            
+        covered/total bins:                                 7         32          -                      
+        missing/total bins:                                25         32          -                      
+        % Hit:                                         21.87%        100          -                      
+        bin auto[0]                                      8222          1          -    Covered              
+        bin auto[1]                                         0          1          -    ZERO                 
+        bin auto[2]                                        36          1          -    Covered              
+        bin auto[3]                                      1014          1          -    Covered              
+        bin auto[4]                                        39          1          -    Covered              
+        bin auto[5]                                    160032          1          -    Covered              
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+        bin auto[8]                                     28782          1          -    Covered              
+        bin auto[9]                                         0          1          -    ZERO                 
+        bin auto[10]                                        0          1          -    ZERO                 
+        bin auto[11]                                        0          1          -    ZERO                 
+        bin auto[12]                                        0          1          -    ZERO                 
+        bin auto[13]                                        0          1          -    ZERO                 
+        bin auto[14]                                        0          1          -    ZERO                 
+        bin auto[15]                                        0          1          -    ZERO                 
+        bin auto[16]                                    18706          1          -    Covered              
+        bin auto[17]                                        0          1          -    ZERO                 
+        bin auto[18]                                        0          1          -    ZERO                 
+        bin auto[19]                                        0          1          -    ZERO                 
+        bin auto[20]                                        0          1          -    ZERO                 
+        bin auto[21]                                        0          1          -    ZERO                 
+        bin auto[22]                                        0          1          -    ZERO                 
+        bin auto[23]                                        0          1          -    ZERO                 
+        bin auto[24]                                        0          1          -    ZERO                 
+        bin auto[25]                                        0          1          -    ZERO                 
+        bin auto[26]                                        0          1          -    ZERO                 
+        bin auto[27]                                        0          1          -    ZERO                 
+        bin auto[28]                                        0          1          -    ZERO                 
+        bin auto[29]                                        0          1          -    ZERO                 
+        bin auto[30]                                        0          1          -    ZERO                 
+        bin auto[31]                                        0          1          -    ZERO                 
+    Coverpoint cp_select                               37.50%        100          -    Uncovered            
+        covered/total bins:                                 6         16          -                      
+        missing/total bins:                                10         16          -                      
+        % Hit:                                         37.50%        100          -                      
+        bin auto[0]                                     26904          1          -    Covered              
+        bin auto[1]                                        24          1          -    Covered              
+        bin auto[2]                                         0          1          -    ZERO                 
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                       537          1          -    Covered              
+        bin auto[5]                                       513          1          -    Covered              
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+        bin auto[8]                                         0          1          -    ZERO                 
+        bin auto[9]                                         0          1          -    ZERO                 
+        bin auto[10]                                    28782          1          -    Covered              
+        bin auto[11]                                        0          1          -    ZERO                 
+        bin auto[12]                                   160071          1          -    Covered              
+        bin auto[13]                                        0          1          -    ZERO                 
+        bin auto[14]                                        0          1          -    ZERO                 
+        bin auto[15]                                        0          1          -    ZERO                 
+    Coverpoint cp_transfer                             50.00%        100          -    Uncovered            
+        covered/total bins:                                 4          8          -                      
+        missing/total bins:                                 4          8          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[0]                                    216705          1          -    Covered              
+        bin auto[1]                                        15          1          -    Covered              
+        bin auto[2]                                        21          1          -    Covered              
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                        89          1          -    Covered              
+        bin auto[5]                                         0          1          -    ZERO                 
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+ Covergroup instance \/TX_Controller_pkg::TX_Controller_subscriber::TX_Controller_cg  
+                                                       73.26%        100          -    Uncovered            
+    covered/total bins:                                    65        108          -                      
+    missing/total bins:                                    43        108          -                      
+    % Hit:                                             60.18%        100          -                      
+    Coverpoint cp_opcode                              100.00%        100          -    Covered              
+        covered/total bins:                                32         32          -                      
+        missing/total bins:                                 0         32          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      3533          1          -    Covered              
+        bin auto[1]                                       165          1          -    Covered              
+        bin auto[2]                                       165          1          -    Covered              
+        bin auto[3]                                       165          1          -    Covered              
+        bin auto[4]                                       165          1          -    Covered              
+        bin auto[5]                                      6345          1          -    Covered              
+        bin auto[6]                                     20701          1          -    Covered              
+        bin auto[7]                                     12531          1          -    Covered              
+        bin auto[8]                                      4273          1          -    Covered              
+        bin auto[9]                                     32973          1          -    Covered              
+        bin auto[10]                                      165          1          -    Covered              
+        bin auto[11]                                      165          1          -    Covered              
+        bin auto[12]                                      165          1          -    Covered              
+        bin auto[13]                                     4273          1          -    Covered              
+        bin auto[14]                                     4273          1          -    Covered              
+        bin auto[15]                                    24747          1          -    Covered              
+        bin auto[16]                                    24747          1          -    Covered              
+        bin auto[17]                                    24747          1          -    Covered              
+        bin auto[18]                                    24747          1          -    Covered              
+        bin auto[19]                                    24747          1          -    Covered              
+        bin auto[20]                                      165          1          -    Covered              
+        bin auto[21]                                      165          1          -    Covered              
+        bin auto[22]                                     1223          1          -    Covered              
+        bin auto[23]                                      165          1          -    Covered              
+        bin auto[24]                                      165          1          -    Covered              
+        bin auto[25]                                      165          1          -    Covered              
+        bin auto[26]                                      165          1          -    Covered              
+        bin auto[27]                                      165          1          -    Covered              
+        bin auto[28]                                      165          1          -    Covered              
+        bin auto[29]                                      165          1          -    Covered              
+        bin auto[30]                                      165          1          -    Covered              
+        bin auto[31]                                      165          1          -    Covered              
+    Coverpoint cp_reset                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1039          1          -    Covered              
+        bin auto[1]                                    215791          1          -    Covered              
+    Coverpoint cp_start                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    125142          1          -    Covered              
+        bin auto[1]                                     91688          1          -    Covered              
+    Coverpoint cp_width                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      8601          1          -    Covered              
+        bin auto[1]                                     64005          1          -    Covered              
+        bin auto[2]                                     64006          1          -    Covered              
+        bin auto[3]                                     80218          1          -    Covered              
+    Coverpoint cp_done                                 50.00%        100          -    Uncovered            
+        covered/total bins:                                 4          8          -                      
+        missing/total bins:                                 4          8          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[0]                                    216780          1          -    Covered              
+        bin auto[1]                                        14          1          -    Covered              
+        bin auto[2]                                        18          1          -    Covered              
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                        18          1          -    Covered              
+        bin auto[5]                                         0          1          -    ZERO                 
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+    Coverpoint cp_fifo_empty                          100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      2069          1          -    Covered              
+        bin auto[1]                                      2060          1          -    Covered              
+        bin auto[2]                                      2229          1          -    Covered              
+        bin auto[3]                                    210472          1          -    Covered              
+    Coverpoint cp_mode                                 21.87%        100          -    Uncovered            
+        covered/total bins:                                 7         32          -                      
+        missing/total bins:                                25         32          -                      
+        % Hit:                                         21.87%        100          -                      
+        bin auto[0]                                      8222          1          -    Covered              
+        bin auto[1]                                         0          1          -    ZERO                 
+        bin auto[2]                                        36          1          -    Covered              
+        bin auto[3]                                      1014          1          -    Covered              
+        bin auto[4]                                        39          1          -    Covered              
+        bin auto[5]                                    160032          1          -    Covered              
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+        bin auto[8]                                     28782          1          -    Covered              
+        bin auto[9]                                         0          1          -    ZERO                 
+        bin auto[10]                                        0          1          -    ZERO                 
+        bin auto[11]                                        0          1          -    ZERO                 
+        bin auto[12]                                        0          1          -    ZERO                 
+        bin auto[13]                                        0          1          -    ZERO                 
+        bin auto[14]                                        0          1          -    ZERO                 
+        bin auto[15]                                        0          1          -    ZERO                 
+        bin auto[16]                                    18706          1          -    Covered              
+        bin auto[17]                                        0          1          -    ZERO                 
+        bin auto[18]                                        0          1          -    ZERO                 
+        bin auto[19]                                        0          1          -    ZERO                 
+        bin auto[20]                                        0          1          -    ZERO                 
+        bin auto[21]                                        0          1          -    ZERO                 
+        bin auto[22]                                        0          1          -    ZERO                 
+        bin auto[23]                                        0          1          -    ZERO                 
+        bin auto[24]                                        0          1          -    ZERO                 
+        bin auto[25]                                        0          1          -    ZERO                 
+        bin auto[26]                                        0          1          -    ZERO                 
+        bin auto[27]                                        0          1          -    ZERO                 
+        bin auto[28]                                        0          1          -    ZERO                 
+        bin auto[29]                                        0          1          -    ZERO                 
+        bin auto[30]                                        0          1          -    ZERO                 
+        bin auto[31]                                        0          1          -    ZERO                 
+    Coverpoint cp_select                               37.50%        100          -    Uncovered            
+        covered/total bins:                                 6         16          -                      
+        missing/total bins:                                10         16          -                      
+        % Hit:                                         37.50%        100          -                      
+        bin auto[0]                                     26904          1          -    Covered              
+        bin auto[1]                                        24          1          -    Covered              
+        bin auto[2]                                         0          1          -    ZERO                 
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                       537          1          -    Covered              
+        bin auto[5]                                       513          1          -    Covered              
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+        bin auto[8]                                         0          1          -    ZERO                 
+        bin auto[9]                                         0          1          -    ZERO                 
+        bin auto[10]                                    28782          1          -    Covered              
+        bin auto[11]                                        0          1          -    ZERO                 
+        bin auto[12]                                   160071          1          -    Covered              
+        bin auto[13]                                        0          1          -    ZERO                 
+        bin auto[14]                                        0          1          -    ZERO                 
+        bin auto[15]                                        0          1          -    ZERO                 
+    Coverpoint cp_transfer                             50.00%        100          -    Uncovered            
+        covered/total bins:                                 4          8          -                      
+        missing/total bins:                                 4          8          -                      
+        % Hit:                                         50.00%        100          -                      
+        bin auto[0]                                    216705          1          -    Covered              
+        bin auto[1]                                        15          1          -    Covered              
+        bin auto[2]                                        21          1          -    Covered              
+        bin auto[3]                                         0          1          -    ZERO                 
+        bin auto[4]                                        89          1          -    Covered              
+        bin auto[5]                                         0          1          -    ZERO                 
+        bin auto[6]                                         0          1          -    ZERO                 
+        bin auto[7]                                         0          1          -    ZERO                 
+
+TOTAL COVERGROUP COVERAGE: 73.26%  COVERGROUP TYPES: 1
+
+Total Coverage By Instance (filtered view): 73.26%
+
