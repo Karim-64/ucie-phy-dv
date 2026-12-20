@@ -1,0 +1,252 @@
+Coverage Report by DU with details
+
+=================================================================================
+=== Design Unit: work.toggle_synchronizer_MBRX
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         5         5         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for Design Unit work.toggle_synchronizer_MBRX
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/Pulse_Synch_MBRX.sv
+------------------------------------IF Branch------------------------------------
+    14                                      2875     Count coming in to IF
+    14              1                        102     
+    16              1                       1834     
+                                             939     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    26                                      2618     Count coming in to IF
+    26              1                        102     
+    30              1                       2516     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for Design Unit work.toggle_synchronizer_MBRX --
+
+  File ../RTL/Pulse_Synch_MBRX.sv
+-----------Focused Expression View (Bimodal)------------
+Line       37 Item    1  (toggle_sync ^ sync_ff2)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      11        11         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for Design Unit work.toggle_synchronizer_MBRX --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/Pulse_Synch_MBRX.sv
+    13              1                       2875     
+    15              1                        102     
+    17              1                       1834     
+    25              1                       2618     
+    27              1                        102     
+    28              1                        102     
+    29              1                        102     
+    31              1                       2516     
+    32              1                       2516     
+    33              1                       2516     
+    37              1                       1990     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         20        20         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for Design Unit work.toggle_synchronizer_MBRX
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         10 
+Toggled Node Count   =         10 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (20 of 20 bins)
+
+
+Total Coverage By Design Unit (filtered view): 100.00%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /toggle_synchronizer_pkg
+=== Design Unit: work.toggle_synchronizer_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      2        na        na   100.00%
+        Coverpoints/Crosses          4        na        na        na
+            Covergroup Bins          8         8         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /toggle_synchronizer_pkg/toggle_synchronizer_subscriber/fast_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     4          4          -                      
+    missing/total bins:                                     0          4          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_f_rst_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        58          1          -    Covered              
+        bin auto[1]                                      3670          1          -    Covered              
+    Coverpoint cp_event_in                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1894          1          -    Covered              
+        bin auto[1]                                      1834          1          -    Covered              
+ Covergroup instance \/toggle_synchronizer_pkg::toggle_synchronizer_subscriber::fast_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     4          4          -                      
+    missing/total bins:                                     0          4          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_f_rst_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        58          1          -    Covered              
+        bin auto[1]                                      3670          1          -    Covered              
+    Coverpoint cp_event_in                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1894          1          -    Covered              
+        bin auto[1]                                      1834          1          -    Covered              
+ TYPE /toggle_synchronizer_pkg/toggle_synchronizer_subscriber/slow_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     4          4          -                      
+    missing/total bins:                                     0          4          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_s_rst_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        51          1          -    Covered              
+        bin auto[1]                                      2611          1          -    Covered              
+    Coverpoint cp_event_out                           100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1381          1          -    Covered              
+        bin auto[1]                                      1281          1          -    Covered              
+ Covergroup instance \/toggle_synchronizer_pkg::toggle_synchronizer_subscriber::slow_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     4          4          -                      
+    missing/total bins:                                     0          4          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_s_rst_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        51          1          -    Covered              
+        bin auto[1]                                      2611          1          -    Covered              
+    Coverpoint cp_event_out                           100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1381          1          -    Covered              
+        bin auto[1]                                      1281          1          -    Covered              
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /toggle_synchronizer_pkg/toggle_synchronizer_subscriber/fast_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     4          4          -                      
+    missing/total bins:                                     0          4          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_f_rst_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        58          1          -    Covered              
+        bin auto[1]                                      3670          1          -    Covered              
+    Coverpoint cp_event_in                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1894          1          -    Covered              
+        bin auto[1]                                      1834          1          -    Covered              
+ Covergroup instance \/toggle_synchronizer_pkg::toggle_synchronizer_subscriber::fast_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     4          4          -                      
+    missing/total bins:                                     0          4          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_f_rst_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        58          1          -    Covered              
+        bin auto[1]                                      3670          1          -    Covered              
+    Coverpoint cp_event_in                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1894          1          -    Covered              
+        bin auto[1]                                      1834          1          -    Covered              
+ TYPE /toggle_synchronizer_pkg/toggle_synchronizer_subscriber/slow_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     4          4          -                      
+    missing/total bins:                                     0          4          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_s_rst_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        51          1          -    Covered              
+        bin auto[1]                                      2611          1          -    Covered              
+    Coverpoint cp_event_out                           100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1381          1          -    Covered              
+        bin auto[1]                                      1281          1          -    Covered              
+ Covergroup instance \/toggle_synchronizer_pkg::toggle_synchronizer_subscriber::slow_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     4          4          -                      
+    missing/total bins:                                     0          4          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_s_rst_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        51          1          -    Covered              
+        bin auto[1]                                      2611          1          -    Covered              
+    Coverpoint cp_event_out                           100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1381          1          -    Covered              
+        bin auto[1]                                      1281          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 2
+
+Total Coverage By Instance (filtered view): 100.00%
+
