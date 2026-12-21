@@ -24,15 +24,16 @@ class pe_sbtx_PHY_driver extends uvm_driver #(pe_sbtx_PHY_sequence_item);
 
   task run_phase(uvm_phase phase);
     super.run_phase(phase);
+    @(cfg.pe_sbtx_vif.drv_cb);
     forever begin
       seq_item_port.get_next_item(seq_item);
 
-      @(cfg.pe_sbtx_vif.drv_cb);
       cfg.pe_sbtx_vif.drv_cb.rst_n       <= seq_item.rst_n;
       cfg.pe_sbtx_vif.drv_cb.en          <= seq_item.en;
       cfg.pe_sbtx_vif.drv_cb.data_marker <= seq_item.data_marker;
       cfg.pe_sbtx_vif.drv_cb.data        <= seq_item.data;
 
+      @(cfg.pe_sbtx_vif.drv_cb);
       seq_item_port.item_done();
     end
   endtask

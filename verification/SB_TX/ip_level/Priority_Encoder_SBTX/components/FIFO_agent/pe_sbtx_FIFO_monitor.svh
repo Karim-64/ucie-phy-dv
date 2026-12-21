@@ -24,6 +24,7 @@ class pe_sbtx_FIFO_monitor extends uvm_monitor;
   endfunction
 
   task run_phase(uvm_phase phase);
+    event nba_done;
     super.run_phase(phase);
     forever begin
       seq_item = pe_sbtx_FIFO_sequence_item::type_id::create("seq_item");
@@ -33,7 +34,9 @@ class pe_sbtx_FIFO_monitor extends uvm_monitor;
       seq_item.data_marker    <= cfg.pe_sbtx_vif.mon_cb.data_marker;
       seq_item.d2d_phy_marker <= cfg.pe_sbtx_vif.mon_cb.d2d_phy_marker;
       seq_item.comp_marker    <= cfg.pe_sbtx_vif.mon_cb.comp_marker;
-      #1step mon_aport.write(seq_item);
+      ->> nba_done;
+      @(nba_done);
+      mon_aport.write(seq_item);
     end
   endtask
 endclass

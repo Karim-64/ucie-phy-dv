@@ -35,6 +35,7 @@ class pe_sbtx_D2D_monitor extends uvm_monitor;
   endfunction
 
   task run_phase(uvm_phase phase);
+    event nba_done;
     super.run_phase(phase);
     forever begin
       seq_item = pe_sbtx_D2D_sequence_item::type_id::create("seq_item");
@@ -46,7 +47,9 @@ class pe_sbtx_D2D_monitor extends uvm_monitor;
         seq_item.data        <= seqr_item.data;
       end
       seq_item.resend_req  <= cfg.pe_sbtx_vif.mon_cb.resend_req;
-      #1step mon_aport.write(seq_item);
+      ->> nba_done;
+      @(nba_done);
+      mon_aport.write(seq_item);
     end
   endtask
 endclass

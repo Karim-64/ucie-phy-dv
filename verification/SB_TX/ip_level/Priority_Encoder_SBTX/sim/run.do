@@ -17,7 +17,7 @@ vlog +incdir+../ ../interfaces/pe_sbtx_in_if.sv ../interfaces/pe_sbtx_out_if.sv 
 
 
 run 0
-do wave.do
+# do wave.do
 run -all
 
 # ==============================================================================

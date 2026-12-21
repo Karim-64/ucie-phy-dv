@@ -27,14 +27,16 @@ class pe_sbtx_PHY_monitor extends uvm_monitor;
   endfunction
 
   function void write(pe_sbtx_PHY_sequence_item t);
-    seqr_item = pe_sbtx_PHY_sequence_item::type_id::create("seqr_item");
-    seqr_item.rst_n       = t.rst_n;
-    seqr_item.en          = t.en;
-    seqr_item.data_marker = t.data_marker;
-    seqr_item.data        = t.data;
+    pe_sbtx_PHY_sequence_item tmp = pe_sbtx_PHY_sequence_item::type_id::create("seqr_item");
+    tmp.rst_n       = t.rst_n;
+    tmp.en          = t.en;
+    tmp.data_marker = t.data_marker;
+    tmp.data        = t.data;
+    seqr_item <= tmp;
   endfunction
 
   task run_phase(uvm_phase phase);
+    event nba_done;
     super.run_phase(phase);
     forever begin
       seq_item = pe_sbtx_PHY_sequence_item::type_id::create("seq_item");
@@ -46,7 +48,9 @@ class pe_sbtx_PHY_monitor extends uvm_monitor;
         seq_item.data        <= seqr_item.data;
       end
       seq_item.resend_req  <= cfg.pe_sbtx_vif.mon_cb.resend_req;
-      #1step mon_aport.write(seq_item);
+      ->> nba_done;
+      @(nba_done);
+      mon_aport.write(seq_item);
     end
   endtask
 endclass

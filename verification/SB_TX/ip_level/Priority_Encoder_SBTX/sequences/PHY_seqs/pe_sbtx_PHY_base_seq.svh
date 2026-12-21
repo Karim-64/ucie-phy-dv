@@ -17,14 +17,17 @@ class pe_sbtx_PHY_base_seq extends uvm_sequence#(pe_sbtx_PHY_sequence_item);
     logic                  _data_marker = data_marker;
     logic [DATA_WIDTH-1:0] _data        = data;
 
-    `uvm_do_with(req, {
+    req = pe_sbtx_PHY_sequence_item::type_id::create("req");
+    start_item(req);
+    if (!req.randomize() with {
       req.rst_n       == _rst_n;
       req.en          == _en;
       req.data_marker == _data_marker;
       req.comp_marker == 1'b0;
       if(!rand_data)  req.data == _data;
-    })
+    }) `uvm_fatal("PHY_BASE_SEQ", "Randomization failed for PHY req")
     p_sequencer.seqr_aport.write(req);
+    finish_item(req);
   endtask
   
   // Helper task to drive N idle cycles (with rst_n = 1) on the PHY interface

@@ -17,15 +17,18 @@ class pe_sbtx_D2D_base_seq extends uvm_sequence#(pe_sbtx_D2D_sequence_item);
     logic                  _comp_marker = comp_marker;
     logic [DATA_WIDTH-1:0] _data        = data;
 
-    `uvm_do_with(req, {
+    req = pe_sbtx_D2D_sequence_item::type_id::create("req");
+    start_item(req);
+    if (!req.randomize() with {
       req.en          == _en;
       req.data_marker == _data_marker;
       req.comp_marker == _comp_marker;
       if (!rand_data) {
         req.data == _data;
       }
-    })
+    }) `uvm_fatal("D2D_BASE_SEQ", "Randomization failed for D2D req")
     p_sequencer.seqr_aport.write(req);
+    finish_item(req);
   endtask
   
   // Helper task to drive N idle cycles on the D2D interface

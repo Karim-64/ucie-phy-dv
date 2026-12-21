@@ -46,8 +46,7 @@ class pe_sbtx_PHY_retry_seq extends pe_sbtx_PHY_base_seq;
       // 2. Drive Data payload cycle (DUT samples request on this rising edge)
       drive_phy_item(.rst_n(1'b1), .en(1'b0), .data_marker(1'b0), .data(deferred_phy_data), .rand_data(1'b0));
       
-      // 3. Drive 1 idle cycle & sample the resulting resend_req from seqr_fifo
-      drive_phy_idle(1);
+      // 3. Sample the resulting resend_req from seqr_fifo (same clock edge)
       p_sequencer.seqr_fifo.flush();
       p_sequencer.seqr_fifo.get(rsp);
       
