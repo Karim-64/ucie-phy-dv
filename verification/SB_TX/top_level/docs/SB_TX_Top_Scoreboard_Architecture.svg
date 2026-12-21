@@ -1,0 +1,573 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060">
+  <defs>
+    <style>
+      .title { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #FFFFFF; }
+      .subtitle { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: #CBD5E1; }
+      .sec-label { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+      .card-title { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .card-sub { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 10.5px; font-weight: 600; fill: #475569; }
+      .box-title { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+      .mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 9.8px; fill: #1E293B; }
+      .mono-sm { font-family: 'Consolas', 'Courier New', monospace; font-size: 9px; fill: #334155; }
+      .mono-bold { font-family: 'Consolas', 'Courier New', monospace; font-size: 9.8px; font-weight: 700; fill: #0F172A; }
+      .badge-txt { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 8.8px; font-weight: 700; }
+      .wire-lbl { font-family: 'Consolas', 'Courier New', monospace; font-size: 8.8px; font-weight: 700; }
+      .dut-title { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 10.2px; font-weight: 700; fill: #7F1D1D; }
+      .dut-sub { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 8.4px; fill: #64748B; }
+      .leg-title { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #0F172A; }
+      .leg-txt { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 9.5px; fill: #475569; }
+    </style>
+
+    <filter id="shadow" x="-3%" y="-4%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadow-sm" x="-3%" y="-4%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.8" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1B365D"/>
+      <stop offset="60%" stop-color="#244775"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF6C00"/>
+    </marker>
+    <marker id="arr-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C2185B"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B1FA2"/>
+    </marker>
+    <marker id="arr-cov" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#512DA8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00695C"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1600" height="1060" fill="#F1F5F9"/>
+
+  <!-- ================= TITLE BANNER (y=0..72) ================= -->
+  <rect x="0" y="0" width="1600" height="72" fill="url(#hdrGrad)"/>
+  <rect x="0" y="69" width="1600" height="3" fill="#38BDF8"/>
+  <text x="36" y="34" class="title">SB_TX_Top — Top-Level UVM Verification &amp; Scoreboard Architecture</text>
+  <text x="36" y="56" class="subtitle">4 Sequencer Inputs (seqr_aport)  •  Standalone Serializer / Deserializer inside Agents  •  4 Output Monitors  •  Per-Interface Head-of-FIFO Scoreboard  •  Internal SVA</text>
+  <rect x="1392" y="18" width="172" height="36" rx="18" fill="#0F2544" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="1478" y="40" text-anchor="middle" style="font-family:'Segoe UI',sans-serif;font-size:11px;font-weight:700;fill:#E0F2FE;">UCIe 2.0  •  Sideband TX</text>
+
+  <!-- ================= OUTER UVM_ENV BACKDROP ================= -->
+  <rect x="20" y="82" width="1560" height="674" rx="10" fill="#ECFDF5" fill-opacity="0.45" stroke="#86EFAC" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="36" y="99" class="sec-label" fill="#166534">sbtx_top_env  (inside sbtx_top_base_test)</text>
+
+  <!-- ================= LAYER 1: VIRTUAL SEQUENCE & COVERAGE (y=106..164) ================= -->
+  <!-- sbtx_top_vseq -->
+  <g filter="url(#shadow-sm)">
+    <rect x="40" y="108" width="490" height="54" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+    <text x="60" y="131" class="card-title" fill="#9A3412">sbtx_top_vseq</text>
+    <text x="60" y="149" class="mono-sm">Packet-level stimulus coordination across all 4 sub-sequencers</text>
+    <!-- Pure packet-level badge -->
+    <rect x="330" y="116" width="186" height="36" rx="6" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.2"/>
+    <text x="423" y="131" text-anchor="middle" class="badge-txt" fill="#9A3412">Pure Packet-Level</text>
+    <text x="423" y="144" text-anchor="middle" class="mono-sm" style="font-size:8.2px;">no beat splitting in vseq</text>
+  </g>
+
+  <!-- sbtx_top_vseqr -->
+  <g filter="url(#shadow-sm)">
+    <rect x="570" y="108" width="260" height="54" rx="8" fill="#FAF5FF" stroke="#7B1FA2" stroke-width="1.8"/>
+    <text x="700" y="132" text-anchor="middle" class="card-title" fill="#6A1B9A">sbtx_top_vseqr</text>
+    <text x="700" y="149" text-anchor="middle" class="mono-sm">Handles: wr • phy • ctrl • uirb</text>
+  </g>
+
+  <!-- Arrow vseq -> vseqr -->
+  <line x1="530" y1="135" x2="567" y2="135" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-purple)"/>
+
+  <!-- sbtx_top_coverage -->
+  <g filter="url(#shadow-sm)">
+    <rect x="1220" y="108" width="340" height="54" rx="8" fill="#EDE7F6" stroke="#512DA8" stroke-width="1.8"/>
+    <text x="1390" y="131" text-anchor="middle" class="card-title" fill="#4527A0">sbtx_top_coverage</text>
+    <text x="1390" y="149" text-anchor="middle" class="mono-sm">Functional covergroups (opcodes, patterns, arbitration)</text>
+  </g>
+
+  <!-- ================= LAYER 2: ASSEMBLER & SCOREBOARD (y=186..480) ================= -->
+  <!-- sbtx_in_assembler (LEFT) -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="186" width="440" height="292" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+    <rect x="40" y="186" width="440" height="36" rx="10" fill="#FEF3C7"/>
+    <rect x="40" y="210" width="440" height="12" fill="#FEF3C7"/>
+    <line x1="40" y1="222" x2="480" y2="222" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="58" y="209" class="card-title" fill="#92400E">sbtx_in_assembler  (Predictor)</text>
+    <rect x="330" y="194" width="136" height="20" rx="10" fill="#D97706"/>
+    <text x="398" y="207" text-anchor="middle" class="badge-txt" fill="#FFFFFF">BEAT → PACKET</text>
+
+    <!-- 4 input stream rows inside assembler -->
+    <rect x="56" y="236" width="408" height="52" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+    <text x="68" y="253" class="mono-bold" fill="#9A3412">1. wr_ctrl_seqr  (seqr_aport — 64b/128b pkts)</text>
+    <text x="68" y="267" class="mono-sm">Receives complete pkts (d2d_serializer splits beats in agent)</text>
+    <text x="68" y="280" class="mono-sm">Checks parity → exp_d2d_sb_q | exp_uirb_q | exp_uie_q</text>
+
+    <rect x="56" y="296" width="408" height="44" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+    <text x="68" y="313" class="mono-bold" fill="#9A3412">2. phy_enc_seqr  (seqr_aport)</text>
+    <text x="68" y="329" class="mono-sm">Filters encoder_msg_vld == 1 → pushes 1 PHY pkt (post-retry)</text>
+
+    <rect x="56" y="348" width="408" height="48" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+    <text x="68" y="365" class="mono-bold" fill="#9A3412">3. ctrl_sbinit_seqr  (seqr_aport)</text>
+    <text x="68" y="381" class="mono-sm">Tracks LTSM state, SBINIT patterns, Progress_Stop &amp; drain</text>
+
+    <rect x="56" y="404" width="408" height="48" rx="6" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+    <text x="68" y="421" class="mono-bold" fill="#9A3412">4. uirb_slave_seqr  (seqr_aport — reactive)</text>
+    <text x="68" y="437" class="mono-sm">Pairs UIRB_done + UIRB_resp with pending_rar_q → Completion pkt</text>
+
+    <text x="260" y="468" text-anchor="middle" style="font-family:'Segoe UI',sans-serif;font-size:9.3px;font-style:italic;fill:#78350F;">Emits clean, packet/event-level expected transactions to scoreboard</text>
+  </g>
+
+  <!-- sbtx_top_scoreboard (RIGHT) -->
+  <g filter="url(#shadow)">
+    <rect x="536" y="186" width="1024" height="292" rx="10" fill="#FDF2F8" stroke="#C2185B" stroke-width="2.2"/>
+    <rect x="536" y="186" width="1024" height="36" rx="10" fill="#FCE4EC"/>
+    <rect x="536" y="210" width="1024" height="12" fill="#FCE4EC"/>
+    <line x1="536" y1="222" x2="1560" y2="222" stroke="#F472B6" stroke-width="1.2"/>
+    <text x="556" y="209" class="card-title" fill="#880E4F">sbtx_top_scoreboard  —  Per-Interface Untimed Head-of-FIFO Comparator</text>
+    <rect x="1364" y="194" width="180" height="20" rx="10" fill="#C2185B"/>
+    <text x="1454" y="207" text-anchor="middle" class="badge-txt" fill="#FFFFFF">5 INTERFACE QUEUES</text>
+
+    <!-- Row 1 of Queue Cards inside Scoreboard -->
+    <!-- Card 1: Sideband Bus (Wide) -->
+    <rect x="554" y="236" width="490" height="96" rx="7" fill="#FFFFFF" stroke="#DB2777" stroke-width="1.5"/>
+    <rect x="554" y="236" width="490" height="22" rx="7" fill="#FCE7F3"/>
+    <rect x="554" y="250" width="490" height="8" fill="#FCE7F3"/>
+    <text x="566" y="251" class="box-title" fill="#9D174D">1. Sideband Bus  (→ Remote SB_RX)</text>
+    <rect x="910" y="240" width="126" height="14" rx="7" fill="#9D174D"/>
+    <text x="973" y="250" text-anchor="middle" class="badge-txt" style="font-size:7.6px;" fill="#FFFFFF">MULTI-HEAD OOO</text>
+    <!-- Expected boxes -->
+    <rect x="566" y="266" width="108" height="24" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+    <text x="620" y="282" text-anchor="middle" class="mono-sm">exp_phy_sb_q[]</text>
+    <rect x="680" y="266" width="108" height="24" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+    <text x="734" y="282" text-anchor="middle" class="mono-sm">exp_d2d_sb_q[]</text>
+    <rect x="794" y="266" width="104" height="24" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+    <text x="846" y="282" text-anchor="middle" class="mono-sm">exp_sbinit_q[]</text>
+    <text x="912" y="282" class="mono-bold" fill="#C2185B">vs</text>
+    <rect x="932" y="266" width="100" height="24" rx="4" fill="#FCE7F3" stroke="#C2185B" stroke-width="1.2"/>
+    <text x="982" y="282" text-anchor="middle" class="mono-bold" fill="#9D174D">act_sb_q[]</text>
+    <text x="566" y="308" class="mono-sm">• PHY may overtake D2D (cross-stream OOO); each source stays strict FIFO</text>
+    <text x="566" y="322" class="mono-sm">• Checks 64b packets &amp; SBINIT pattern (64'h5555... LSB-first)</text>
+
+    <!-- Card 2: UIRB Requests -->
+    <rect x="1060" y="236" width="234" height="96" rx="7" fill="#FFFFFF" stroke="#DB2777" stroke-width="1.3"/>
+    <rect x="1060" y="236" width="234" height="22" rx="7" fill="#FCE7F3"/>
+    <rect x="1060" y="250" width="234" height="8" fill="#FCE7F3"/>
+    <text x="1072" y="251" class="box-title" fill="#9D174D">2. UIRB Requests</text>
+    <rect x="1234" y="240" width="52" height="14" rx="7" fill="#166534"/>
+    <text x="1260" y="250" text-anchor="middle" class="badge-txt" style="font-size:7.6px;" fill="#FFFFFF">FIFO</text>
+    <rect x="1072" y="266" width="94" height="24" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+    <text x="1119" y="282" text-anchor="middle" class="mono-sm">exp_uirb_q[]</text>
+    <text x="1172" y="282" class="mono-bold" fill="#C2185B">vs</text>
+    <rect x="1190" y="266" width="92" height="24" rx="4" fill="#FCE7F3" stroke="#C2185B" stroke-width="1.2"/>
+    <text x="1236" y="282" text-anchor="middle" class="mono-bold" fill="#9D174D">act_uirb_q[]</text>
+    <text x="1072" y="308" class="mono-sm">WR_EN, RD_EN, addr[23:0]</text>
+    <text x="1072" y="322" class="mono-sm">data[63:0], BE[7:0]</text>
+
+    <!-- Card 3: D2D Completions -->
+    <rect x="1310" y="236" width="232" height="96" rx="7" fill="#FFFFFF" stroke="#DB2777" stroke-width="1.3"/>
+    <rect x="1310" y="236" width="232" height="22" rx="7" fill="#FCE7F3"/>
+    <rect x="1310" y="250" width="232" height="8" fill="#FCE7F3"/>
+    <text x="1322" y="251" class="box-title" fill="#9D174D">3. D2D Completions</text>
+    <rect x="1482" y="240" width="52" height="14" rx="7" fill="#166534"/>
+    <text x="1508" y="250" text-anchor="middle" class="badge-txt" style="font-size:7.6px;" fill="#FFFFFF">FIFO</text>
+    <rect x="1322" y="266" width="92" height="24" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+    <text x="1368" y="282" text-anchor="middle" class="mono-sm">exp_comp_q[]</text>
+    <text x="1420" y="282" class="mono-bold" fill="#C2185B">vs</text>
+    <rect x="1438" y="266" width="92" height="24" rx="4" fill="#FCE7F3" stroke="#C2185B" stroke-width="1.2"/>
+    <text x="1484" y="282" text-anchor="middle" class="mono-bold" fill="#9D174D">act_comp_q[]</text>
+    <text x="1322" y="308" class="mono-sm">Comp_Vld (Sel[1] == 1)</text>
+    <text x="1322" y="322" class="mono-sm">Completion_Message[63:0]</text>
+
+    <!-- Row 2 of Queue Cards inside Scoreboard -->
+    <!-- Card 4: D2D / RDI Credits -->
+    <rect x="554" y="344" width="320" height="82" rx="7" fill="#FFFFFF" stroke="#DB2777" stroke-width="1.3"/>
+    <rect x="554" y="344" width="320" height="22" rx="7" fill="#FCE7F3"/>
+    <rect x="554" y="358" width="320" height="8" fill="#FCE7F3"/>
+    <text x="566" y="359" class="box-title" fill="#9D174D">4. D2D / RDI Credits</text>
+    <rect x="782" y="348" width="84" height="14" rx="7" fill="#0369A1"/>
+    <text x="824" y="358" text-anchor="middle" class="badge-txt" style="font-size:7.6px;" fill="#FFFFFF">FIFO / CNT</text>
+    <text x="566" y="384" class="mono-sm">exp_rdi_crd_q[]  vs  act_rdi_crd_q[]  (pl_cfg_crd)</text>
+    <text x="566" y="399" class="mono-sm">• UIE drop, Comp_Sent, remote non-data D2D hdr</text>
+    <text x="566" y="414" class="mono-sm">• Invariant: act_cnt ≤ exp_cnt  |  EOT: act == exp</text>
+
+    <!-- Card 5: Controller / LTSM Status (Per-signal queues) -->
+    <rect x="890" y="344" width="652" height="82" rx="7" fill="#FFFFFF" stroke="#DB2777" stroke-width="1.3"/>
+    <rect x="890" y="344" width="652" height="22" rx="7" fill="#FCE7F3"/>
+    <rect x="890" y="358" width="652" height="8" fill="#FCE7F3"/>
+    <text x="902" y="359" class="box-title" fill="#9D174D">5. Controller / LTSM Status  (Separate Queue per Signal — avoids CDC reorder false fails)</text>
+    <rect x="1420" y="348" width="114" height="14" rx="7" fill="#6D28D9"/>
+    <text x="1477" y="358" text-anchor="middle" class="badge-txt" style="font-size:7.6px;" fill="#FFFFFF">PER-SIGNAL FIFO</text>
+
+    <rect x="902" y="375" width="128" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="966" y="391" text-anchor="middle" class="mono-bold">UIE</text>
+    <text x="966" y="405" text-anchor="middle" class="mono-sm" style="font-size:8.3px;">bad parity hdr</text>
+
+    <rect x="1040" y="375" width="154" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1117" y="391" text-anchor="middle" class="mono-bold">pattern_done</text>
+    <text x="1117" y="405" text-anchor="middle" class="mono-sm" style="font-size:8.3px;">SBCLK pulse count</text>
+
+    <rect x="1204" y="375" width="166" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1287" y="391" text-anchor="middle" class="mono-bold">pattern_done_synch</text>
+    <text x="1287" y="405" text-anchor="middle" class="mono-sm" style="font-size:8.3px;">LCLK sync pulse count</text>
+
+    <rect x="1380" y="375" width="150" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1455" y="391" text-anchor="middle" class="mono-bold">ser_done</text>
+    <text x="1455" y="405" text-anchor="middle" class="mono-sm" style="font-size:8.3px;">check SB exp_q empty!</text>
+
+    <!-- Bottom invariant bar inside Scoreboard -->
+    <rect x="554" y="436" width="988" height="30" rx="6" fill="#FCE4EC" stroke="#F472B6" stroke-width="1"/>
+    <text x="1048" y="455" text-anchor="middle" class="mono-bold" fill="#880E4F">Safeguards:  try_match() called on BOTH write_exp &amp; write_act   |   check_phase() drain check (all queues empty)   |   RST_n==0 flushes all queues</text>
+  </g>
+
+  <!-- Orange arrow: sbtx_in_assembler -> sbtx_top_scoreboard -->
+  <line x1="480" y1="332" x2="532" y2="332" stroke="#EF6C00" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+  <text x="506" y="314" text-anchor="middle" class="wire-lbl" fill="#C2410C">exp</text>
+  <text x="506" y="325" text-anchor="middle" class="wire-lbl" fill="#C2410C">pkts</text>
+
+  <!-- ================= LAYER 3: AGENTS & INTERNAL SVA (y=536..740) ================= -->
+  <!-- Agent 1: WR_Control_agent (ACTIVE) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="40" y="538" width="194" height="202" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <rect x="40" y="538" width="194" height="26" rx="8" fill="#DBEAFE"/>
+    <rect x="40" y="556" width="194" height="8" fill="#DBEAFE"/>
+    <text x="50" y="555" class="box-title" fill="#1E40AF" style="font-size:10.5px;">WR_Control_agent</text>
+    <rect x="176" y="544" width="50" height="14" rx="7" fill="#1E40AF"/>
+    <text x="201" y="554" text-anchor="middle" class="badge-txt" style="font-size:7.2px;" fill="#FFFFFF">ACTIVE</text>
+
+    <rect x="54" y="572" width="166" height="36" rx="6" fill="#FFF3E0" stroke="#EF6C00" stroke-width="1.4"/>
+    <text x="137" y="588" text-anchor="middle" class="mono-bold">wr_ctrl_seqr</text>
+    <text x="137" y="601" text-anchor="middle" class="mono-sm" style="font-size:8px;">seqr_aport (64b/128b pkt)</text>
+
+    <line x1="137" y1="608" x2="137" y2="618" stroke="#D97706" stroke-width="1.7" marker-end="url(#arr-orange)"/>
+
+    <rect x="54" y="620" width="166" height="38" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+    <text x="137" y="636" text-anchor="middle" class="mono-bold" fill="#92400E">d2d_serializer</text>
+    <text x="137" y="650" text-anchor="middle" class="mono-sm" style="font-size:7.8px;fill:#78350F;">64b/128b pkt → 2/4× 32b beats</text>
+
+    <line x1="137" y1="658" x2="137" y2="668" stroke="#EF6C00" stroke-width="1.7" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+
+    <rect x="54" y="670" width="166" height="44" rx="6" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+    <text x="137" y="687" text-anchor="middle" class="mono-bold">wr_ctrl_drv</text>
+    <text x="137" y="700" text-anchor="middle" class="mono-sm" style="font-size:8.2px;">lp_cfg_vld, lp_cfg[31:0]</text>
+    <text x="137" y="710" text-anchor="middle" class="mono-sm" style="font-size:7.2px;fill:#64748B;">(reused IP — untouched)</text>
+    <text x="137" y="729" text-anchor="middle" class="mono-sm" style="font-size:8px;fill:#1E40AF;">LCLK Domain</text>
+  </g>
+
+  <!-- Agent 2: PHY_agent (ACTIVE) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="248" y="538" width="196" height="202" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <rect x="248" y="538" width="196" height="26" rx="8" fill="#DBEAFE"/>
+    <rect x="248" y="556" width="196" height="8" fill="#DBEAFE"/>
+    <text x="258" y="555" class="box-title" fill="#1E40AF" style="font-size:10.5px;">PHY_agent</text>
+    <rect x="386" y="544" width="50" height="14" rx="7" fill="#1E40AF"/>
+    <text x="411" y="554" text-anchor="middle" class="badge-txt" style="font-size:7.2px;" fill="#FFFFFF">ACTIVE</text>
+
+    <rect x="262" y="578" width="168" height="44" rx="6" fill="#FFF3E0" stroke="#EF6C00" stroke-width="1.4"/>
+    <text x="346" y="597" text-anchor="middle" class="mono-bold">phy_enc_seqr</text>
+    <text x="346" y="612" text-anchor="middle" class="mono-sm" style="font-size:8.4px;">seqr_aport (64b msgs)</text>
+
+    <line x1="346" y1="622" x2="346" y2="651" stroke="#EF6C00" stroke-width="1.8" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+
+    <rect x="262" y="654" width="168" height="58" rx="6" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+    <text x="346" y="672" text-anchor="middle" class="mono-bold">phy_drv</text>
+    <text x="346" y="686" text-anchor="middle" class="mono-sm" style="font-size:8.1px;">encoder_msg*, Data_Marker</text>
+    <text x="346" y="701" text-anchor="middle" class="mono-sm" style="font-size:7.7px;fill:#B45309;font-weight:700;">retries on PHY_Resend_Req</text>
+    <text x="346" y="729" text-anchor="middle" class="mono-sm" style="font-size:8px;fill:#1E40AF;">LCLK Domain</text>
+  </g>
+
+  <!-- Agent 3: ctrl_sbinit_agent (ACTIVE + Status Monitor) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="458" y="538" width="234" height="202" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <rect x="458" y="538" width="234" height="26" rx="8" fill="#DBEAFE"/>
+    <rect x="458" y="556" width="234" height="8" fill="#DBEAFE"/>
+    <text x="468" y="555" class="box-title" fill="#1E40AF" style="font-size:10.5px;">ctrl_sbinit_agent</text>
+    <rect x="634" y="544" width="50" height="14" rx="7" fill="#1E40AF"/>
+    <text x="659" y="554" text-anchor="middle" class="badge-txt" style="font-size:7.2px;" fill="#FFFFFF">ACTIVE</text>
+
+    <rect x="470" y="578" width="102" height="44" rx="6" fill="#FFF3E0" stroke="#EF6C00" stroke-width="1.4"/>
+    <text x="521" y="597" text-anchor="middle" class="mono-bold" style="font-size:9px;">ctrl_sbinit</text>
+    <text x="521" y="611" text-anchor="middle" class="mono-bold" style="font-size:9px;">_seqr</text>
+
+    <line x1="521" y1="622" x2="521" y2="651" stroke="#EF6C00" stroke-width="1.8" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+
+    <rect x="470" y="654" width="102" height="58" rx="6" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+    <text x="521" y="672" text-anchor="middle" class="mono-bold" style="font-size:9px;">ctrl_drv</text>
+    <text x="521" y="685" text-anchor="middle" class="mono-sm" style="font-size:7.5px;">state, send_pat,</text>
+    <text x="521" y="697" text-anchor="middle" class="mono-sm" style="font-size:7.5px;">pat_det, P_Stop</text>
+
+    <rect x="580" y="654" width="102" height="58" rx="6" fill="#FCE7F3" stroke="#C2185B" stroke-width="1.4"/>
+    <text x="631" y="671" text-anchor="middle" class="mono-bold" style="font-size:8.6px;" fill="#9D174D">top_status</text>
+    <text x="631" y="682" text-anchor="middle" class="mono-bold" style="font-size:8.6px;" fill="#9D174D">_out_mon</text>
+    <text x="631" y="695" text-anchor="middle" class="mono-sm" style="font-size:7.3px;">crd, UIE, ser_done</text>
+    <text x="631" y="706" text-anchor="middle" class="mono-sm" style="font-size:7.3px;">pattern_done*</text>
+    <text x="575" y="729" text-anchor="middle" class="mono-sm" style="font-size:8px;fill:#1E40AF;">LCLK / SBCLK</text>
+  </g>
+
+  <!-- Agent 4: uirb_slave_agent (REACTIVE) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="706" y="538" width="234" height="202" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <rect x="706" y="538" width="234" height="26" rx="8" fill="#FEF3C7"/>
+    <rect x="706" y="556" width="234" height="8" fill="#FEF3C7"/>
+    <text x="716" y="555" class="box-title" fill="#92400E" style="font-size:10.5px;">uirb_slave_agent</text>
+    <rect x="866" y="544" width="66" height="14" rx="7" fill="#B45309"/>
+    <text x="899" y="554" text-anchor="middle" class="badge-txt" style="font-size:7.2px;" fill="#FFFFFF">REACTIVE</text>
+
+    <rect x="718" y="578" width="102" height="44" rx="6" fill="#FFF3E0" stroke="#EF6C00" stroke-width="1.4"/>
+    <text x="769" y="597" text-anchor="middle" class="mono-bold" style="font-size:9px;">uirb_slave</text>
+    <text x="769" y="611" text-anchor="middle" class="mono-bold" style="font-size:9px;">_seqr</text>
+
+    <line x1="769" y1="622" x2="769" y2="651" stroke="#EF6C00" stroke-width="1.8" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+
+    <rect x="718" y="654" width="102" height="58" rx="6" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+    <text x="769" y="672" text-anchor="middle" class="mono-bold" style="font-size:9px;">uirb_drv</text>
+    <text x="769" y="686" text-anchor="middle" class="mono-sm" style="font-size:7.8px;">UIRB_done</text>
+    <text x="769" y="699" text-anchor="middle" class="mono-sm" style="font-size:7.8px;">UIRB_response</text>
+
+    <rect x="828" y="654" width="102" height="58" rx="6" fill="#FCE7F3" stroke="#C2185B" stroke-width="1.4"/>
+    <text x="879" y="671" text-anchor="middle" class="mono-bold" style="font-size:8.6px;" fill="#9D174D">uirb_req</text>
+    <text x="879" y="682" text-anchor="middle" class="mono-bold" style="font-size:8.6px;" fill="#9D174D">_out_mon</text>
+    <text x="879" y="695" text-anchor="middle" class="mono-sm" style="font-size:7.4px;">RD/WR_EN, BE</text>
+    <text x="879" y="706" text-anchor="middle" class="mono-sm" style="font-size:7.4px;">addr, data</text>
+
+    <!-- Reactive Loop Arrow: uirb_req_out_mon -> uirb_slave_seqr -->
+    <polyline points="879,654 879,600 823,600" fill="none" stroke="#00695C" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+    <text x="850" y="613" text-anchor="middle" class="wire-lbl" style="font-size:7.4px;" fill="#00695C">reactive</text>
+
+    <text x="823" y="729" text-anchor="middle" class="mono-sm" style="font-size:8px;fill:#92400E;">LCLK Domain</text>
+  </g>
+
+  <!-- Agent 5: Decoder_U0_agent (PASSIVE bind) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="954" y="538" width="178" height="202" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+    <rect x="954" y="538" width="178" height="26" rx="8" fill="#DCFCE7"/>
+    <rect x="954" y="556" width="178" height="8" fill="#DCFCE7"/>
+    <text x="963" y="555" class="box-title" fill="#166534" style="font-size:10px;">Decoder_U0_agent</text>
+    <rect x="1074" y="544" width="52" height="14" rx="7" fill="#166534"/>
+    <text x="1100" y="554" text-anchor="middle" class="badge-txt" style="font-size:7px;" fill="#FFFFFF">PASSIVE</text>
+
+    <rect x="968" y="644" width="150" height="68" rx="6" fill="#FCE7F3" stroke="#C2185B" stroke-width="1.5"/>
+    <text x="1043" y="663" text-anchor="middle" class="mono-bold" fill="#9D174D">decoder_sbtx_mon</text>
+    <text x="1043" y="678" text-anchor="middle" class="mono-sm" style="font-size:8px;">Comp_Vld = Sel[1]</text>
+    <text x="1043" y="691" text-anchor="middle" class="mono-sm" style="font-size:8px;">Output_Message (comp)</text>
+    <text x="1043" y="704" text-anchor="middle" class="mono-sm" style="font-size:7.6px;fill:#64748B;">filter: Sel[1]==1</text>
+
+    <text x="1043" y="592" text-anchor="middle" class="mono-sm" style="font-size:8.2px;fill:#166534;">Reused IP-level</text>
+    <text x="1043" y="605" text-anchor="middle" class="mono-sm" style="font-size:8.2px;fill:#166534;">bind monitor</text>
+    <text x="1043" y="618" text-anchor="middle" class="mono-sm" style="font-size:7.8px;fill:#64748B;">(also feeds dec_sb)</text>
+    <text x="1043" y="729" text-anchor="middle" class="mono-sm" style="font-size:8px;fill:#166534;">LCLK Bind</text>
+  </g>
+
+  <!-- Agent 6: sb_serial_agent (PASSIVE) -->
+  <g filter="url(#shadow-sm)">
+    <rect x="1146" y="538" width="206" height="202" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+    <rect x="1146" y="538" width="206" height="26" rx="8" fill="#DCFCE7"/>
+    <rect x="1146" y="556" width="206" height="8" fill="#DCFCE7"/>
+    <text x="1156" y="555" class="box-title" fill="#166534" style="font-size:10.5px;">sb_serial_agent</text>
+    <rect x="1294" y="544" width="52" height="14" rx="7" fill="#166534"/>
+    <text x="1320" y="554" text-anchor="middle" class="badge-txt" style="font-size:7px;" fill="#FFFFFF">PASSIVE</text>
+
+    <rect x="1160" y="572" width="178" height="54" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+    <text x="1249" y="590" text-anchor="middle" class="mono-bold" fill="#92400E">sb_deserializer</text>
+    <text x="1249" y="604" text-anchor="middle" class="mono-sm" style="font-size:7.8px;fill:#78350F;">64× 1b LSB-first → 1× 64b pkt</text>
+    <text x="1249" y="617" text-anchor="middle" class="mono-sm" style="font-size:7.4px;fill:#0F766E;font-weight:700;">detects 64'h5555... pattern</text>
+
+    <line x1="1249" y1="648" x2="1249" y2="629" stroke="#C2185B" stroke-width="1.8" marker-end="url(#arr-pink)"/>
+
+    <rect x="1160" y="648" width="178" height="66" rx="6" fill="#FCE7F3" stroke="#C2185B" stroke-width="1.5"/>
+    <text x="1249" y="669" text-anchor="middle" class="mono-bold" fill="#9D174D">sb_serial_monitor</text>
+    <text x="1249" y="684" text-anchor="middle" class="mono-sm" style="font-size:7.9px;">Samples 1b txdata_sb on</text>
+    <text x="1249" y="697" text-anchor="middle" class="mono-sm" style="font-size:7.9px;">negedge txclk_sb (bit-by-bit)</text>
+    <text x="1249" y="709" text-anchor="middle" class="mono-sm" style="font-size:7.2px;fill:#64748B;">raw bit stream → deserializer</text>
+    <text x="1249" y="729" text-anchor="middle" class="mono-sm" style="font-size:8px;fill:#166534;">SBCLK Domain</text>
+  </g>
+
+  <!-- Box 7: Internal SVA + pe_sbtx_sb -->
+  <g filter="url(#shadow-sm)">
+    <rect x="1366" y="538" width="194" height="202" rx="8" fill="#FFFBEB" stroke="#CA8A04" stroke-width="1.8" stroke-dasharray="6,3"/>
+    <rect x="1366" y="538" width="194" height="26" rx="8" fill="#FEF9C3"/>
+    <rect x="1366" y="556" width="194" height="8" fill="#FEF9C3"/>
+    <text x="1463" y="555" text-anchor="middle" class="box-title" fill="#854D0E" style="font-size:10.3px;">White-Box Checks</text>
+
+    <rect x="1380" y="576" width="166" height="62" rx="6" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.3"/>
+    <text x="1463" y="594" text-anchor="middle" class="mono-bold" fill="#854D0E">sbtx_internal_sva</text>
+    <text x="1463" y="609" text-anchor="middle" class="mono-sm" style="font-size:8px;">• PHY_Resend_Req &amp; Lock</text>
+    <text x="1463" y="622" text-anchor="middle" class="mono-sm" style="font-size:8px;">• Timers, Clk_Gate, CDC</text>
+    <text x="1463" y="633" text-anchor="middle" class="mono-sm" style="font-size:7.6px;fill:#64748B;">(cycle-exact timing rules)</text>
+
+    <rect x="1380" y="648" width="166" height="64" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.3"/>
+    <text x="1463" y="666" text-anchor="middle" class="mono-bold" fill="#166534">Reused IP Scoreboards</text>
+    <text x="1463" y="681" text-anchor="middle" class="mono-sm" style="font-size:8px;">pe_sbtx_sb (PHY_Resend)</text>
+    <text x="1463" y="694" text-anchor="middle" class="mono-sm" style="font-size:8px;">wr_ctrl_sb • fifo_sb</text>
+    <text x="1463" y="706" text-anchor="middle" class="mono-sm" style="font-size:8px;">decoder_sb • tx_fsm_sb</text>
+
+    <text x="1463" y="729" text-anchor="middle" class="mono-sm" style="font-size:8px;fill:#854D0E;">SVA + IP-Level Reuse</text>
+  </g>
+
+  <!-- ================= TLM ROUTING BUSES ================= -->
+  <!-- Orange Bus: 4 Sequencers -> sbtx_in_assembler (y=502) -->
+  <polyline points="137,572 137,502" fill="none" stroke="#EF6C00" stroke-width="2"/>
+  <polyline points="346,578 346,502" fill="none" stroke="#EF6C00" stroke-width="2"/>
+  <polyline points="521,578 521,502" fill="none" stroke="#EF6C00" stroke-width="2"/>
+  <polyline points="769,578 769,502" fill="none" stroke="#EF6C00" stroke-width="2"/>
+  <!-- Trunk line along y=502 left to x=260, then up into sbtx_in_assembler bottom -->
+  <line x1="137" y1="502" x2="769" y2="502" stroke="#EF6C00" stroke-width="2.2"/>
+  <circle cx="346" cy="502" r="3" fill="#EF6C00"/>
+  <circle cx="521" cy="502" r="3" fill="#EF6C00"/>
+  <circle cx="137" cy="502" r="3" fill="#EF6C00"/>
+  <line x1="260" y1="502" x2="260" y2="481" stroke="#EF6C00" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+  <text x="415" y="497" text-anchor="middle" class="wire-lbl" fill="#C2410C">4× seqr_aport (orange = predicted DUT inputs)</text>
+
+  <!-- Pink Bus: 4 Output Monitors -> sbtx_top_scoreboard (y=516) -->
+  <polyline points="631,654 631,516" fill="none" stroke="#C2185B" stroke-width="2"/>
+  <polyline points="879,654 879,516" fill="none" stroke="#C2185B" stroke-width="2"/>
+  <polyline points="1043,644 1043,516" fill="none" stroke="#C2185B" stroke-width="2"/>
+  <polyline points="1249,572 1249,516" fill="none" stroke="#C2185B" stroke-width="2"/>
+  <!-- Trunk line along y=516 -->
+  <line x1="631" y1="516" x2="1249" y2="516" stroke="#C2185B" stroke-width="2.2"/>
+  <circle cx="879" cy="516" r="3" fill="#C2185B"/>
+  <circle cx="1043" cy="516" r="3" fill="#C2185B"/>
+  <!-- Vertical taps from trunk into bottom of matching Scoreboard cards -->
+  <line x1="1043" y1="516" x2="1043" y2="481" stroke="#C2185B" stroke-width="2.4" marker-end="url(#arr-pink)"/>
+  <text x="1146" y="511" text-anchor="middle" class="wire-lbl" fill="#9D174D">4× mon_aport (actual outputs)</text>
+
+  <!-- Purple coverage tap: sb_deserializer -> sbtx_top_coverage (right edge corridor x=1572) -->
+  <polyline points="1294,572 1294,492 1572,492 1572,135 1563,135" fill="none" stroke="#512DA8" stroke-width="1.8" marker-end="url(#arr-cov)"/>
+  <text x="1450" y="487" text-anchor="middle" class="wire-lbl" fill="#512DA8">sb_ser_ap (64b pkts → coverage)</text>
+
+  <!-- ================= LAYER 4: VIRTUAL INTERFACES (y=774..816) ================= -->
+  <rect x="40" y="774" width="900" height="38" rx="6" fill="#E2E8F0" stroke="#475569" stroke-width="1.5"/>
+  <text x="490" y="798" text-anchor="middle" class="mono-bold" fill="#1E293B">top_if.sbtx  (LCLK &amp; SBCLK External DUT Interface)</text>
+
+  <rect x="954" y="774" width="178" height="38" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="1043" y="798" text-anchor="middle" class="mono-bold" fill="#166534">LCLK Output Bind</text>
+
+  <rect x="1146" y="774" width="206" height="38" rx="6" fill="#E2E8F0" stroke="#475569" stroke-width="1.5"/>
+  <text x="1249" y="798" text-anchor="middle" class="mono-bold" fill="#1E293B">top_if.sbtx (SBCLK)</text>
+
+  <rect x="1366" y="774" width="194" height="38" rx="6" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.5"/>
+  <text x="1463" y="798" text-anchor="middle" class="mono-bold" fill="#854D0E">RTL Bind Probes</text>
+
+  <!-- Short connectors: Agents <-> Virtual Interfaces <-> DUT -->
+  <line x1="137" y1="740" x2="137" y2="771" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="346" y1="740" x2="346" y2="771" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="575" y1="740" x2="575" y2="771" stroke="#475569" stroke-width="1.8" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <line x1="823" y1="740" x2="823" y2="771" stroke="#475569" stroke-width="1.8" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <line x1="1043" y1="771" x2="1043" y2="743" stroke="#00695C" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="1249" y1="771" x2="1249" y2="743" stroke="#00695C" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="1463" y1="771" x2="1463" y2="743" stroke="#CA8A04" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- VIF -> DUT vertical lines -->
+  <line x1="490" y1="812" x2="490" y2="838" stroke="#475569" stroke-width="2" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <line x1="1043" y1="812" x2="1043" y2="838" stroke="#16A34A" stroke-width="2" marker-start="url(#arr-teal)"/>
+  <line x1="1249" y1="812" x2="1249" y2="838" stroke="#475569" stroke-width="2" marker-start="url(#arr-slate)"/>
+  <line x1="1463" y1="812" x2="1463" y2="838" stroke="#CA8A04" stroke-width="2" marker-start="url(#arr-slate)"/>
+
+  <!-- ================= LAYER 5: DUT PIPELINE (y=842..960) ================= -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="842" width="1520" height="118" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+    <text x="58" y="863" class="sec-label" fill="#991B1B">SB_TX_Top  (DUT — LCLK Domain → CDC → SBCLK Domain)</text>
+
+    <!-- LCLK domain sub-tint -->
+    <rect x="54" y="872" width="760" height="76" rx="6" fill="#FFFFFF" fill-opacity="0.7" stroke="#FCA5A5" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="64" y="886" class="dut-sub" fill="#991B1B">LCLK Domain</text>
+
+    <!-- SBCLK domain sub-tint -->
+    <rect x="976" y="872" width="568" height="76" rx="6" fill="#FFFFFF" fill-opacity="0.7" stroke="#FCA5A5" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="986" y="886" class="dut-sub" fill="#991B1B">SBCLK Domain</text>
+
+    <!-- RTL Blocks Left -> Right -->
+    <rect x="64" y="894" width="130" height="44" rx="5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.3"/>
+    <text x="129" y="914" text-anchor="middle" class="dut-title">WR_Control_U0</text>
+    <text x="129" y="928" text-anchor="middle" class="dut-sub">32b→64b, parity/UIE</text>
+
+    <line x1="194" y1="916" x2="213" y2="916" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+    <rect x="216" y="894" width="108" height="44" rx="5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.3"/>
+    <text x="270" y="914" text-anchor="middle" class="dut-title">FIFO_U0</text>
+    <text x="270" y="928" text-anchor="middle" class="dut-sub">Sync FIFO + markers</text>
+
+    <line x1="324" y1="916" x2="343" y2="916" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+    <rect x="346" y="894" width="122" height="44" rx="5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.3"/>
+    <text x="407" y="914" text-anchor="middle" class="dut-title">Decoder_U0</text>
+    <text x="407" y="928" text-anchor="middle" class="dut-sub">RAR / UIRB / Sel[1:0]</text>
+
+    <line x1="468" y1="916" x2="487" y2="916" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+    <rect x="490" y="894" width="102" height="44" rx="5" fill="#FFFBEB" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="4,2"/>
+    <text x="541" y="914" text-anchor="middle" class="dut-title">demux_U0</text>
+    <text x="541" y="928" text-anchor="middle" class="dut-sub">UIRB / D2D / Comp</text>
+
+    <line x1="592" y1="916" x2="611" y2="916" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+    <rect x="614" y="894" width="186" height="44" rx="5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.3"/>
+    <text x="707" y="914" text-anchor="middle" class="dut-title">Priority_Encoder_U0</text>
+    <text x="707" y="928" text-anchor="middle" class="dut-sub">PHY &gt; D2D • Lock • Resend</text>
+
+    <line x1="800" y1="916" x2="826" y2="916" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+    <!-- CDC Bridge -->
+    <rect x="829" y="886" width="132" height="58" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+    <text x="895" y="906" text-anchor="middle" class="dut-title" fill="#92400E">Async_fifo_U0</text>
+    <text x="895" y="920" text-anchor="middle" class="dut-sub">+ Gray/Level/Pulse</text>
+    <text x="895" y="933" text-anchor="middle" class="dut-sub">CDC Synchronizers</text>
+
+    <line x1="961" y1="916" x2="986" y2="916" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+    <rect x="989" y="894" width="132" height="44" rx="5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.3"/>
+    <text x="1055" y="914" text-anchor="middle" class="dut-title">TX_FSM_U0</text>
+    <text x="1055" y="928" text-anchor="middle" class="dut-sub">Timers 64 / 32 / 1ms</text>
+
+    <line x1="1121" y1="916" x2="1140" y2="916" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+    <rect x="1143" y="894" width="206" height="44" rx="5" fill="#FFFBEB" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="4,2"/>
+    <text x="1246" y="914" text-anchor="middle" class="dut-title">Serializer_64 / Pat_Gen</text>
+    <text x="1246" y="928" text-anchor="middle" class="dut-sub">LSB-first 64b • SBINIT pat</text>
+
+    <line x1="1349" y1="916" x2="1368" y2="916" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+    <rect x="1371" y="894" width="160" height="44" rx="5" fill="#FFFBEB" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="4,2"/>
+    <text x="1451" y="914" text-anchor="middle" class="dut-title">Clk_Gate / MUX_U0</text>
+    <text x="1451" y="928" text-anchor="middle" class="dut-sub">txclk_sb  •  txdata_sb</text>
+  </g>
+
+  <!-- ================= LEGEND FOOTER (y=980..1046) ================= -->
+  <rect x="40" y="980" width="1520" height="62" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <line x1="64" y1="1011" x2="108" y2="1011" stroke="#EF6C00" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+  <text x="118" y="1008" class="leg-title">Predicted Input TLM</text>
+  <text x="118" y="1022" class="leg-txt">seqr_aport → Assembler → Scoreboard</text>
+
+  <line x1="358" y1="1011" x2="402" y2="1011" stroke="#C2185B" stroke-width="2.6" marker-end="url(#arr-pink)"/>
+  <text x="412" y="1008" class="leg-title">Actual Output TLM</text>
+  <text x="412" y="1022" class="leg-txt">4 Output Monitors → Scoreboard</text>
+
+  <line x1="628" y1="1011" x2="672" y2="1011" stroke="#00695C" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <text x="682" y="1008" class="leg-title">Reactive / Bind TLM</text>
+  <text x="682" y="1022" class="leg-txt">UIRB req → seqr loop &amp; bind probes</text>
+
+  <line x1="908" y1="1011" x2="952" y2="1011" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-purple)"/>
+  <text x="962" y="1008" class="leg-title">Virtual Sequence</text>
+  <text x="962" y="1022" class="leg-txt">vseq → vseqr handle control</text>
+
+  <line x1="1156" y1="1011" x2="1200" y2="1011" stroke="#512DA8" stroke-width="2.2" marker-end="url(#arr-cov)"/>
+  <text x="1210" y="1008" class="leg-title">Coverage Stream</text>
+  <text x="1210" y="1022" class="leg-txt">sb_serial_monitor → top_cov</text>
+
+  <line x1="1398" y1="1011" x2="1442" y2="1011" stroke="#B91C1C" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="1452" y="1008" class="leg-title">RTL Datapath</text>
+  <text x="1452" y="1022" class="leg-txt">Internal DUT signals</text>
+</svg>

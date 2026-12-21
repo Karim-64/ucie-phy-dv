@@ -1,0 +1,25 @@
+id,phase,task,priority,depends_on,estimate_hours,status,remaining_hours,actual_hours,notes
+M0-1,Plan,Complete SB_TX_Top UVM architecture and agent/signal mapping docs,must,,16,done,0,,Done per repo docs
+M0-2,Plan,Complete SB_TX_Top VPlan (F01-F30) and Excel SVA/Requirements specs,must,M0-1,16,done,0,,SB_TX_Top_Verification_Features.xlsx & Functional_Requirements.xlsx done
+M1-1,M1-Shell,Create top_level folder scaffold and compile.f referencing RTL and reused IP agents,must,M0-2,3,todo,,,
+M1-2,M1-Shell,Build sbtx_top_if and tb_top.sv with dual clocks and single-owner RST_n (C1),must,M1-1,3,todo,,,Isolate IP driver resets on dummy wires
+M1-3,M1-Shell,Implement ctrl_sbinit_agent (ACTIVE) uirb_slave_agent (REACTIVE) and sb_serial_agent (PASSIVE C9),must,M1-2,6,todo,,,
+M1-4,M1-Shell,Build sbtx_top_env_cfg (enable_ip_envs=0) sbtx_top_env sbtx_top_vseqr and base test,must,M1-3,3,todo,,,Clean vlog/vopt and reset-clean empty sim
+M2-1,M2-Bringup,Implement d2d_pkt_to_beat_seq and sbtx_in_assembler (C2),must,M1-4,4,todo,,,Keep WR_Control_agent untouched
+M2-2,M2-Bringup,Build sbtx_top_scoreboard with 3-queue OOO dual-queue race immunity per-signal queues and drain check (C5-C7 C10),must,M2-1,6,todo,,,
+M2-3,M2-Bringup,Code and bind sbtx_top_sva and sbtx_internal_sva (incl C4 and C8 checks),must,M1-4,4,todo,,,From SB_TX_Top_Functional_Requirements.xlsx
+M2-4,M2-Bringup,Implement and pass CAT-01 smoke tests (F01-F03) and 5-point waveform pre-flight check,must,M2-2;M2-3,4,todo,,,Includes bring-up debug allowance
+M3-1,M3-SBINIT,Implement sbtx_top_coverage connected to all 4 analysis streams (C11),must,M2-4,5,todo,,,Early coverage prevents late holes
+M3-2,M3-SBINIT,Implement and pass CAT-02 SBINIT handshake and corner tests (F04-F09) with cg_sbinit bins hit,must,M3-1,9,todo,,,Includes SBINIT CDC debug allowance
+M4-1,M4-RDI-UIRB,Implement and pass CAT-03 RDI all 13 opcodes back-to-back parity/UIE and illegal opcode tests (F10-F14),must,M3-1,8,todo,,,
+M4-2,M4-RDI-UIRB,Implement and pass CAT-04 non-ACTIVE UR completion and discard tests (F15-F16),must,M4-1,4,todo,,,
+M4-3,M4-RDI-UIRB,Implement and pass CAT-05 ACTIVE local 32b/64b UIRB RAR read/write tests (F17-F18),must,M4-1,4,todo,,,
+M5-1,M5-Datapath,Implement and pass CAT-06 remote D2D forwarding and 3-class Sync FIFO priority tests (F19-F20),must,M4-3,4,todo,,,
+M5-2,M5-Datapath,Implement and pass CAT-07 PHY messaging contention and Priority_Lock/PHY_Resend_Req tests (F21-F23 C3 C4),must,M5-1,6,todo,,,Watch for C4 Priority_Encoder_SBTX.sv bug
+M5-3,M5-Datapath,Implement and pass CAT-08 D2D credit accounting and concurrent burst drain tests (F24-F25),must,M5-1,4,todo,,,
+M5-4,M5-Datapath,Implement and pass CAT-09 Non-PMO 64+32 UI framing Progress_Stop and ser_done tests (F26-F28),must,M5-2;M5-3,4,todo,,,
+M5-5,M5-Datapath,Enable enable_ip_envs=1 and verify 4 passive white-box IP sub-envs (C12),should,M5-4,4,todo,,,Decoder FIFO Priority_Encoder TX_FSM passive envs
+M6-1,M6-Stress,Implement and pass CAT-10 CDC clock ratio sweep (F29) and full-system CR stress (F30),must,M5-4,6,todo,,,
+M6-2,M6-Stress,Integrate SB_TX_Top into scripts/uvm_regression_runner with multi-seed and UCDB merge,must,M6-1,5,todo,,,
+M7-1,M7-Closure,Analyze merged functional and code coverage (bcest) holes and close or waive gaps,must,M6-2,8,todo,,,
+M7-2,M7-Closure,Triage and re-verify RTL/TB bugs audit SVAs and update signoff Excel dashboards + thesis figures,must,M7-1,6,todo,,,
