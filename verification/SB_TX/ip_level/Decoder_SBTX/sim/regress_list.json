@@ -1,0 +1,138 @@
+{
+  "top_module": "tb_top",
+  "dut_module": "Decoder_SBTX",
+  "compile_file": "compile.f",
+  "default_timeout_sec": 300,
+  "vlog_opts": [],
+  "vopt_opts": [
+    "-debug",
+    "+designfile=design.bin"
+  ],
+  "vsim_opts": [
+    "-onfinish",
+    "stop",
+    "-qwavedb=+signal+wavefile=waveform.qdb"
+  ],
+  "tests": [
+    {
+      "name": "Decoder_SBTX_sanity_test",
+      "seeds": [
+        101
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_MEDIUM"
+      ]
+    },
+    {
+      "name": "Decoder_SBTX_local_rar_read_test",
+      "seeds": [
+        201
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "Decoder_SBTX_local_rar_write_test",
+      "seeds": [
+        301
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "Decoder_SBTX_active_d2d_forward_test",
+      "seeds": [
+        401
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "Decoder_SBTX_non_active_remote_rar_ur_test",
+      "seeds": [
+        501
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "Decoder_SBTX_non_active_discard_test",
+      "seeds": [
+        601
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "Decoder_SBTX_progress_stop_test",
+      "seeds": [
+        701
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "Decoder_SBTX_mid_reset_test",
+      "seeds": [
+        801
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "Decoder_SBTX_pe_backpressure_retry_test",
+      "seeds": [
+        901
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "Decoder_SBTX_uirb_variable_latency_test",
+      "seeds": [
+        1001
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "Decoder_SBTX_all_ltsm_states_test",
+      "seeds": [
+        1101
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    },
+    {
+      "name": "Decoder_SBTX_back_to_back_streaming_test",
+      "seeds": [
+        1201
+      ],
+      "num_random_seeds": 4,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_LOW"
+      ]
+    }
+  ]
+}
