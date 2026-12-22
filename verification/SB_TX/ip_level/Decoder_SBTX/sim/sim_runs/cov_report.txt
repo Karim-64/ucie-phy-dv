@@ -1,0 +1,636 @@
+==============================================================================
+>>> 1. DUT CODE COVERAGE SUMMARY (Decoder_SBTX)
+==============================================================================
+Coverage Report Summary Data by DU
+
+=================================================================================
+=== Design Unit: work.Decoder_SBTX
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        72        72         0   100.00%
+    Conditions                       6         6         0   100.00%
+    Expressions                     10        10         0   100.00%
+    FSM States                       8         8         0   100.00%
+    FSM Transitions                 15        15         0   100.00%
+    Statements                     100       100         0   100.00%
+    Toggles                        882       880         2    99.77%
+
+
+Total Coverage By Design Unit (filtered view): 99.96%
+
+
+==============================================================================
+>>> 2. FUNCTIONAL COVERAGE (COVERGROUPS) SUMMARY
+==============================================================================
+Coverage Report Totals BY INSTANCES: Number of Instances 14
+
+    Enabled Coverage              Bins      Hits    Misses    Weight  Coverage
+    ----------------              ----      ----    ------    ------  --------
+    Covergroups                     12        na        na         1   100.00%
+        Coverpoints/Crosses         58        na        na         1        na
+            Covergroup Bins        202       202         0         1   100.00%
+Total coverage (filtered view): 100.00%
+
+
+==============================================================================
+>>> 3. SVA ASSERTIONS & COVER DIRECTIVES
+==============================================================================
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_top/dut/u_Decoder_SBTX_sva
+=== Design Unit: work.Decoder_SBTX_sva
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      20        20         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_Decoder_SBTX_sva/a_rst_outputs
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(46)
+                                                        0          5
+/tb_top/dut/u_Decoder_SBTX_sva/a_ctrl_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(62)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_output_msg_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(68)
+                                                        0         55
+/tb_top/dut/u_Decoder_SBTX_sva/a_sel_valid
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(74)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_no_rd_when_empty
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(83)
+                                                        0         55
+/tb_top/dut/u_Decoder_SBTX_sva/a_d2d_en_sel
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(89)
+                                                        0         35
+/tb_top/dut/u_Decoder_SBTX_sva/a_credit_single_cycle
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(95)
+                                                        0         24
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_rd_wr_mutex
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(104)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_rd_single_cycle
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(110)
+                                                        0         35
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_wr_single_cycle
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(116)
+                                                        0         29
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_wr_sel
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(122)
+                                                        0         29
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_idle_addr_be_zero
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(128)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_rd_be_zero
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(134)
+                                                        0         35
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_done_to_cmpl
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(140)
+                                                        0         35
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_ctrl_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(149)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_fifo_ack_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(155)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_markers_mutex
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(161)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_rar_dm_implies_rar
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(167)
+                                                        0         44
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_comp_no_rar
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(173)
+                                                        0         29
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_uirb_done_no_x_resp
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(179)
+                                                        0         40
+
+Directive Coverage:
+    Directives                      20        20         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/tb_top/dut/u_Decoder_SBTX_sva/c_rst_outputs 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(50)
+                                                                                35 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_ctrl_no_x 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(63)
+                                                                              6399 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_output_msg_no_x 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(69)
+                                                                              2170 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_sel_valid 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(75)
+                                                                              6399 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_no_rd_when_empty 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(84)
+                                                                              1770 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_d2d_en_sel 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(90)
+                                                                               795 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_credit_single_cycle 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(96)
+                                                                               388 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_rd_wr_mutex 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(105)
+                                                                              6399 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_rd_single_cycle 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(111)
+                                                                               174 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_wr_single_cycle 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(117)
+                                                                               109 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_wr_sel 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(123)
+                                                                               109 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_idle_addr_be_zero 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(129)
+                                                                              6116 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_rd_be_zero 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(135)
+                                                                               174 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_done_to_cmpl 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(141)
+                                                                               265 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_ctrl_no_x 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(150)
+                                                                              6399 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_fifo_ack_no_x 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(156)
+                                                                              1532 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_markers_mutex 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(162)
+                                                                              1532 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_rar_dm_implies_rar 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(168)
+                                                                               173 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_comp_no_rar 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(174)
+                                                                               234 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_uirb_done_no_x_resp 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(180)
+                                                                               271 Covered   
+
+=================================================================================
+=== Instance: /Decoder_SBTX_pkg
+=== Design Unit: work.Decoder_SBTX_pkg
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      51        51         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/Decoder_SBTX_pkg/Decoder_SBTX_control_base_seq/drive_control_item/immed__27
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/control_seqs/Decoder_SBTX_control_base_seq.svh(27)
+                                                        0         50
+/Decoder_SBTX_pkg/Decoder_SBTX_control_base_seq/reset/#ublk#37128903#44/immed__50
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/control_seqs/Decoder_SBTX_control_base_seq.svh(50)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_control_non_active_seq/drive_one_cycle/#ublk#37128903#37/immed__38
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/control_seqs/Decoder_SBTX_control_non_active_seq.svh(38)
+                                                        0         15
+/Decoder_SBTX_pkg/Decoder_SBTX_control_mid_reset_seq/run_window/#ublk#37128903#18/immed__22
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/control_seqs/Decoder_SBTX_control_mid_reset_seq.svh(22)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_base_seq/drive_fifo_item/immed__37
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_base_seq.svh(37)
+                                                        0         60
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_base_seq/wait_for_rd_en/#ublk#37128903#63/immed__70
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_base_seq.svh(70)
+                                                        0         45
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_sanity_seq/body/immed__70
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_sanity_seq.svh(70)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_sanity_seq/body/immed__55
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_sanity_seq.svh(55)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_sanity_seq/body/immed__36
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_sanity_seq.svh(36)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_sanity_seq/body/immed__18
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_sanity_seq.svh(18)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_local_rar_read_seq/body/#ublk#37128903#14/immed__19
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_local_rar_read_seq.svh(19)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_local_rar_write_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/immed__39
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_local_rar_write_seq.svh(39)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_local_rar_write_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/immed__25
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_local_rar_write_seq.svh(25)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_active_d2d_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/immed__23
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_active_d2d_seq.svh(23)
+                                                        0         10
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_active_d2d_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/#ublk#37128903#46/immed__51
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_active_d2d_seq.svh(51)
+                                                        0         10
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_non_active_remote_rar_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/immed__22
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_non_active_remote_rar_seq.svh(22)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_non_active_remote_rar_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/#ublk#37128903#35/immed__40
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_non_active_remote_rar_seq.svh(40)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_non_active_discard_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/immed__23
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_non_active_discard_seq.svh(23)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_non_active_discard_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/#ublk#37128903#46/immed__51
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_non_active_discard_seq.svh(51)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_mixed_stream_seq/body/immed__20
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_mixed_stream_seq.svh(20)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_mixed_stream_seq/body/#ublk#37128903#36/immed__37
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_mixed_stream_seq.svh(37)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_mixed_stream_seq/body/#ublk#37128903#42/immed__43
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_mixed_stream_seq.svh(43)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_mixed_stream_seq/body/#ublk#37128903#52/immed__53
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_mixed_stream_seq.svh(53)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_mixed_stream_seq/body/#ublk#37128903#62/immed__63
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_mixed_stream_seq.svh(63)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/immed__133
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(133)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/immed__120
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(120)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/immed__59
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(59)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/immed__46
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(46)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/immed__18
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(18)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/#ublk#37128903#27/immed__32
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(32)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/#ublk#37128903#68/immed__73
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(73)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/#ublk#37128903#83/immed__88
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(88)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/#ublk#37128903#98/immed__103
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(103)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_local_rar_mixed_seq/body/#anonblk#37128903#15#5#/#ublk#37128903#15/immed__24
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_local_rar_mixed_seq.svh(24)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_local_rar_mixed_seq/body/#anonblk#37128903#15#5#/#ublk#37128903#15/#ublk#37128903#37/immed__42
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_local_rar_mixed_seq.svh(42)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/immed__82
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(82)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/immed__69
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(69)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/immed__58
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(58)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/immed__45
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(45)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/immed__34
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(34)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/#anonblk#37128903#15#4#/#ublk#37128903#15/immed__20
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(20)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_burst_stream_seq/body/immed__22
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_burst_stream_seq.svh(22)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_burst_stream_seq/body/#ublk#37128903#31/immed__71
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_burst_stream_seq.svh(71)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_uirb_base_seq/drive_uirb_item/immed__37
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/uirb_seqs/Decoder_SBTX_uirb_base_seq.svh(37)
+                                                        0         60
+/Decoder_SBTX_pkg/Decoder_SBTX_uirb_base_seq/wait_for_uirb_en/#ublk#37128903#58/immed__69
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/uirb_seqs/Decoder_SBTX_uirb_base_seq.svh(69)
+                                                        0         40
+/Decoder_SBTX_pkg/Decoder_SBTX_uirb_reactive_seq/body/#ublk#37128903#15/immed__31
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/uirb_seqs/Decoder_SBTX_uirb_reactive_seq.svh(31)
+                                                        0         30
+/Decoder_SBTX_pkg/Decoder_SBTX_uirb_slow_seq/body/#ublk#37128903#12/immed__28
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/uirb_seqs/Decoder_SBTX_uirb_slow_seq.svh(28)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_uirb_variable_latency_seq/body/#ublk#37128903#16/immed__36
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/uirb_seqs/Decoder_SBTX_uirb_variable_latency_seq.svh(36)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_pe_base_seq/drive_pe_from_mon/immed__23
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/pe_seqs/Decoder_SBTX_pe_base_seq.svh(23)
+                                                        0         60
+/Decoder_SBTX_pkg/Decoder_SBTX_pe_random_bp_seq/body/#ublk#37128903#12/immed__21
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/pe_seqs/Decoder_SBTX_pe_random_bp_seq.svh(21)
+                                                        0         10
+/Decoder_SBTX_pkg/Decoder_SBTX_pe_backpressure_seq/body/#ublk#37128903#17/immed__21
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/pe_seqs/Decoder_SBTX_pe_backpressure_seq.svh(21)
+                                                        0          5
+
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/tb_top/dut/u_Decoder_SBTX_sva/c_rst_outputs 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(50)
+                                                                                35 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_ctrl_no_x 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(63)
+                                                                              6399 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_output_msg_no_x 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(69)
+                                                                              2170 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_sel_valid 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(75)
+                                                                              6399 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_no_rd_when_empty 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(84)
+                                                                              1770 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_d2d_en_sel 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(90)
+                                                                               795 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_credit_single_cycle 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(96)
+                                                                               388 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_rd_wr_mutex 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(105)
+                                                                              6399 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_rd_single_cycle 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(111)
+                                                                               174 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_wr_single_cycle 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(117)
+                                                                               109 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_wr_sel 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(123)
+                                                                               109 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_idle_addr_be_zero 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(129)
+                                                                              6116 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_rd_be_zero 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(135)
+                                                                               174 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_uirb_done_to_cmpl 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(141)
+                                                                               265 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_ctrl_no_x 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(150)
+                                                                              6399 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_fifo_ack_no_x 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(156)
+                                                                              1532 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_markers_mutex 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(162)
+                                                                              1532 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_rar_dm_implies_rar 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(168)
+                                                                               173 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_comp_no_rar 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(174)
+                                                                               234 Covered   
+/tb_top/dut/u_Decoder_SBTX_sva/c_env_uirb_done_no_x_resp 
+                                         Decoder_SBTX_sva Verilog  SVA  F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(180)
+                                                                               271 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 20
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_Decoder_SBTX_sva/a_rst_outputs
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(46)
+                                                        0          5
+/tb_top/dut/u_Decoder_SBTX_sva/a_ctrl_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(62)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_output_msg_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(68)
+                                                        0         55
+/tb_top/dut/u_Decoder_SBTX_sva/a_sel_valid
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(74)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_no_rd_when_empty
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(83)
+                                                        0         55
+/tb_top/dut/u_Decoder_SBTX_sva/a_d2d_en_sel
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(89)
+                                                        0         35
+/tb_top/dut/u_Decoder_SBTX_sva/a_credit_single_cycle
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(95)
+                                                        0         24
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_rd_wr_mutex
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(104)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_rd_single_cycle
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(110)
+                                                        0         35
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_wr_single_cycle
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(116)
+                                                        0         29
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_wr_sel
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(122)
+                                                        0         29
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_idle_addr_be_zero
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(128)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_rd_be_zero
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(134)
+                                                        0         35
+/tb_top/dut/u_Decoder_SBTX_sva/a_uirb_done_to_cmpl
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(140)
+                                                        0         35
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_ctrl_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(149)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_fifo_ack_no_x
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(155)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_markers_mutex
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(161)
+                                                        0         60
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_rar_dm_implies_rar
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(167)
+                                                        0         44
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_comp_no_rar
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(173)
+                                                        0         29
+/tb_top/dut/u_Decoder_SBTX_sva/a_env_uirb_done_no_x_resp
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sva/Decoder_SBTX_sva.sv(179)
+                                                        0         40
+/Decoder_SBTX_pkg/Decoder_SBTX_control_base_seq/drive_control_item/immed__27
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/control_seqs/Decoder_SBTX_control_base_seq.svh(27)
+                                                        0         50
+/Decoder_SBTX_pkg/Decoder_SBTX_control_base_seq/reset/#ublk#37128903#44/immed__50
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/control_seqs/Decoder_SBTX_control_base_seq.svh(50)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_control_non_active_seq/drive_one_cycle/#ublk#37128903#37/immed__38
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/control_seqs/Decoder_SBTX_control_non_active_seq.svh(38)
+                                                        0         15
+/Decoder_SBTX_pkg/Decoder_SBTX_control_mid_reset_seq/run_window/#ublk#37128903#18/immed__22
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/control_seqs/Decoder_SBTX_control_mid_reset_seq.svh(22)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_base_seq/drive_fifo_item/immed__37
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_base_seq.svh(37)
+                                                        0         60
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_base_seq/wait_for_rd_en/#ublk#37128903#63/immed__70
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_base_seq.svh(70)
+                                                        0         45
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_sanity_seq/body/immed__70
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_sanity_seq.svh(70)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_sanity_seq/body/immed__55
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_sanity_seq.svh(55)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_sanity_seq/body/immed__36
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_sanity_seq.svh(36)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_sanity_seq/body/immed__18
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_sanity_seq.svh(18)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_local_rar_read_seq/body/#ublk#37128903#14/immed__19
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_local_rar_read_seq.svh(19)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_local_rar_write_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/immed__39
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_local_rar_write_seq.svh(39)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_local_rar_write_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/immed__25
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_local_rar_write_seq.svh(25)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_active_d2d_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/immed__23
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_active_d2d_seq.svh(23)
+                                                        0         10
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_active_d2d_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/#ublk#37128903#46/immed__51
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_active_d2d_seq.svh(51)
+                                                        0         10
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_non_active_remote_rar_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/immed__22
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_non_active_remote_rar_seq.svh(22)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_non_active_remote_rar_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/#ublk#37128903#35/immed__40
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_non_active_remote_rar_seq.svh(40)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_non_active_discard_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/immed__23
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_non_active_discard_seq.svh(23)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_non_active_discard_seq/body/#anonblk#37128903#14#5#/#ublk#37128903#14/#ublk#37128903#46/immed__51
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_non_active_discard_seq.svh(51)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_mixed_stream_seq/body/immed__20
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_mixed_stream_seq.svh(20)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_mixed_stream_seq/body/#ublk#37128903#36/immed__37
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_mixed_stream_seq.svh(37)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_mixed_stream_seq/body/#ublk#37128903#42/immed__43
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_mixed_stream_seq.svh(43)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_mixed_stream_seq/body/#ublk#37128903#52/immed__53
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_mixed_stream_seq.svh(53)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_mixed_stream_seq/body/#ublk#37128903#62/immed__63
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_mixed_stream_seq.svh(63)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/immed__133
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(133)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/immed__120
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(120)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/immed__59
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(59)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/immed__46
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(46)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/immed__18
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(18)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/#ublk#37128903#27/immed__32
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(32)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/#ublk#37128903#68/immed__73
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(73)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/#ublk#37128903#83/immed__88
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(88)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_reset_target_seq/body/#ublk#37128903#98/immed__103
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_reset_target_seq.svh(103)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_local_rar_mixed_seq/body/#anonblk#37128903#15#5#/#ublk#37128903#15/immed__24
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_local_rar_mixed_seq.svh(24)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_local_rar_mixed_seq/body/#anonblk#37128903#15#5#/#ublk#37128903#15/#ublk#37128903#37/immed__42
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_local_rar_mixed_seq.svh(42)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/immed__82
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(82)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/immed__69
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(69)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/immed__58
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(58)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/immed__45
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(45)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/immed__34
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(34)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_4pkt_bundle_seq/body/#anonblk#37128903#15#4#/#ublk#37128903#15/immed__20
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_4pkt_bundle_seq.svh(20)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_burst_stream_seq/body/immed__22
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_burst_stream_seq.svh(22)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_fifo_burst_stream_seq/body/#ublk#37128903#31/immed__71
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/fifo_seqs/Decoder_SBTX_fifo_burst_stream_seq.svh(71)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_uirb_base_seq/drive_uirb_item/immed__37
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/uirb_seqs/Decoder_SBTX_uirb_base_seq.svh(37)
+                                                        0         60
+/Decoder_SBTX_pkg/Decoder_SBTX_uirb_base_seq/wait_for_uirb_en/#ublk#37128903#58/immed__69
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/uirb_seqs/Decoder_SBTX_uirb_base_seq.svh(69)
+                                                        0         40
+/Decoder_SBTX_pkg/Decoder_SBTX_uirb_reactive_seq/body/#ublk#37128903#15/immed__31
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/uirb_seqs/Decoder_SBTX_uirb_reactive_seq.svh(31)
+                                                        0         30
+/Decoder_SBTX_pkg/Decoder_SBTX_uirb_slow_seq/body/#ublk#37128903#12/immed__28
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/uirb_seqs/Decoder_SBTX_uirb_slow_seq.svh(28)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_uirb_variable_latency_seq/body/#ublk#37128903#16/immed__36
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/uirb_seqs/Decoder_SBTX_uirb_variable_latency_seq.svh(36)
+                                                        0          5
+/Decoder_SBTX_pkg/Decoder_SBTX_pe_base_seq/drive_pe_from_mon/immed__23
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/pe_seqs/Decoder_SBTX_pe_base_seq.svh(23)
+                                                        0         60
+/Decoder_SBTX_pkg/Decoder_SBTX_pe_random_bp_seq/body/#ublk#37128903#12/immed__21
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/pe_seqs/Decoder_SBTX_pe_random_bp_seq.svh(21)
+                                                        0         10
+/Decoder_SBTX_pkg/Decoder_SBTX_pe_backpressure_seq/body/#ublk#37128903#17/immed__21
+                     F:/MARINA/Graduation_Project/ucie-phy-dv/verification/SB_TX/ip_level/Decoder_SBTX/sim/../sequences/pe_seqs/Decoder_SBTX_pe_backpressure_seq.svh(21)
+                                                        0          5
+
+Total Coverage By Instance (filtered view): 100.00%
+
