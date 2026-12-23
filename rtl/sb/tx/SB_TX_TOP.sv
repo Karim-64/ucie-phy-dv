@@ -10,74 +10,51 @@ and sends the Training SBINIT Pattern.
 //---------------------------------------*/
 
 
-module SB_TX_Top #(parameter NC=32,FIFO_DEPTH=64,DATA_WIDTH=64) (top_if.sbtx ST_IF);
- logic LCLK,RST_n                        ;  // Controller & D2D clock domain
- logic SBCLK,SB_RST_n                    ;  // SB Bus clock domain
+module SB_TX_Top #(
+    parameter NC         = 32,
+    parameter FIFO_DEPTH = 64,
+    parameter DATA_WIDTH = 64
+)(
+    input  logic                   LCLK,               // Controller & D2D clock domain
+    input  logic                   RST_n,
+    input  logic                   SBCLK,              // SB Bus clock domain
+    input  logic                   SB_RST_n,
 
- logic lp_cfg_vld                        ;  // Messages coming from D2D on RDI
- logic [NC-1:0] lp_cfg                   ;
- logic [2:0] State                       ;  // 3-bit LTSM_state (RESET/SBINIT/MBINIT/MBTRAIN/LINKINIT/ACTIVE/PHYRETRAIN/TRAINERROR)
- logic Pattern_Detected                  ;  // signal that marks the detection of the pattern by the Pattern_Detector in the SB_RX
- logic Send_Pattern                      ;  // signal that inform the SB_TX to start with the Pattern Cycle
- logic Progress_Stop                     ;  // signal to inform the SB_TX to stop processing D2D Messages in preparation for PHYRETRAIN/TRAINERROR entry
+    input  logic                   lp_cfg_vld,         // Messages coming from D2D on RDI
+    input  logic [NC-1:0]          lp_cfg,
+    input  logic [2:0]             State,              // 3-bit LTSM_state (RESET/SBINIT/MBINIT/MBTRAIN/LINKINIT/ACTIVE/PHYRETRAIN/TRAINERROR)
+    input  logic                   Pattern_Detected,   // signal that marks the detection of the pattern by the Pattern_Detector in the SB_RX
+    input  logic                   Send_Pattern,       // signal that inform the SB_TX to start with the Pattern Cycle
+    input  logic                   Progress_Stop,      // signal to inform the SB_TX to stop processing D2D Messages in preparation for PHYRETRAIN/TRAINERROR entry
 
- logic Encoder_Mess_Valid                ;  // Message coming from the Encoder (Module/Module_Partner_RDI)
- logic [DATA_WIDTH-1:0] Encoder_Message  ;  
- logic  PHY_Data_Marker                  ;  // signal to mark that the current Message from Encoder is with data for the SB_TX Credit System
- 
- logic PHY_Resend_Req                    ;  // signal represents the Priority Encoder is now busy to deal with the Encoder         
+    input  logic                   Encoder_Mess_Valid, // Message coming from the Encoder (Module/Module_Partner_RDI)
+    input  logic [DATA_WIDTH-1:0]  Encoder_Message,
+    input  logic                   PHY_Data_Marker,    // signal to mark that the current Message from Encoder is with data for the SB_TX Credit System
 
- logic UIRB_Done                         ;  // signals that deal with the Configuration space to handle Register Access Requests(RAR)
- logic [DATA_WIDTH-1:0] UIRB_Resp        ;
- logic UIRB_RD_EN,UIRB_WR_EN             ;
- logic [ADDR_LENGTH-1:0]UIRB_Addr        ;
- logic [DATA_WIDTH-1:0]UIRB_Data         ;
- logic [BE_LENGTH-1:0] UIRB_BE           ;  
+    output logic                   PHY_Resend_Req,     // signal represents the Priority Encoder is now busy to deal with the Encoder
 
- logic pl_cfg_crd                        ;  // signal that retuen a Credit for the D2D Credit System
+    input  logic                   UIRB_Done,          // signals that deal with the Configuration space to handle Register Access Requests(RAR)
+    input  logic [DATA_WIDTH-1:0]  UIRB_Resp,
+    output logic                   UIRB_RD_EN,
+    output logic                   UIRB_WR_EN,
+    output logic [ADDR_LENGTH-1:0] UIRB_Addr,
+    output logic [DATA_WIDTH-1:0]  UIRB_Data,
+    output logic [BE_LENGTH-1:0]   UIRB_BE,
 
- logic SBTX_CLK,SBTX_DATA                ;  // SB Bus
- logic Comp_Vld                          ;  // RAR Completion Messages sent by the SB_RX to the D2D
- logic [DATA_WIDTH-1:0]Completion_Message;
+    output logic                   pl_cfg_crd,         // signal that retuen a Credit for the D2D Credit System
 
- logic UIE                               ;  // signal that marks the detection of a parity error in D2D messages received on RDI
+    output logic                   SBTX_CLK,           // SB Bus
+    output logic                   SBTX_DATA,
+    output logic                   Comp_Vld,           // RAR Completion Messages sent by the SB_RX to the D2D
+    output logic [DATA_WIDTH-1:0]  Completion_Message,
 
- logic Pattern_Done                      ;  // signal that marks Finishing the SBINIT Pattern Cycle
- logic Ser_Done                          ;   // signal that indicates all messages in the FIFO are sent on the SB Bus
+    output logic                   UIE,                // signal that marks the detection of a parity error in D2D messages received on RDI
 
- logic Pattern_Done_Synch                 ;
+    output logic                   Pattern_Done,       // signal that marks Finishing the SBINIT Pattern Cycle
+    output logic                   Ser_Done,           // signal that indicates all messages in the FIFO are sent on the SB Bus
 
-
-assign LCLK                = ST_IF.lclk ;
-assign RST_n               = ST_IF.RST_n ;
-assign SB_RST_n            = ST_IF.RST_n;
-assign SBCLK               = ST_IF.sb_clk ;
-assign lp_cfg_vld          = ST_IF.lp_cfg_vld ;
-assign lp_cfg              = ST_IF.lp_cfg ;
-assign State               = ST_IF.state ;
-assign Encoder_Mess_Valid  = ST_IF.encoder_msg_vld ;
-assign Encoder_Message     = ST_IF.encoder_msg;
-assign Pattern_Detected    = ST_IF.pattern_detected;
-assign Send_Pattern        = ST_IF.send_pattern;
-assign UIRB_Done           = ST_IF.UIRB_done;
-assign UIRB_Resp           = ST_IF.UIRB_response;
-assign Progress_Stop       = ST_IF.Progress_Stop;
-assign PHY_Data_Marker     =ST_IF.PHY_Data_Marker;
-assign ST_IF.pl_cfg_crd    = pl_cfg_crd ;
-assign ST_IF.txclk_sb      = SBTX_CLK ;
-assign ST_IF.txdata_sb     = SBTX_DATA ;
-assign ST_IF.UIRB_WR_EN    = UIRB_WR_EN ;
-assign ST_IF.UIRB_RD_EN    = UIRB_RD_EN ;
-assign ST_IF.UIRB_addr     = UIRB_Addr ;
-assign ST_IF.UIRB_data     = UIRB_Data ;
-assign ST_IF.UIRB_BE       = UIRB_BE ;
-assign ST_IF.comp_msg_vld  = Comp_Vld ;
-assign ST_IF.comp_msg      = Completion_Message ;
-assign ST_IF.UIE           = UIE ;
-assign ST_IF.pattern_done  = Pattern_Done ;
-assign ST_IF.pattern_done_synch  = Pattern_Done_Synch ;
-assign ST_IF.ser_done      = Ser_Done ;
-assign ST_IF.PHY_Resend_Req = PHY_Resend_Req;
+    output logic                   Pattern_Done_Synch
+);
 
 
 //******************************Internal_Signals********************************************//

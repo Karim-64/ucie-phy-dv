@@ -1,0 +1,127 @@
+<!-- uvm_gen Multi-Agent Specification for SB_TX_Top (3 New Top-Level Boundary Agents)
+     Reused IP agents/interfaces (WR_Control_agent, PHY_agent, Decoder_SBTX_uirb_agent,
+     and passive IP bind sub-environments) are already built under verification/SB_TX/ip_level/
+     and will be integrated into sbtx_top_env / tb_top.sv / compile.f after generation. -->
+<uvm_env name="sbtx_top">
+  <parameters>
+    <parameter name="NC"         value="32"/>
+    <parameter name="FIFO_DEPTH" value="64"/>
+    <parameter name="DATA_WIDTH" value="64"/>
+  </parameters>
+
+  <!-- Dual asynchronous clock domains: LCLK faster than SBCLK (C10) -->
+  <clocks>
+    <clock name="LCLK"  period="4"/>
+    <clock name="SBCLK" period="10"/>
+  </clocks>
+
+  <reset name="RST_n" active_low="true"/>
+
+  <interfaces>
+    <!-- 1. LCLK Controller Mode & Top-Level Status Interface (ctrl_mod_agent) -->
+    <interface name="ctrl_mod">
+      <!-- Driven (LCLK single-owner reset C1 + Controller mode controls) -->
+      <signal name="RST_n"              width="1"          direction="drv" idle="1'b1"/>
+      <signal name="State"              width="3"          direction="drv" idle="3'b000"/>
+      <signal name="Send_Pattern"       width="1"          direction="drv" idle="1'b0"/>
+      <signal name="Progress_Stop"      width="1"          direction="drv" idle="1'b0"/>
+
+      <!-- Monitored (top_status_out_mon: RDI status, PE backpressure, synced pulses, post-demux comp C8) -->
+      <signal name="pl_cfg_crd"         width="1"          direction="mon"/>
+      <signal name="UIE"                width="1"          direction="mon"/>
+      <signal name="PHY_Resend_Req"     width="1"          direction="mon"/>
+      <signal name="Pattern_Done_Synch" width="1"          direction="mon"/>
+      <signal name="Ser_Done"           width="1"          direction="mon"/>
+      <signal name="Comp_Vld"           width="1"          direction="mon"/>
+      <signal name="Completion_Message" width="DATA_WIDTH" direction="mon"/>
+    </interface>
+
+    <!-- 2. SBCLK SB_RX SBINIT Handshake Interface (sbrx_sbinit_agent) -->
+    <interface name="sbrx">
+      <!-- Driven (SBCLK single-owner reset C1 + SB_RX Pattern_Detector feedback) -->
+      <signal name="SB_RST_n"           width="1"          direction="drv" idle="1'b1"/>
+      <signal name="Pattern_Detected"   width="1"          direction="drv" idle="1'b0"/>
+
+      <!-- Monitored (SBCLK SBINIT pattern cycle done strobe from TX_FSM_U0) -->
+      <signal name="Pattern_Done"       width="1"          direction="mon"/>
+    </interface>
+
+    <!-- 3. External UCIe Sideband Serial Output Interface (sb_serial_agent, PASSIVE) -->
+    <interface name="sb_serial">
+      <signal name="SBTX_CLK"           width="1"          direction="mon"/>
+      <signal name="SBTX_DATA"          width="1"          direction="mon"/>
+    </interface>
+  </interfaces>
+
+  <agents count="3">
+    <agent name="ctrl_mod"    interface="ctrl_mod"    mode="active"  clock="LCLK"  scoreboard="true" coverage="true"/>
+    <agent name="sbrx_sbinit" interface="sbrx"        mode="active"  clock="SBCLK" scoreboard="true" coverage="true"/>
+    <agent name="sb_serial"   interface="sb_serial"   mode="passive" clock="SBCLK" scoreboard="true" coverage="false"/>
+  </agents>
+
+  <dut>
+    <module_name>SB_TX_Top</module_name>
+    <instance_name>dut</instance_name>
+    <rtl_dir>../../../../rtl/sb/tx</rtl_dir>
+    <incdir>../../../../rtl/pkg</incdir>
+
+    <!-- Ordered RTL compilation list (packages -> leaf submodules -> top) -->
+    <rtl_file>../../../../rtl/pkg/Universal_pkg.sv</rtl_file>
+    <rtl_file>BIT_SYNC_SBTX.sv</rtl_file>
+    <rtl_file>fifo_mem_SBTX.sv</rtl_file>
+    <rtl_file>fifo_WR_SBTX.sv</rtl_file>
+    <rtl_file>fifo_RD_SBTX.sv</rtl_file>
+    <rtl_file>Async_FIFO_SBTX.sv</rtl_file>
+    <rtl_file>FIFO_SBTX_Memory.sv</rtl_file>
+    <rtl_file>FIFO_SBTX.sv</rtl_file>
+    <rtl_file>WR_Control_SBTX.sv</rtl_file>
+    <rtl_file>Decoder_SBTX.sv</rtl_file>
+    <rtl_file>Demux_SBTX.sv</rtl_file>
+    <rtl_file>Priority_Encoder_SBTX.sv</rtl_file>
+    <rtl_file>Credits_Handler_SBTX.sv</rtl_file>
+    <rtl_file>Level_Sync_SBTX.sv</rtl_file>
+    <rtl_file>Gray_Synchronizer_SBTX.sv</rtl_file>
+    <rtl_file>Pulse_Syncsf_SBTX.sv</rtl_file>
+    <rtl_file>Pulse_Synchfs_SBTX.sv</rtl_file>
+    <rtl_file>Timer_ms_SBTX.sv</rtl_file>
+    <rtl_file>Timer_SBTX.sv</rtl_file>
+    <rtl_file>FSM_SBTX.sv</rtl_file>
+    <rtl_file>Clk_Gate_SBTX.sv</rtl_file>
+    <rtl_file>Pattern_Generator_SBTX.sv</rtl_file>
+    <rtl_file>MUX_SBTX.sv</rtl_file>
+    <rtl_file>Serializer_SBTX.sv</rtl_file>
+    <rtl_file>SB_TX_TOP.sv</rtl_file>
+
+    <!-- Clocks -->
+    <port dut_port="LCLK"               signal="LCLK"/>
+    <port dut_port="SBCLK"              signal="SBCLK"/>
+
+    <!-- ctrl_mod (LCLK) -->
+    <port dut_port="RST_n"              agent="ctrl_mod"    signal="RST_n"/>
+    <port dut_port="State"              agent="ctrl_mod"    signal="State"/>
+    <port dut_port="Send_Pattern"       agent="ctrl_mod"    signal="Send_Pattern"/>
+    <port dut_port="Progress_Stop"      agent="ctrl_mod"    signal="Progress_Stop"/>
+    <port dut_port="pl_cfg_crd"         agent="ctrl_mod"    signal="pl_cfg_crd"/>
+    <port dut_port="UIE"                agent="ctrl_mod"    signal="UIE"/>
+    <port dut_port="PHY_Resend_Req"     agent="ctrl_mod"    signal="PHY_Resend_Req"/>
+    <port dut_port="Pattern_Done_Synch" agent="ctrl_mod"    signal="Pattern_Done_Synch"/>
+    <port dut_port="Ser_Done"           agent="ctrl_mod"    signal="Ser_Done"/>
+    <port dut_port="Comp_Vld"           agent="ctrl_mod"    signal="Comp_Vld"/>
+    <port dut_port="Completion_Message" agent="ctrl_mod"    signal="Completion_Message"/>
+
+    <!-- sbrx_sbinit (SBCLK) -->
+    <port dut_port="SB_RST_n"           agent="sbrx_sbinit" signal="SB_RST_n"/>
+    <port dut_port="Pattern_Detected"   agent="sbrx_sbinit" signal="Pattern_Detected"/>
+    <port dut_port="Pattern_Done"       agent="sbrx_sbinit" signal="Pattern_Done"/>
+
+    <!-- sb_serial (SBCLK / SBTX_CLK) -->
+    <port dut_port="SBTX_CLK"           agent="sb_serial"   signal="SBTX_CLK"/>
+    <port dut_port="SBTX_DATA"          agent="sb_serial"   signal="SBTX_DATA"/>
+  </dut>
+
+  <env>
+    <has_scoreboard>true</has_scoreboard>
+    <has_coverage>true</has_coverage>
+    <has_sva>true</has_sva>
+  </env>
+</uvm_env>
