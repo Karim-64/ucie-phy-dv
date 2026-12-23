@@ -61,20 +61,46 @@ class wr_control_negative_sequence extends uvm_sequence #(wr_control_sequence_it
       R_RST_n       == 1'b1;
       EN            == 1'b1;
       Deser_Done    == 1'b1;
-      Width_Degrade == 3'b011;
+      Width_Degrade == 3'b010;
       Width_Degrade_Update == 1'b1;
     }) `uvm_error("SEQ", "Randomization failed for illegal width degrade")
     finish_item(req);
     p_sequencer.seqr_aport.write(req);
 
-    repeat (15) begin
+    repeat (8) begin
       req = wr_control_sequence_item::type_id::create("req");
       start_item(req);
       if (!req.randomize() with {
         R_RST_n       == 1'b1;
         EN            == 1'b1;
         Deser_Done    == 1'b1;
-        Width_Degrade inside {3'b001, 3'b010, 3'b011};
+        Width_Degrade == 3'b010;
+        Width_Degrade_Update == 1'b0;
+      }) `uvm_error("SEQ", "Randomization failed for illegal width degrade")
+      finish_item(req);
+      p_sequencer.seqr_aport.write(req);
+    end
+
+    req = wr_control_sequence_item::type_id::create("req");
+    start_item(req);
+    if (!req.randomize() with {
+      R_RST_n       == 1'b1;
+      EN            == 1'b1;
+      Deser_Done    == 1'b1;
+      Width_Degrade == 3'b011;
+      Width_Degrade_Update == 1'b0;
+    }) `uvm_error("SEQ", "Randomization failed for illegal width degrade")
+    finish_item(req);
+    p_sequencer.seqr_aport.write(req);
+
+    repeat (8) begin
+      req = wr_control_sequence_item::type_id::create("req");
+      start_item(req);
+      if (!req.randomize() with {
+        R_RST_n       == 1'b1;
+        EN            == 1'b1;
+        Deser_Done    == 1'b1;
+        Width_Degrade == 3'b011;
         Width_Degrade_Update == 1'b0;
       }) `uvm_error("SEQ", "Randomization failed for illegal width degrade")
       finish_item(req);

@@ -42,11 +42,11 @@ class wr_control_sequence_item extends uvm_sequence_item;
 
   constraint pattern_dist_c {
     pattern dist {
-      ALL_ZERO   := 10,
-      ALL_ONE    := 10,
-      ALT_10     := 10,
-      ALT_01     := 10,
-      RANDOM_DATA := 60
+      ALL_ZERO   := 5,
+      ALL_ONE    := 5,
+      ALT_10     := 5,
+      ALT_01     := 5,
+      RANDOM_DATA := 80
     };
   }
 
