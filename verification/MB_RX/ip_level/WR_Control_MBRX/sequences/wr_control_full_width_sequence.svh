@@ -5,7 +5,7 @@ class wr_control_full_width_sequence extends uvm_sequence #(wr_control_sequence_
   `uvm_object_utils(wr_control_full_width_sequence)
   `uvm_declare_p_sequencer(wr_control_sequencer)
 
-  int burst_length = 50;
+  int burst_length = 52;
 
   function new(string name = "wr_control_full_width_sequence");
     super.new(name);
@@ -19,8 +19,8 @@ class wr_control_full_width_sequence extends uvm_sequence #(wr_control_sequence_
     start_item(req);
     if (!req.randomize() with {
       R_RST_n       == 1'b1;
-      EN            == 1'b1;
-      Deser_Done    == 1'b1;
+      EN            == 1'b0;
+      Deser_Done    == 1'b0;
       Width_Degrade == 3'b011;
       Width_Degrade_Update == 1'b1;
     }) `uvm_error("SEQ", "Randomization failed for Full Width item")
@@ -28,6 +28,22 @@ class wr_control_full_width_sequence extends uvm_sequence #(wr_control_sequence_
     p_sequencer.seqr_aport.write(req);
 
     repeat (burst_length) begin
+      // Optional randomized stall cycle between Frame 1 and Frame 2
+      if ($urandom_range(0, 1)) begin
+        req = wr_control_sequence_item::type_id::create("req");
+        start_item(req);
+        assert(req.randomize() with {
+          R_RST_n       == 1'b1;
+          EN            == 1;
+          Deser_Done    == 0;
+          Width_Degrade == 3'b011;
+          Width_Degrade_Update == 1'b0;
+        }) else `uvm_error("SEQ", "Randomization failed for stall cycle")
+      finish_item(req);
+      p_sequencer.seqr_aport.write(req);
+
+      end
+
       req = wr_control_sequence_item::type_id::create("req");
       start_item(req);
       if (!req.randomize() with {

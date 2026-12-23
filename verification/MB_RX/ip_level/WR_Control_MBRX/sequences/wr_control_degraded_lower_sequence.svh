@@ -5,7 +5,7 @@ class wr_control_degraded_lower_sequence extends uvm_sequence #(wr_control_seque
   `uvm_object_utils(wr_control_degraded_lower_sequence)
   `uvm_declare_p_sequencer(wr_control_sequencer)
 
-  int num_transactions = 20;
+  int num_transactions = 56;
 
   function new(string name = "wr_control_degraded_lower_sequence");
     super.new(name);
@@ -20,8 +20,8 @@ class wr_control_degraded_lower_sequence extends uvm_sequence #(wr_control_seque
     start_item(req);
     assert(req.randomize() with {
       R_RST_n       == 1'b1;
-      EN            == 1'b1;
-      Deser_Done    == 1'b1;
+      EN            == 1'b0;
+      Deser_Done    == 1'b0;
       Width_Degrade == 3'b001;
       Width_Degrade_Update == 1'b1;
     }) else `uvm_error("SEQ", "Randomization failed for Frame 1")
@@ -35,7 +35,7 @@ class wr_control_degraded_lower_sequence extends uvm_sequence #(wr_control_seque
         start_item(req);
         assert(req.randomize() with {
           R_RST_n       == 1'b1;
-          EN            == 0;
+          EN            == 1;
           Deser_Done    == 0;
           Width_Degrade == 3'b001;
           Width_Degrade_Update == 1'b0;
