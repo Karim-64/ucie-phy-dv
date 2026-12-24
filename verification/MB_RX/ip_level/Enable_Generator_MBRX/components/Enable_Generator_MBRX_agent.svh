@@ -40,7 +40,7 @@ class Enable_Generator_MBRX_agent extends uvm_agent;
     super.connect_phase(phase);
     if (cfg.is_active == UVM_ACTIVE) begin
       drv.seq_item_port.connect(seqr.seq_item_export);
-      seqr.seqr_ap.connect(mon.mon_aimp);
+      seqr.seqr_aport.connect(mon.mon_aimp);
     end
     mon.mon_aport.connect(agt_aport);
   endfunction

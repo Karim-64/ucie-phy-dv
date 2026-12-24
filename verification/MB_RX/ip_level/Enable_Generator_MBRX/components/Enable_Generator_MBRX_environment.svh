@@ -48,9 +48,7 @@ class Enable_Generator_MBRX_environment extends uvm_env;
 
     if (cfg.Enable_Generator_MBRX_has_agent) begin
       if (cfg.Enable_Generator_MBRX_has_scoreboard)
-        //agt.agt_aport.connect(sb.sb_aimp);
-        agt.agt_aport.connect(sb.sb_export);
-
+        agt.agt_aport.connect(sb.sb_aimp);
 
       if (cfg.Enable_Generator_MBRX_has_subscriber)
         agt.agt_aport.connect(sub.analysis_export);

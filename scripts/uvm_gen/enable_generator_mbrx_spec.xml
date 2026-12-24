@@ -1,0 +1,63 @@
+<uvm_env name="Enable_Generator_MBRX">
+
+  <parameters>
+    <parameter name="NUM_LANES"    value="16"/>
+    <parameter name="FRAME_LENGTH" value="8"/>
+  </parameters>
+
+  <clock name="CLK"/>
+  <reset name="RST_n" active_low="true"/>
+
+  <signals>
+    <signal name="RST_n"                width="1" direction="drv"/>
+    <signal name="LTSM_State"           width="5" direction="drv"/>
+    <signal name="Width_Degrade"        width="3" direction="drv"/>
+    <signal name="Width_Degrade_Update" width="1" direction="drv"/>
+    <signal name="Valid"                width="1" direction="drv"/>
+    <signal name="Comparison_Done"      width="1" direction="drv"/>
+    <signal name="Valid_Frame_Error"    width="1" direction="drv"/>
+    <signal name="Detec_succ"           width="1" direction="drv"/>
+    <signal name="Test_Resp"            width="1" direction="drv"/>
+
+    <signal name="Vchk_EN"              width="1" direction="mon"/>
+    <signal name="Descr_EN"             width="1" direction="mon"/>
+    <signal name="Deserializer_EN1"     width="1" direction="mon"/>
+    <signal name="Deserializer_EN2"     width="1" direction="mon"/>
+    <signal name="Data_Comparator_EN"   width="1" direction="mon"/>
+    <signal name="Valid_Detected"       width="1" direction="mon"/>
+    <signal name="Comparison_Type"      width="1" direction="mon"/>
+    <signal name="LFSR_SEL"             width="1" direction="mon"/>
+  </signals>
+
+  <dut>
+    <module_name>Enable_Generator_MBRX</module_name>
+    <instance_name>dut</instance_name>
+    <rtl_file>Universal_pkg.sv</rtl_file>
+    <rtl_file>Enable_Generator_MBRX.sv</rtl_file>
+    <port dut_port="CLK"                  signal="CLK"/>
+    <port dut_port="RST_n"                signal="RST_n"/>
+    <port dut_port="LTSM_State"           signal="LTSM_State"/>
+    <port dut_port="Width_Degrade"        signal="Width_Degrade"/>
+    <port dut_port="Width_Degrade_Update" signal="Width_Degrade_Update"/>
+    <port dut_port="Valid"                signal="Valid"/>
+    <port dut_port="Comparison_Done"      signal="Comparison_Done"/>
+    <port dut_port="Valid_Frame_Error"    signal="Valid_Frame_Error"/>
+    <port dut_port="Detec_succ"           signal="Detec_succ"/>
+    <port dut_port="Test_Resp"            signal="Test_Resp"/>
+    <port dut_port="Vchk_EN"              signal="Vchk_EN"/>
+    <port dut_port="Descr_EN"             signal="Descr_EN"/>
+    <port dut_port="Deserializer_EN1"     signal="Deserializer_EN1"/>
+    <port dut_port="Deserializer_EN2"     signal="Deserializer_EN2"/>
+    <port dut_port="Data_Comparator_EN"   signal="Data_Comparator_EN"/>
+    <port dut_port="Valid_Detected"       signal="Valid_Detected"/>
+    <port dut_port="Comparison_Type"      signal="Comparison_Type"/>
+    <port dut_port="LFSR_SEL"             signal="LFSR_SEL"/>
+  </dut>
+
+  <env>
+    <has_scoreboard>true</has_scoreboard>
+    <has_subscriber>true</has_subscriber>
+    <has_sva>true</has_sva>
+  </env>
+
+</uvm_env>

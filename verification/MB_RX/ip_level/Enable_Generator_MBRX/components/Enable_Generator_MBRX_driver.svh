@@ -32,14 +32,15 @@ class Enable_Generator_MBRX_driver extends uvm_driver #(Enable_Generator_MBRX_se
       seq_item_port.get_next_item(seq_item);
 
       @(cfg.Enable_Generator_MBRX_vif.drv_cb);
-      cfg.Enable_Generator_MBRX_vif.drv_cb.RST_n            <= seq_item.RST_n;
-      cfg.Enable_Generator_MBRX_vif.drv_cb.LTSM_State       <= seq_item.LTSM_State;
-      cfg.Enable_Generator_MBRX_vif.drv_cb.Width_Degrade    <= seq_item.Width_Degrade;
-      cfg.Enable_Generator_MBRX_vif.drv_cb.Valid            <= seq_item.Valid;
-      cfg.Enable_Generator_MBRX_vif.drv_cb.Comparison_Done  <= seq_item.Comparison_Done;
-      cfg.Enable_Generator_MBRX_vif.drv_cb.Valid_Frame_Error<= seq_item.Valid_Frame_Error;
-      cfg.Enable_Generator_MBRX_vif.drv_cb.Detec_succ       <= seq_item.Detec_succ;
-      cfg.Enable_Generator_MBRX_vif.drv_cb.Test_Resp        <= seq_item.Test_Resp;
+      cfg.Enable_Generator_MBRX_vif.drv_cb.RST_n <= seq_item.RST_n;
+      cfg.Enable_Generator_MBRX_vif.drv_cb.LTSM_State <= seq_item.LTSM_State;
+      cfg.Enable_Generator_MBRX_vif.drv_cb.Width_Degrade <= seq_item.Width_Degrade;
+      cfg.Enable_Generator_MBRX_vif.drv_cb.Width_Degrade_Update <= seq_item.Width_Degrade_Update;
+      cfg.Enable_Generator_MBRX_vif.drv_cb.Valid <= seq_item.Valid;
+      cfg.Enable_Generator_MBRX_vif.drv_cb.Comparison_Done <= seq_item.Comparison_Done;
+      cfg.Enable_Generator_MBRX_vif.drv_cb.Valid_Frame_Error <= seq_item.Valid_Frame_Error;
+      cfg.Enable_Generator_MBRX_vif.drv_cb.Detec_succ <= seq_item.Detec_succ;
+      cfg.Enable_Generator_MBRX_vif.drv_cb.Test_Resp <= seq_item.Test_Resp;
       seq_item_port.item_done();
     end
   endtask

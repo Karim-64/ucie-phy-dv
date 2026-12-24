@@ -1,0 +1,220 @@
+==============================================================================
+>>> 1. DUT CODE COVERAGE SUMMARY (Enable_Generator_MBRX)
+==============================================================================
+Coverage Report Summary Data by DU
+
+=================================================================================
+=== Design Unit: work.Enable_Generator_MBRX
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        33        33         0   100.00%
+    Conditions                       3         3         0   100.00%
+    Expressions                     46        46         0   100.00%
+    Statements                      49        49         0   100.00%
+    Toggles                        122       122         0   100.00%
+
+
+Total Coverage By Design Unit (filtered view): 100.00%
+
+
+==============================================================================
+>>> 2. FUNCTIONAL COVERAGE (COVERGROUPS) SUMMARY
+==============================================================================
+Coverage Report Totals BY INSTANCES: Number of Instances 9
+
+    Enabled Coverage              Bins      Hits    Misses    Weight  Coverage
+    ----------------              ----      ----    ------    ------  --------
+    Covergroups                      1        na        na         1   100.00%
+        Coverpoints/Crosses         40        na        na         1        na
+            Covergroup Bins        226       226         0         1   100.00%
+Total coverage (filtered view): 100.00%
+
+
+==============================================================================
+>>> 3. SVA ASSERTIONS & COVER DIRECTIVES
+==============================================================================
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_top/dut/u_Enable_Generator_MBRX_sva
+=== Design Unit: work.Enable_Generator_MBRX_sva
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      14        14         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_no_x_outputs
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(103)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_async_reset_all_zero
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(111)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_ltsm_reset_all_zero
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(118)
+                                                        0         12
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_valid_detected_exact
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(129)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_static_comp_type
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(137)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_static_lfsr_sel
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(145)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_vchk_state_exclusivity
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(157)
+                                                        0         21
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_deser_active_only
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(164)
+                                                        0         16
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_data_comp_states_only
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(172)
+                                                        0         20
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_descr_coupling
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(179)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_bringup_term_0cycle
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(192)
+                                                        0         16
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_active_gapped_term_0cycle
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(200)
+                                                        0         15
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_active_b2b_no_bubble
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(209)
+                                                        0          9
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_state_change_no_stale
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(217)
+                                                        0         22
+
+Directive Coverage:
+    Directives                      10        10         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_async_reset 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(224)
+                                                                               891 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_valid_train_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(225)
+                                                                              3840 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_per_lane_id_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(226)
+                                                                              4949 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_data_lfsr_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(227)
+                                                                              6954 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_active_x16_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(228)
+                                                                              3127 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_active_low8_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(229)
+                                                                              1797 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_active_high8_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(230)
+                                                                              2066 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_active_b2b 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(231)
+                                                                               139 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_cycle0_active 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(232)
+                                                                               203 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_state_change_drop 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(233)
+                                                                              22816 Covered   
+
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_async_reset 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(224)
+                                                                               891 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_valid_train_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(225)
+                                                                              3840 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_per_lane_id_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(226)
+                                                                              4949 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_data_lfsr_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(227)
+                                                                              6954 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_active_x16_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(228)
+                                                                              3127 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_active_low8_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(229)
+                                                                              1797 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_active_high8_en 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(230)
+                                                                              2066 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_active_b2b 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(231)
+                                                                               139 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_cycle0_active 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(232)
+                                                                               203 Covered   
+/tb_top/dut/u_Enable_Generator_MBRX_sva/c_state_change_drop 
+                                         Enable_Generator_MBRX_sva Verilog  SVA  D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(233)
+                                                                              22816 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 10
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_no_x_outputs
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(103)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_async_reset_all_zero
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(111)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_ltsm_reset_all_zero
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(118)
+                                                        0         12
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_valid_detected_exact
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(129)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_static_comp_type
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(137)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_static_lfsr_sel
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(145)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_vchk_state_exclusivity
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(157)
+                                                        0         21
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_deser_active_only
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(164)
+                                                        0         16
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_data_comp_states_only
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(172)
+                                                        0         20
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_descr_coupling
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(179)
+                                                        0         22
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_bringup_term_0cycle
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(192)
+                                                        0         16
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_active_gapped_term_0cycle
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(200)
+                                                        0         15
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_active_b2b_no_bubble
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(209)
+                                                        0          9
+/tb_top/dut/u_Enable_Generator_MBRX_sva/a_state_change_no_stale
+                     D:/GP/UCIe-phy-ver/ucie-phy-dv/verification/MB_RX/ip_level/Enable_Generator_MBRX/sim/../sva/Enable_Generator_MBRX_sva.sv(217)
+                                                        0         22
+
+Total Coverage By Instance (filtered view): 100.00%
+

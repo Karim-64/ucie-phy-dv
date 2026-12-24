@@ -2,12 +2,10 @@ interface Enable_Generator_MBRX_if #(
   parameter NUM_LANES = 16,
   parameter FRAME_LENGTH = 8
 ) (input logic CLK);
-
-import Universal_pkg::*;
-
   wire logic RST_n;
-  LTSM_states LTSM_State;
-  wire logic [WIDTH_DEGRADE_LENGTH-1:0] Width_Degrade;
+  wire logic [4:0] LTSM_State;
+  wire logic [2:0] Width_Degrade;
+  wire logic Width_Degrade_Update;
   wire logic Valid;
   wire logic Comparison_Done;
   wire logic Valid_Frame_Error;
@@ -28,6 +26,7 @@ import Universal_pkg::*;
     output RST_n;
     output LTSM_State;
     output Width_Degrade;
+    output Width_Degrade_Update;
     output Valid;
     output Comparison_Done;
     output Valid_Frame_Error;
@@ -36,14 +35,6 @@ import Universal_pkg::*;
   endclocking
 
   clocking mon_cb @(posedge CLK);
-    input RST_n;
-    input LTSM_State;
-    input Width_Degrade;
-    input Valid;
-    input Comparison_Done;
-    input Valid_Frame_Error;
-    input Detec_succ;
-    input Test_Resp;
     // signals sampled by the monitor
     input Vchk_EN;
     input Descr_EN;

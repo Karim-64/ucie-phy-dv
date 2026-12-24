@@ -1,0 +1,113 @@
+{
+  "top_module": "tb_top",
+  "dut_module": "Enable_Generator_MBRX",
+  "compile_file": "compile.f",
+  "default_timeout_sec": 300,
+  "vlog_opts": [],
+  "_comment_visualizer_vopt_opts": [
+    "-debug",
+    "+designfile=design.bin"
+  ],
+  "vopt_opts": [],
+  "_comment_visualizer_vsim_opts": [
+    "-onfinish",
+    "stop",
+    "-qwavedb=+signal+wavefile=waveform.qdb"
+  ],
+  "vsim_opts": [
+    "-onfinish",
+    "stop"
+  ],
+  "tests": [
+    {
+      "name": "eg_async_reset_test",
+      "seeds": [101],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_protocol_reset_test",
+      "seeds": [201],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_all_states_sweep_test",
+      "seeds": [301],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_unarmed_valid_test",
+      "seeds": [401],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_premature_state_change_test",
+      "seeds": [501],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_active_b2b_test",
+      "seeds": [601],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_cycle0_active_entry_test",
+      "seeds": [701],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_cross_state_arm_leak_test",
+      "seeds": [801],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_vchk_isolation_test",
+      "seeds": [901],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_mid_window_abort_test",
+      "seeds": [1001],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_state_chg_test_resp_test",
+      "seeds": [1101],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_width_degrade_matrix_test",
+      "seeds": [1201],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_cross_domain_term_test",
+      "seeds": [1301],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_same_cycle_tr_valid_test",
+      "seeds": [1401],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_bringup_term_valid_test",
+      "seeds": [1501],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_valid_framing_robust_test",
+      "seeds": [1601],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_full_ucie_lifecycle_test",
+      "seeds": [1701],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    },
+    {
+      "name": "eg_random_stress_test",
+      "seeds": [1801, 1802, 1803, 1804, 1805],
+      "plusargs": ["+UVM_VERBOSITY=UVM_LOW"]
+    }
+  ]
+}
