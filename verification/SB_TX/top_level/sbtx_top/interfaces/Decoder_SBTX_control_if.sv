@@ -1,15 +1,14 @@
 interface Decoder_SBTX_control_if #(
   parameter NC = 32
 ) (
-  input wire logic clk
+  input wire logic       clk,
+  inout wire logic       rst_n,
+  inout wire logic [2:0] state,
+  inout wire logic       progress_stop
 );
   // Localparams (not overridable; declared only here -- the package sees their values inlined)
   localparam BE_LENGTH = 8;
   localparam ADDR_LENGTH = 24;
-
-  wire logic rst_n;
-  wire logic [2:0] state;
-  wire logic progress_stop;
 
   clocking drv_cb @(posedge clk);
     // signals driven by the driver

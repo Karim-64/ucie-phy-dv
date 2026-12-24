@@ -4,7 +4,7 @@
 class sbtx_top_vseqr extends uvm_sequencer;
   `uvm_component_utils(sbtx_top_vseqr)
 
-  sbtx_top_ctrl_mod_sequencer ctrl_mod_seqr;
+  sbtx_top_ctrl_sequencer ctrl_seqr;
   sbtx_top_sbrx_sbinit_sequencer sbrx_sbinit_seqr;
 
   function new(string name = "sbtx_top_vseqr", uvm_component parent = null);

@@ -1,20 +1,22 @@
 interface wr_control_sbtx_if #(
   parameter NC = 32
-) (input logic CLK);
-  wire logic RST_n;
-  wire logic lp_cfg_vld;
-  wire logic [NC-1:0] lp_cfg;
+) (
+  input wire logic                CLK,
+  inout wire logic                RST_n,
+  inout wire logic                lp_cfg_vld,
+  inout wire logic [NC-1:0]       lp_cfg,
 
-  wire logic [2*NC-1:0] Interface_Message;
-  wire logic Data_Marker;
-  wire logic Reg_Acc_Marker;
-  wire logic Reg_Acc_Data_Marker;
-  wire logic Comp_Marker;
-  wire logic Req_Resp_Marker;
-  wire logic Error_Handler;
-  wire logic FIFO_WR;
-  wire logic UIE;
-
+  input wire logic [2*NC-1:0]     Interface_Message,
+  input wire logic                Data_Marker,
+  input wire logic                Reg_Acc_Marker,
+  input wire logic                Reg_Acc_Data_Marker,
+  input wire logic                Comp_Marker,
+  input wire logic                Req_Resp_Marker,
+  input wire logic                Error_Handler,
+  input wire logic                FIFO_WR,
+  input wire logic                UIE
+);
+  // Reference (expected) values; internal nets, not bound to the RTL
   wire logic [2*NC-1:0] Interface_Message_exp;
   wire logic Data_Marker_exp;
   wire logic Reg_Acc_Marker_exp;
@@ -24,7 +26,6 @@ interface wr_control_sbtx_if #(
   wire logic Error_Handler_exp;
   wire logic FIFO_WR_exp;
   wire logic UIE_exp;
-
   clocking drv_cb @(posedge CLK);
     // signals driven by the driver
     output RST_n;

@@ -12,6 +12,7 @@ class wr_control_sbtx_environment extends uvm_env;
   wr_control_sbtx_agt_cfg_obj agt_cfg;
 
   uvm_analysis_port#(wr_control_sbtx_sequence_item) wr_control_sbtx_env_aport;
+  uvm_analysis_port#(wr_control_sbtx_sequence_item) wr_control_sbtx_pkt_aport;
 
   function new(string name = "wr_control_sbtx_environment", uvm_component parent = null);
     super.new(name, parent);
@@ -21,6 +22,7 @@ class wr_control_sbtx_environment extends uvm_env;
     super.build_phase(phase);
 
     wr_control_sbtx_env_aport = new("wr_control_sbtx_env_aport", this);
+    wr_control_sbtx_pkt_aport = new("wr_control_sbtx_pkt_aport", this);
 
     if (!uvm_config_db#(wr_control_sbtx_env_cfg_obj)::get(this, "", "cfg", cfg))
       `uvm_fatal("WR_CONTROL_SBTX_ENV", "wr_control_sbtx_env_cfg_obj not found in config_db for wr_control_sbtx_environment")
@@ -54,6 +56,7 @@ class wr_control_sbtx_environment extends uvm_env;
         agt.agt_aport.connect(sub.analysis_export);
 
       agt.agt_aport.connect(wr_control_sbtx_env_aport);
+      agt.agt_pkt_aport.connect(wr_control_sbtx_pkt_aport);
     end
   endfunction
 endclass

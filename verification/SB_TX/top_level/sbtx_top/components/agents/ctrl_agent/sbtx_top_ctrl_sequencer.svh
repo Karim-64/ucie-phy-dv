@@ -1,16 +1,16 @@
-`ifndef SBTX_TOP_CTRL_MOD_SEQUENCER_SVH
-`define SBTX_TOP_CTRL_MOD_SEQUENCER_SVH
+`ifndef SBTX_TOP_CTRL_SEQUENCER_SVH
+`define SBTX_TOP_CTRL_SEQUENCER_SVH
 
-class sbtx_top_ctrl_mod_sequencer extends uvm_sequencer #(sbtx_top_ctrl_mod_sequence_item);
-  `uvm_component_utils(sbtx_top_ctrl_mod_sequencer)
+class sbtx_top_ctrl_sequencer extends uvm_sequencer #(sbtx_top_ctrl_sequence_item);
+  `uvm_component_utils(sbtx_top_ctrl_sequencer)
 
   // seqr_aport  : sequences publish the item they are driving to the monitor (mon_aimp)
   // seqr_aexport: monitor feedback (sampled responses) for reactive sequences
-  uvm_analysis_port#(sbtx_top_ctrl_mod_sequence_item) seqr_aport;
-  uvm_analysis_export#(sbtx_top_ctrl_mod_sequence_item) seqr_aexport;
-  uvm_tlm_analysis_fifo#(sbtx_top_ctrl_mod_sequence_item) seqr_fifo;
+  uvm_analysis_port#(sbtx_top_ctrl_sequence_item) seqr_aport;
+  uvm_analysis_export#(sbtx_top_ctrl_sequence_item) seqr_aexport;
+  uvm_tlm_analysis_fifo#(sbtx_top_ctrl_sequence_item) seqr_fifo;
 
-  function new(string name = "sbtx_top_ctrl_mod_sequencer", uvm_component parent = null);
+  function new(string name = "sbtx_top_ctrl_sequencer", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
@@ -27,4 +27,4 @@ class sbtx_top_ctrl_mod_sequencer extends uvm_sequencer #(sbtx_top_ctrl_mod_sequ
   endfunction
 endclass
 
-`endif // SBTX_TOP_CTRL_MOD_SEQUENCER_SVH
+`endif // SBTX_TOP_CTRL_SEQUENCER_SVH

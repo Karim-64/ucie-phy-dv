@@ -19,6 +19,7 @@ class wr_control_sbtx_base_sequence extends uvm_sequence #(wr_control_sbtx_seque
     cycle_req.lp_cfg     = cfg_data;
     finish_item(cycle_req);
     p_sequencer.seqr_aport.write(cycle_req);
+    p_sequencer.assemble_packet(cycle_req);
   endtask
 
   // Assert active-low reset for reset_cycles clocks

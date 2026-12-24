@@ -1,15 +1,14 @@
 interface pe_sbtx_in_if #(
   parameter DATA_WIDTH = 64
 ) (
-  input wire logic clk
+  input wire logic                  clk,
+  inout wire logic                  rst_n,
+  inout wire logic                  en,
+  inout wire logic                  data_marker,
+  inout wire logic                  comp_marker,
+  inout wire logic [DATA_WIDTH-1:0] data,
+  inout wire logic                  resend_req
 );
-  wire logic                  rst_n;
-  wire logic                  en;
-  wire logic                  data_marker;
-  wire logic                  comp_marker;
-  wire logic [DATA_WIDTH-1:0] data;
-  wire logic                  resend_req;
-
   clocking drv_cb @(posedge clk);
     output rst_n; 
     output en;

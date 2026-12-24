@@ -11,6 +11,7 @@ class wr_control_sbtx_agent extends uvm_agent;
   wr_control_sbtx_agt_cfg_obj cfg;
   wr_control_sbtx_drv_mon_cfg_obj drv_mon_cfg;
   uvm_analysis_port#(wr_control_sbtx_sequence_item) agt_aport;
+  uvm_analysis_port#(wr_control_sbtx_sequence_item) agt_pkt_aport;
 
   function new(string name = "wr_control_sbtx_agent", uvm_component parent = null);
     super.new(name, parent);
@@ -34,6 +35,7 @@ class wr_control_sbtx_agent extends uvm_agent;
 
     mon = wr_control_sbtx_monitor::type_id::create("mon", this);
     agt_aport = new("agt_aport", this);
+    agt_pkt_aport = new("agt_pkt_aport", this);
   endfunction
 
   function void connect_phase(uvm_phase phase);
@@ -41,6 +43,7 @@ class wr_control_sbtx_agent extends uvm_agent;
     if (cfg.is_active == UVM_ACTIVE) begin
       drv.seq_item_port.connect(seqr.seq_item_export);
       seqr.seqr_aport.connect(mon.mon_aimp);
+      seqr.seqr_pkt_aport.connect(agt_pkt_aport);
     end
     mon.mon_aport.connect(agt_aport);
   endfunction

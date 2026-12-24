@@ -1,24 +1,26 @@
 interface FIFO_SBTX_if #(
   parameter FIFO_WIDTH = 64,
   parameter FIFO_DEPTH = 64
-) (input logic clk);
-  wire logic rst_n;
-  wire logic wr_en;
-  wire logic rd_en;
-  wire logic [FIFO_WIDTH-1:0] data_in;
-  wire logic data_marker;
-  wire logic reg_acc_marker;
-  wire logic reg_acc_data_marker;
-  wire logic comp_marker;
-  wire logic req_resp_marker;
+) (
+  input wire logic                  clk,
+  inout wire logic                  rst_n,
+  inout wire logic                  wr_en,
+  inout wire logic                  rd_en,
+  inout wire logic [FIFO_WIDTH-1:0] data_in,
+  inout wire logic                  data_marker,
+  inout wire logic                  reg_acc_marker,
+  inout wire logic                  reg_acc_data_marker,
+  inout wire logic                  comp_marker,
+  inout wire logic                  req_resp_marker,
 
-  wire logic [FIFO_WIDTH-1:0] data_out;
-  wire logic data_marker_out;
-  wire logic reg_acc_marker_out;
-  wire logic reg_acc_data_marker_out;
-  wire logic comp_marker_out;
-  wire logic empty;
-  wire logic rd_ack;
+  input wire logic [FIFO_WIDTH-1:0] data_out,
+  input wire logic                  data_marker_out,
+  input wire logic                  reg_acc_marker_out,
+  input wire logic                  reg_acc_data_marker_out,
+  input wire logic                  comp_marker_out,
+  input wire logic                  empty,
+  input wire logic                  rd_ack
+);
 
   clocking drv_cb @(posedge clk);
     // signals driven by the driver

@@ -1,20 +1,19 @@
 interface Decoder_SBTX_fifo_if #(
   parameter NC = 32
 ) (
-  input wire logic clk
+  input wire logic            clk,
+  input wire logic            rd_en,
+  inout wire logic            empty_flag,
+  inout wire logic [2*NC-1:0] interface_message,
+  inout wire logic            data_marker_out,
+  inout wire logic            reg_acc_marker_out,
+  inout wire logic            reg_acc_data_marker_out,
+  inout wire logic            comp_marker_out,
+  inout wire logic            rd_ack
 );
   // Localparams (not overridable; declared only here -- the package sees their values inlined)
   localparam BE_LENGTH = 8;
   localparam ADDR_LENGTH = 24;
-
-  wire logic rd_en;
-  wire logic empty_flag;
-  wire logic [2*NC-1:0] interface_message;
-  wire logic data_marker_out;
-  wire logic reg_acc_marker_out;
-  wire logic reg_acc_data_marker_out;
-  wire logic comp_marker_out;
-  wire logic rd_ack;
 
   clocking drv_cb @(posedge clk);
     // signals driven by the driver

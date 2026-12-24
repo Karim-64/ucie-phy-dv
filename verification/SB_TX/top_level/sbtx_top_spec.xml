@@ -18,8 +18,8 @@
   <reset name="RST_n" active_low="true"/>
 
   <interfaces>
-    <!-- 1. LCLK Controller Mode & Top-Level Status Interface (ctrl_mod_agent) -->
-    <interface name="ctrl_mod">
+    <!-- 1. LCLK Controller Mode & Top-Level Status Interface (ctrl_agent) -->
+    <interface name="ctrl">
       <!-- Driven (LCLK single-owner reset C1 + Controller mode controls) -->
       <signal name="RST_n"              width="1"          direction="drv" idle="1'b1"/>
       <signal name="State"              width="3"          direction="drv" idle="3'b000"/>
@@ -54,7 +54,7 @@
   </interfaces>
 
   <agents count="3">
-    <agent name="ctrl_mod"    interface="ctrl_mod"    mode="active"  clock="LCLK"  scoreboard="true" coverage="true"/>
+    <agent name="ctrl"    interface="ctrl"    mode="active"  clock="LCLK"  scoreboard="true" coverage="true"/>
     <agent name="sbrx_sbinit" interface="sbrx"        mode="active"  clock="SBCLK" scoreboard="true" coverage="true"/>
     <agent name="sb_serial"   interface="sb_serial"   mode="passive" clock="SBCLK" scoreboard="true" coverage="false"/>
   </agents>
@@ -96,18 +96,18 @@
     <port dut_port="LCLK"               signal="LCLK"/>
     <port dut_port="SBCLK"              signal="SBCLK"/>
 
-    <!-- ctrl_mod (LCLK) -->
-    <port dut_port="RST_n"              agent="ctrl_mod"    signal="RST_n"/>
-    <port dut_port="State"              agent="ctrl_mod"    signal="State"/>
-    <port dut_port="Send_Pattern"       agent="ctrl_mod"    signal="Send_Pattern"/>
-    <port dut_port="Progress_Stop"      agent="ctrl_mod"    signal="Progress_Stop"/>
-    <port dut_port="pl_cfg_crd"         agent="ctrl_mod"    signal="pl_cfg_crd"/>
-    <port dut_port="UIE"                agent="ctrl_mod"    signal="UIE"/>
-    <port dut_port="PHY_Resend_Req"     agent="ctrl_mod"    signal="PHY_Resend_Req"/>
-    <port dut_port="Pattern_Done_Synch" agent="ctrl_mod"    signal="Pattern_Done_Synch"/>
-    <port dut_port="Ser_Done"           agent="ctrl_mod"    signal="Ser_Done"/>
-    <port dut_port="Comp_Vld"           agent="ctrl_mod"    signal="Comp_Vld"/>
-    <port dut_port="Completion_Message" agent="ctrl_mod"    signal="Completion_Message"/>
+    <!-- ctrl (LCLK) -->
+    <port dut_port="RST_n"              agent="ctrl"    signal="RST_n"/>
+    <port dut_port="State"              agent="ctrl"    signal="State"/>
+    <port dut_port="Send_Pattern"       agent="ctrl"    signal="Send_Pattern"/>
+    <port dut_port="Progress_Stop"      agent="ctrl"    signal="Progress_Stop"/>
+    <port dut_port="pl_cfg_crd"         agent="ctrl"    signal="pl_cfg_crd"/>
+    <port dut_port="UIE"                agent="ctrl"    signal="UIE"/>
+    <port dut_port="PHY_Resend_Req"     agent="ctrl"    signal="PHY_Resend_Req"/>
+    <port dut_port="Pattern_Done_Synch" agent="ctrl"    signal="Pattern_Done_Synch"/>
+    <port dut_port="Ser_Done"           agent="ctrl"    signal="Ser_Done"/>
+    <port dut_port="Comp_Vld"           agent="ctrl"    signal="Comp_Vld"/>
+    <port dut_port="Completion_Message" agent="ctrl"    signal="Completion_Message"/>
 
     <!-- sbrx_sbinit (SBCLK) -->
     <port dut_port="SB_RST_n"           agent="sbrx_sbinit" signal="SB_RST_n"/>

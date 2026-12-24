@@ -12,6 +12,7 @@ class FIFO_SBTX_environment extends uvm_env;
   FIFO_SBTX_agt_cfg_obj agt_cfg;
 
   uvm_analysis_port#(FIFO_SBTX_sequence_item) FIFO_SBTX_env_aport;
+  uvm_analysis_port#(FIFO_SBTX_sequence_item) FIFO_WR_Control_SBTX_aport;
 
   function new(string name = "FIFO_SBTX_environment", uvm_component parent = null);
     super.new(name, parent);
@@ -21,7 +22,7 @@ class FIFO_SBTX_environment extends uvm_env;
     super.build_phase(phase);
 
     FIFO_SBTX_env_aport = new("FIFO_SBTX_env_aport", this);
-
+    FIFO_WR_Control_SBTX_aport = new("FIFO_WR_Control_SBTX_aport", this);
     if (!uvm_config_db#(FIFO_SBTX_env_cfg_obj)::get(this, "", "cfg", cfg))
       `uvm_fatal("FIFO_SBTX_ENV", "FIFO_SBTX_env_cfg_obj not found in config_db for FIFO_SBTX_environment")
 

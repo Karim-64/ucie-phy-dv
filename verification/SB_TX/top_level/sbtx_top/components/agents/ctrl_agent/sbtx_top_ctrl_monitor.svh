@@ -1,23 +1,23 @@
-`ifndef SBTX_TOP_CTRL_MOD_MONITOR_SVH
-`define SBTX_TOP_CTRL_MOD_MONITOR_SVH
+`ifndef SBTX_TOP_CTRL_MONITOR_SVH
+`define SBTX_TOP_CTRL_MONITOR_SVH
 
-class sbtx_top_ctrl_mod_monitor extends uvm_monitor;
-  `uvm_component_utils(sbtx_top_ctrl_mod_monitor)
+class sbtx_top_ctrl_monitor extends uvm_monitor;
+  `uvm_component_utils(sbtx_top_ctrl_monitor)
 
-  sbtx_top_ctrl_mod_sequence_item seq_item;
-  sbtx_top_ctrl_mod_sequence_item seqr_item;
-  sbtx_top_ctrl_mod_drv_mon_cfg_obj cfg;
-  uvm_analysis_imp#(sbtx_top_ctrl_mod_sequence_item, sbtx_top_ctrl_mod_monitor) mon_aimp;
-  uvm_analysis_port#(sbtx_top_ctrl_mod_sequence_item) mon_aport;
+  sbtx_top_ctrl_sequence_item seq_item;
+  sbtx_top_ctrl_sequence_item seqr_item;
+  sbtx_top_ctrl_drv_mon_cfg_obj cfg;
+  uvm_analysis_imp#(sbtx_top_ctrl_sequence_item, sbtx_top_ctrl_monitor) mon_aimp;
+  uvm_analysis_port#(sbtx_top_ctrl_sequence_item) mon_aport;
 
-  function new(string name = "sbtx_top_ctrl_mod_monitor", uvm_component parent = null);
+  function new(string name = "sbtx_top_ctrl_monitor", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-    if (!uvm_config_db#(sbtx_top_ctrl_mod_drv_mon_cfg_obj)::get(this, "", "cfg", cfg))
-      `uvm_fatal("SBTX_TOP_CTRL_MOD_MON", "sbtx_top_ctrl_mod_drv_mon_cfg_obj not found in config_db for sbtx_top_ctrl_mod_monitor")
+    if (!uvm_config_db#(sbtx_top_ctrl_drv_mon_cfg_obj)::get(this, "", "cfg", cfg))
+      `uvm_fatal("SBTX_TOP_CTRL_MON", "sbtx_top_ctrl_drv_mon_cfg_obj not found in config_db for sbtx_top_ctrl_monitor")
     mon_aport = new("mon_aport", this);
     mon_aimp = new("mon_aimp", this);
   endfunction
@@ -27,8 +27,8 @@ class sbtx_top_ctrl_mod_monitor extends uvm_monitor;
   endfunction
 
   // Called by the sequences (through seqr_aport) with the item currently being driven
-  function void write(sbtx_top_ctrl_mod_sequence_item t);
-    seqr_item = sbtx_top_ctrl_mod_sequence_item::type_id::create("seqr_item");
+  function void write(sbtx_top_ctrl_sequence_item t);
+    seqr_item = sbtx_top_ctrl_sequence_item::type_id::create("seqr_item");
     seqr_item.RST_n = t.RST_n;
     seqr_item.State = t.State;
     seqr_item.Send_Pattern = t.Send_Pattern;
@@ -38,7 +38,7 @@ class sbtx_top_ctrl_mod_monitor extends uvm_monitor;
   task run_phase(uvm_phase phase);
     super.run_phase(phase);
     forever begin
-      seq_item = sbtx_top_ctrl_mod_sequence_item::type_id::create("seq_item");
+      seq_item = sbtx_top_ctrl_sequence_item::type_id::create("seq_item");
       @(cfg.sbtx_top_vif.mon_cb);
       if (seqr_item) begin
         seq_item.RST_n <= seqr_item.RST_n;
@@ -65,4 +65,4 @@ class sbtx_top_ctrl_mod_monitor extends uvm_monitor;
   endtask
 endclass
 
-`endif // SBTX_TOP_CTRL_MOD_MONITOR_SVH
+`endif // SBTX_TOP_CTRL_MONITOR_SVH

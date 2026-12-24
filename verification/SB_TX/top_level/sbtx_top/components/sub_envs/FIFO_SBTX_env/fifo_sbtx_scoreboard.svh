@@ -4,7 +4,10 @@
 class FIFO_SBTX_scoreboard extends uvm_scoreboard;
   `uvm_component_utils(FIFO_SBTX_scoreboard)
   uvm_analysis_export#(FIFO_SBTX_sequence_item) sb_aexp;
+  uvm_analysis_export#(FIFO_SBTX_sequence_item) sb_wr_control_aexport;
+
   uvm_tlm_analysis_fifo#(FIFO_SBTX_sequence_item) sb_fifo;
+  uvm_tlm_analysis_fifo#(FIFO_SBTX_sequence_item) sb_wr_control_fifo;
 
   FIFO_SBTX_sequence_item prev_item, item;
   int pass_count = 0;
@@ -35,13 +38,16 @@ class FIFO_SBTX_scoreboard extends uvm_scoreboard;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     sb_aexp = new("sb_aexp", this);
+    sb_wr_control_aexport = new("sb_wr_control_aexport", this);
     sb_fifo = new("sb_fifo", this);
+    sb_wr_control_fifo = new("sb_wr_control_fifo", this);
     prev_item = null;
   endfunction
 
   function void connect_phase(uvm_phase phase);
     super.connect_phase(phase);
     sb_aexp.connect(sb_fifo.analysis_export);
+    sb_wr_control_aexport.connect(sb_wr_control_fifo.analysis_export);
   endfunction
 
   task run_phase(uvm_phase phase);

@@ -1,4 +1,4 @@
-interface sbtx_top_ctrl_mod_if #(
+interface sbtx_top_ctrl_if #(
   parameter NC = 32,
   parameter FIFO_DEPTH = 64,
   parameter DATA_WIDTH = 64
@@ -39,4 +39,4 @@ interface sbtx_top_ctrl_mod_if #(
     input  Comp_Vld;
     input  Completion_Message;
   endclocking
-endinterface : sbtx_top_ctrl_mod_if
+endinterface : sbtx_top_ctrl_if

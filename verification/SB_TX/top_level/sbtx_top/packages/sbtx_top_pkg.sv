@@ -3,7 +3,7 @@ package sbtx_top_pkg;
   import uvm_pkg::*;
   `include "uvm_macros.svh"
   // TODO: Reconcile and compile ONE canonical packets_pkg.sv (differs across wr_control/fifo/decoder)
-  // import packets_pkg::*;
+  import packets_pkg::*;
   import Universal_pkg::Remote_Terminated_Request;
   import Universal_pkg::Comp_Status;
   import Universal_pkg::SC;
@@ -12,7 +12,7 @@ package sbtx_top_pkg;
   import Universal_pkg::DST_ID;
 
   // Shared design parameters
-  parameter NC         = 32;
+  parameter NC         = 32; // bit width of RDI
   parameter FIFO_WIDTH = 64;
   parameter FIFO_DEPTH = 64;
   parameter DATA_WIDTH = 64;
@@ -40,58 +40,58 @@ package sbtx_top_pkg;
   // Configuration Objects (cfg_obj/) — bottom-up: drv_mon -> agt -> env
   // ---------------------------------------------------------------------------
   // Top-level new agents
-  `include "cfg_obj/sbtx_top_ctrl_mod_drv_mon_cfg_obj.svh"
+  `include "cfg_obj/sbtx_top_ctrl_drv_mon_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_sbrx_sbinit_drv_mon_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_sb_serial_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/sbtx_top_ctrl_mod_agt_cfg_obj.svh"
+  `include "cfg_obj/sbtx_top_ctrl_agt_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_sbrx_sbinit_agt_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_sb_serial_agt_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_env_cfg_obj.svh"
 
   // WR_Control_SBTX
-  `include "cfg_obj/wr_control_sbtx_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/wr_control_sbtx_agt_cfg_obj.svh"
-  `include "cfg_obj/wr_control_sbtx_env_cfg_obj.svh"
+  `include "components/sub_envs/WR_Control_SBTX_env/cfg/wr_control_sbtx_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/WR_Control_SBTX_env/cfg/wr_control_sbtx_agt_cfg_obj.svh"
+  `include "components/sub_envs/WR_Control_SBTX_env/cfg/wr_control_sbtx_env_cfg_obj.svh"
 
   // FIFO_SBTX
-  `include "cfg_obj/fifo_sbtx_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/fifo_sbtx_agt_cfg_obj.svh"
-  `include "cfg_obj/fifo_sbtx_env_cfg_obj.svh"
-  `include "cfg_obj/SBTX_fifo_status.svh"
+  `include "components/sub_envs/FIFO_SBTX_env/cfg/fifo_sbtx_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/FIFO_SBTX_env/cfg/fifo_sbtx_agt_cfg_obj.svh"
+  `include "components/sub_envs/FIFO_SBTX_env/cfg/fifo_sbtx_env_cfg_obj.svh"
+  `include "components/sub_envs/FIFO_SBTX_env/cfg/SBTX_fifo_status.svh"
   SBTX_fifo_status fifo_status = new("fifo_status");
 
   // Decoder_SBTX
-  `include "cfg_obj/Decoder_SBTX_control_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/Decoder_SBTX_fifo_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/Decoder_SBTX_uirb_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/Decoder_SBTX_pe_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/Decoder_SBTX_demux_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/Decoder_SBTX_control_agt_cfg_obj.svh"
-  `include "cfg_obj/Decoder_SBTX_fifo_agt_cfg_obj.svh"
-  `include "cfg_obj/Decoder_SBTX_uirb_agt_cfg_obj.svh"
-  `include "cfg_obj/Decoder_SBTX_pe_agt_cfg_obj.svh"
-  `include "cfg_obj/Decoder_SBTX_demux_agt_cfg_obj.svh"
-  `include "cfg_obj/Decoder_SBTX_env_cfg_obj.svh"
+  `include "components/sub_envs/Decoder_SBTX_env/cfg/Decoder_SBTX_control_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/Decoder_SBTX_env/cfg/Decoder_SBTX_fifo_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/Decoder_SBTX_env/cfg/Decoder_SBTX_uirb_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/Decoder_SBTX_env/cfg/Decoder_SBTX_pe_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/Decoder_SBTX_env/cfg/Decoder_SBTX_demux_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/Decoder_SBTX_env/cfg/Decoder_SBTX_control_agt_cfg_obj.svh"
+  `include "components/sub_envs/Decoder_SBTX_env/cfg/Decoder_SBTX_fifo_agt_cfg_obj.svh"
+  `include "components/sub_envs/Decoder_SBTX_env/cfg/Decoder_SBTX_uirb_agt_cfg_obj.svh"
+  `include "components/sub_envs/Decoder_SBTX_env/cfg/Decoder_SBTX_pe_agt_cfg_obj.svh"
+  `include "components/sub_envs/Decoder_SBTX_env/cfg/Decoder_SBTX_demux_agt_cfg_obj.svh"
+  `include "components/sub_envs/Decoder_SBTX_env/cfg/Decoder_SBTX_env_cfg_obj.svh"
 
   // Priority_Encoder_SBTX
-  `include "cfg_obj/pe_sbtx_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/pe_sbtx_D2D_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/pe_sbtx_PHY_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/pe_sbtx_FIFO_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/pe_sbtx_D2D_agt_cfg_obj.svh"
-  `include "cfg_obj/pe_sbtx_PHY_agt_cfg_obj.svh"
-  `include "cfg_obj/pe_sbtx_FIFO_agt_cfg_obj.svh"
-  `include "cfg_obj/pe_sbtx_env_cfg_obj.svh"
+  `include "components/sub_envs/Priority_Encoder_SBTX_env/cfg/pe_sbtx_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/Priority_Encoder_SBTX_env/cfg/pe_sbtx_D2D_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/Priority_Encoder_SBTX_env/cfg/pe_sbtx_PHY_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/Priority_Encoder_SBTX_env/cfg/pe_sbtx_FIFO_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/Priority_Encoder_SBTX_env/cfg/pe_sbtx_D2D_agt_cfg_obj.svh"
+  `include "components/sub_envs/Priority_Encoder_SBTX_env/cfg/pe_sbtx_PHY_agt_cfg_obj.svh"
+  `include "components/sub_envs/Priority_Encoder_SBTX_env/cfg/pe_sbtx_FIFO_agt_cfg_obj.svh"
+  `include "components/sub_envs/Priority_Encoder_SBTX_env/cfg/pe_sbtx_env_cfg_obj.svh"
 
   // TX_FSM_SBTX
-  `include "cfg_obj/fsm_sbtx_drv_mon_cfg_obj.svh"
-  `include "cfg_obj/fsm_sbtx_agt_cfg_obj.svh"
-  `include "cfg_obj/fsm_sbtx_env_cfg_obj.svh"
+  `include "components/sub_envs/TX_FSM_SBTX_env/cfg/fsm_sbtx_drv_mon_cfg_obj.svh"
+  `include "components/sub_envs/TX_FSM_SBTX_env/cfg/fsm_sbtx_agt_cfg_obj.svh"
+  `include "components/sub_envs/TX_FSM_SBTX_env/cfg/fsm_sbtx_env_cfg_obj.svh"
 
   // ---------------------------------------------------------------------------
   // Sequence Items (sequences/sequence_items/)
   // ---------------------------------------------------------------------------
-  `include "sequences/sequence_items/sbtx_top_ctrl_mod_sequence_item.svh"
+  `include "sequences/sequence_items/sbtx_top_ctrl_sequence_item.svh"
   `include "sequences/sequence_items/sbtx_top_sbrx_sbinit_sequence_item.svh"
   `include "sequences/sequence_items/sbtx_top_sb_serial_sequence_item.svh"
 
@@ -114,7 +114,7 @@ package sbtx_top_pkg;
   // Sequencers
   // ---------------------------------------------------------------------------
   // Top-level new agents
-  `include "components/agents/ctrl_mod_agent/sbtx_top_ctrl_mod_sequencer.svh"
+  `include "components/agents/ctrl_agent/sbtx_top_ctrl_sequencer.svh"
   `include "components/agents/sbrx_sbinit_agent/sbtx_top_sbrx_sbinit_sequencer.svh"
   `include "components/sbtx_top_vseqr.svh"
 
@@ -138,8 +138,8 @@ package sbtx_top_pkg;
   // Drivers & Monitors
   // ---------------------------------------------------------------------------
   // Top-level new agents
-  `include "components/agents/ctrl_mod_agent/sbtx_top_ctrl_mod_driver.svh"
-  `include "components/agents/ctrl_mod_agent/sbtx_top_ctrl_mod_monitor.svh"
+  `include "components/agents/ctrl_agent/sbtx_top_ctrl_driver.svh"
+  `include "components/agents/ctrl_agent/sbtx_top_ctrl_monitor.svh"
   `include "components/agents/sbrx_sbinit_agent/sbtx_top_sbrx_sbinit_driver.svh"
   `include "components/agents/sbrx_sbinit_agent/sbtx_top_sbrx_sbinit_monitor.svh"
   `include "components/agents/sb_serial_agent/sbtx_top_sb_serial_monitor.svh"
@@ -174,7 +174,7 @@ package sbtx_top_pkg;
   // Agents
   // ---------------------------------------------------------------------------
   // Top-level new agents
-  `include "components/agents/ctrl_mod_agent/sbtx_top_ctrl_mod_agent.svh"
+  `include "components/agents/ctrl_agent/sbtx_top_ctrl_agent.svh"
   `include "components/agents/sbrx_sbinit_agent/sbtx_top_sbrx_sbinit_agent.svh"
   `include "components/agents/sb_serial_agent/sbtx_top_sb_serial_agent.svh"
 
@@ -197,7 +197,7 @@ package sbtx_top_pkg;
   // ---------------------------------------------------------------------------
   // Sequences
   // ---------------------------------------------------------------------------
-  `include "sequences/ctrl_mod_seqs/sbtx_top_ctrl_mod_base_seq.svh"
+  `include "sequences/ctrl_seqs/sbtx_top_ctrl_base_seq.svh"
   `include "sequences/sbrx_sbinit_seqs/sbtx_top_sbrx_sbinit_base_seq.svh"
   `include "sequences/wr_control_seqs/wr_control_sbtx_base_sequence.svh"
   `include "sequences/uirb_seqs/Decoder_SBTX_uirb_base_seq.svh"

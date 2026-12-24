@@ -5,7 +5,7 @@ class sbtx_top_vseq extends uvm_sequence#(uvm_sequence_item);
   `uvm_object_utils(sbtx_top_vseq)
   `uvm_declare_p_sequencer(sbtx_top_vseqr)
 
-  sbtx_top_ctrl_mod_base_seq ctrl_mod_base_seq;
+  sbtx_top_ctrl_base_seq ctrl_base_seq;
   sbtx_top_sbrx_sbinit_base_seq sbrx_sbinit_base_seq;
   // TODO: declare your scenario sequences here (one per agent per scenario)
 
@@ -14,7 +14,7 @@ class sbtx_top_vseq extends uvm_sequence#(uvm_sequence_item);
   endfunction
 
   task body();
-    ctrl_mod_base_seq = sbtx_top_ctrl_mod_base_seq::type_id::create("ctrl_mod_base_seq");
+    ctrl_base_seq = sbtx_top_ctrl_base_seq::type_id::create("ctrl_base_seq");
     sbrx_sbinit_base_seq = sbtx_top_sbrx_sbinit_base_seq::type_id::create("sbrx_sbinit_base_seq");
 
     // -------------------------------------------------------------------------
@@ -22,7 +22,7 @@ class sbtx_top_vseq extends uvm_sequence#(uvm_sequence_item);
     // -------------------------------------------------------------------------
     `uvm_info("SBTX_TOP_VSEQ", "Starting base sequences", UVM_LOW)
     fork
-      if (p_sequencer.ctrl_mod_seqr != null) ctrl_mod_base_seq.start(p_sequencer.ctrl_mod_seqr);
+      if (p_sequencer.ctrl_seqr != null) ctrl_base_seq.start(p_sequencer.ctrl_seqr);
       if (p_sequencer.sbrx_sbinit_seqr != null) sbrx_sbinit_base_seq.start(p_sequencer.sbrx_sbinit_seqr);
     join
 

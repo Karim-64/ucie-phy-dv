@@ -1,16 +1,15 @@
 interface Decoder_SBTX_pe_if #(
   parameter NC = 32
 ) (
-  input wire logic clk
+  input wire logic clk,
+  input wire logic data_marker,
+  input wire logic comp_marker,
+  input wire logic d2d_en,
+  inout wire logic d2d_resend_req
 );
   // Localparams (not overridable; declared only here -- the package sees their values inlined)
   localparam BE_LENGTH = 8;
   localparam ADDR_LENGTH = 24;
-
-  wire logic data_marker;
-  wire logic comp_marker;
-  wire logic d2d_en;
-  wire logic d2d_resend_req;
 
   clocking drv_cb @(posedge clk);
     // signals driven by the driver

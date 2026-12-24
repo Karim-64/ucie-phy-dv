@@ -1,24 +1,25 @@
 `timescale 1ns/1ps
-interface fsm_sbtx_if #(
-) (input logic CLK);
-  wire logic RST_n;
-  wire logic [2:0] OPCODE;
-  wire logic Empty_Flag;
-  wire logic Patt_Recev;
-  wire logic Send_Pattern;
-  wire logic Data_Marker_Out;
-  wire logic alarm_64;
-  wire logic alarm_32;
-  wire logic alarm_1ms;
-  wire logic patt_alarm;
+interface fsm_sbtx_if (
+  input wire logic       CLK,
+  inout wire logic       RST_n,
+  inout wire logic [2:0] OPCODE,
+  input wire logic       Empty_Flag,
+  inout wire logic       Patt_Recev,
+  inout wire logic       Send_Pattern,
+  input wire logic       Data_Marker_Out,
+  input wire logic       alarm_64,
+  input wire logic       alarm_32,
+  input wire logic       alarm_1ms,
+  input wire logic       patt_alarm,
 
-  wire logic Start_1ms;
-  wire logic Ser_En;
-  wire logic Patt_Gen_En;
-  wire logic FIFO_RD;
-  wire logic Patt_Cycle_Done;
-  wire logic Out_Reset_Mess;
-  wire logic Ser_Done;
+  input wire logic       Start_1ms,
+  input wire logic       Ser_En,
+  input wire logic       Patt_Gen_En,
+  input wire logic       FIFO_RD,
+  input wire logic       Patt_Cycle_Done,
+  input wire logic       Out_Reset_Mess,
+  input wire logic       Ser_Done
+);
 
   clocking drv_cb @(posedge CLK);
     // Controller & SB_RX signals driven by the driver

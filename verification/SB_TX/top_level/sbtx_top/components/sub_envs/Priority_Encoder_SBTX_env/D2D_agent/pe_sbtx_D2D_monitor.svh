@@ -40,11 +40,17 @@ class pe_sbtx_D2D_monitor extends uvm_monitor;
     forever begin
       seq_item = pe_sbtx_D2D_sequence_item::type_id::create("seq_item");
       @(cfg.pe_sbtx_vif.mon_cb);
-      if(seqr_item) begin
+      if (seqr_item) begin
         seq_item.en          <= seqr_item.en;
         seq_item.data_marker <= seqr_item.data_marker;
         seq_item.comp_marker <= seqr_item.comp_marker;
         seq_item.data        <= seqr_item.data;
+      end else begin
+        // Passive mode: sample D2D inputs directly from mon_cb using NBA
+        seq_item.en          <= cfg.pe_sbtx_vif.mon_cb.en;
+        seq_item.data_marker <= cfg.pe_sbtx_vif.mon_cb.data_marker;
+        seq_item.comp_marker <= cfg.pe_sbtx_vif.mon_cb.comp_marker;
+        seq_item.data        <= cfg.pe_sbtx_vif.mon_cb.data;
       end
       seq_item.resend_req  <= cfg.pe_sbtx_vif.mon_cb.resend_req;
       ->> nba_done;
