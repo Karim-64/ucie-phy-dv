@@ -1,0 +1,1046 @@
+Coverage Report by DU with details
+
+=================================================================================
+=== Design Unit: work.Data_Sync_RA_MBRX
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         9         9         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for Design Unit work.Data_Sync_RA_MBRX
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/Data_Sync_RA_MBRX.sv
+------------------------------------IF Branch------------------------------------
+    21                                       633     Count coming in to IF
+    21              1                         35     
+    26              1                        598     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    28                                       598     Count coming in to IF
+    28              1                         73     
+    33              1                         70     
+                                             455     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    45                                       376     Count coming in to IF
+    45              1                         14     
+    51              1                        362     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    69                                       577     Count coming in to IF
+    69              1                         12     
+    75              1                        565     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         2         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for Design Unit work.Data_Sync_RA_MBRX --
+
+  File ../RTL/Data_Sync_RA_MBRX.sv
+----------------Focused Condition View-------------------
+Line       28 Item    1  (~req & Req_Src)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      4         4         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for Design Unit work.Data_Sync_RA_MBRX --
+
+  File ../RTL/Data_Sync_RA_MBRX.sv
+----------------Focused Expression View-----------------
+Line       60 Item    1  (~req_sync & req_ff2)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       84 Item    1  (~ack_sync & ack_ff2)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      22        22         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for Design Unit work.Data_Sync_RA_MBRX --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/Data_Sync_RA_MBRX.sv
+    19              1                        633     
+    23              1                         35     
+    24              1                         35     
+    30              1                         73     
+    31              1                         73     
+    33              1                         70     
+    43              1                        376     
+    47              1                         14     
+    48              1                         14     
+    49              1                         14     
+    53              1                        362     
+    54              1                        362     
+    55              1                        362     
+    60              1                        284     
+    67              1                        577     
+    71              1                         12     
+    72              1                         12     
+    73              1                         12     
+    77              1                        565     
+    78              1                        565     
+    79              1                        565     
+    84              1                        282     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        124       124         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for Design Unit work.Data_Sync_RA_MBRX
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         62 
+Toggled Node Count   =         62 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (124 of 124 bins)
+
+
+Total Coverage By Design Unit (filtered view): 100.00%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /data_sync_ra_mbrx_pkg
+=== Design Unit: work.data_sync_ra_mbrx_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      2        na        na   100.00%
+        Coverpoints/Crosses         10        na        na        na
+            Covergroup Bins         79        79         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /data_sync_ra_mbrx_pkg/data_sync_ra_mbrx_subscriber/fast_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    40         40          -                      
+    missing/total bins:                                     0         40          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_fast_reset                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        30          1          -    Covered              
+        bin auto[1]                                      1147          1          -    Covered              
+    Coverpoint cp_Req_Src                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1057          1          -    Covered              
+        bin auto[1]                                       120          1          -    Covered              
+    Coverpoint cp_fast_data                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                  126          1          -    Covered              
+        bin auto[4096:8191]                                97          1          -    Covered              
+        bin auto[8192:12287]                               97          1          -    Covered              
+        bin auto[12288:16383]                              45          1          -    Covered              
+        bin auto[16384:20479]                              51          1          -    Covered              
+        bin auto[20480:24575]                              77          1          -    Covered              
+        bin auto[24576:28671]                              89          1          -    Covered              
+        bin auto[28672:32767]                              88          1          -    Covered              
+        bin auto[32768:36863]                              72          1          -    Covered              
+        bin auto[36864:40959]                              38          1          -    Covered              
+        bin auto[40960:45055]                              74          1          -    Covered              
+        bin auto[45056:49151]                              45          1          -    Covered              
+        bin auto[49152:53247]                              50          1          -    Covered              
+        bin auto[53248:57343]                              56          1          -    Covered              
+        bin auto[57344:61439]                              50          1          -    Covered              
+        bin auto[61440:65535]                             122          1          -    Covered              
+    Coverpoint cp_fast_data_on_req                    100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                    9          1          -    Covered              
+        bin auto[4096:8191]                                 7          1          -    Covered              
+        bin auto[8192:12287]                               14          1          -    Covered              
+        bin auto[12288:16383]                               3          1          -    Covered              
+        bin auto[16384:20479]                               3          1          -    Covered              
+        bin auto[20480:24575]                               6          1          -    Covered              
+        bin auto[24576:28671]                              11          1          -    Covered              
+        bin auto[28672:32767]                               6          1          -    Covered              
+        bin auto[32768:36863]                               4          1          -    Covered              
+        bin auto[36864:40959]                               2          1          -    Covered              
+        bin auto[40960:45055]                              16          1          -    Covered              
+        bin auto[45056:49151]                               4          1          -    Covered              
+        bin auto[49152:53247]                               3          1          -    Covered              
+        bin auto[53248:57343]                               4          1          -    Covered              
+        bin auto[57344:61439]                               4          1          -    Covered              
+        bin auto[61440:65535]                               9          1          -    Covered              
+    Cross cross_fast_reset_req                        100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],auto[1]>                         105          1          -    Covered              
+            bin <auto[0],auto[1]>                          15          1          -    Covered              
+            bin <auto[1],auto[0]>                        1042          1          -    Covered              
+            bin <auto[0],auto[0]>                          15          1          -    Covered              
+ Covergroup instance \/data_sync_ra_mbrx_pkg::data_sync_ra_mbrx_subscriber::fast_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    40         40          -                      
+    missing/total bins:                                     0         40          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_fast_reset                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        30          1          -    Covered              
+        bin auto[1]                                      1147          1          -    Covered              
+    Coverpoint cp_Req_Src                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1057          1          -    Covered              
+        bin auto[1]                                       120          1          -    Covered              
+    Coverpoint cp_fast_data                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                  126          1          -    Covered              
+        bin auto[4096:8191]                                97          1          -    Covered              
+        bin auto[8192:12287]                               97          1          -    Covered              
+        bin auto[12288:16383]                              45          1          -    Covered              
+        bin auto[16384:20479]                              51          1          -    Covered              
+        bin auto[20480:24575]                              77          1          -    Covered              
+        bin auto[24576:28671]                              89          1          -    Covered              
+        bin auto[28672:32767]                              88          1          -    Covered              
+        bin auto[32768:36863]                              72          1          -    Covered              
+        bin auto[36864:40959]                              38          1          -    Covered              
+        bin auto[40960:45055]                              74          1          -    Covered              
+        bin auto[45056:49151]                              45          1          -    Covered              
+        bin auto[49152:53247]                              50          1          -    Covered              
+        bin auto[53248:57343]                              56          1          -    Covered              
+        bin auto[57344:61439]                              50          1          -    Covered              
+        bin auto[61440:65535]                             122          1          -    Covered              
+    Coverpoint cp_fast_data_on_req                    100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                    9          1          -    Covered              
+        bin auto[4096:8191]                                 7          1          -    Covered              
+        bin auto[8192:12287]                               14          1          -    Covered              
+        bin auto[12288:16383]                               3          1          -    Covered              
+        bin auto[16384:20479]                               3          1          -    Covered              
+        bin auto[20480:24575]                               6          1          -    Covered              
+        bin auto[24576:28671]                              11          1          -    Covered              
+        bin auto[28672:32767]                               6          1          -    Covered              
+        bin auto[32768:36863]                               4          1          -    Covered              
+        bin auto[36864:40959]                               2          1          -    Covered              
+        bin auto[40960:45055]                              16          1          -    Covered              
+        bin auto[45056:49151]                               4          1          -    Covered              
+        bin auto[49152:53247]                               3          1          -    Covered              
+        bin auto[53248:57343]                               4          1          -    Covered              
+        bin auto[57344:61439]                               4          1          -    Covered              
+        bin auto[61440:65535]                               9          1          -    Covered              
+    Cross cross_fast_reset_req                        100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],auto[1]>                         105          1          -    Covered              
+            bin <auto[0],auto[1]>                          15          1          -    Covered              
+            bin <auto[1],auto[0]>                        1042          1          -    Covered              
+            bin <auto[0],auto[0]>                          15          1          -    Covered              
+ TYPE /data_sync_ra_mbrx_pkg/data_sync_ra_mbrx_subscriber/slow_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    39         39          -                      
+    missing/total bins:                                     0         39          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_slow_reset                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        24          1          -    Covered              
+        bin auto[1]                                       367          1          -    Covered              
+    Coverpoint cp_Req_Syn                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       320          1          -    Covered              
+        bin auto[1]                                        71          1          -    Covered              
+    Coverpoint cp_slow_data                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                   56          1          -    Covered              
+        bin auto[4096:8191]                                30          1          -    Covered              
+        bin auto[8192:12287]                               28          1          -    Covered              
+        bin auto[12288:16383]                              15          1          -    Covered              
+        bin auto[16384:20479]                              10          1          -    Covered              
+        bin auto[20480:24575]                              30          1          -    Covered              
+        bin auto[24576:28671]                              21          1          -    Covered              
+        bin auto[28672:32767]                              30          1          -    Covered              
+        bin auto[32768:36863]                              20          1          -    Covered              
+        bin auto[36864:40959]                              10          1          -    Covered              
+        bin auto[40960:45055]                              31          1          -    Covered              
+        bin auto[45056:49151]                              15          1          -    Covered              
+        bin auto[49152:53247]                              10          1          -    Covered              
+        bin auto[53248:57343]                              20          1          -    Covered              
+        bin auto[57344:61439]                              18          1          -    Covered              
+        bin auto[61440:65535]                              48          1          -    Covered              
+    Coverpoint cp_slow_data_on_req                    100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                    8          1          -    Covered              
+        bin auto[4096:8191]                                 6          1          -    Covered              
+        bin auto[8192:12287]                                5          1          -    Covered              
+        bin auto[12288:16383]                               3          1          -    Covered              
+        bin auto[16384:20479]                               2          1          -    Covered              
+        bin auto[20480:24575]                               6          1          -    Covered              
+        bin auto[24576:28671]                               2          1          -    Covered              
+        bin auto[28672:32767]                               6          1          -    Covered              
+        bin auto[32768:36863]                               4          1          -    Covered              
+        bin auto[36864:40959]                               2          1          -    Covered              
+        bin auto[40960:45055]                               5          1          -    Covered              
+        bin auto[45056:49151]                               3          1          -    Covered              
+        bin auto[49152:53247]                               2          1          -    Covered              
+        bin auto[53248:57343]                               4          1          -    Covered              
+        bin auto[57344:61439]                               4          1          -    Covered              
+        bin auto[61440:65535]                               9          1          -    Covered              
+    Cross cross_slow_reset_req                        100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],auto[1]>                          71          1          -    Covered              
+            bin <auto[1],auto[0]>                         296          1          -    Covered              
+            bin <auto[0],auto[0]>                          24          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin rst_low_req_high                     0                     -    ZERO                 
+ Covergroup instance \/data_sync_ra_mbrx_pkg::data_sync_ra_mbrx_subscriber::slow_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    39         39          -                      
+    missing/total bins:                                     0         39          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_slow_reset                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        24          1          -    Covered              
+        bin auto[1]                                       367          1          -    Covered              
+    Coverpoint cp_Req_Syn                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       320          1          -    Covered              
+        bin auto[1]                                        71          1          -    Covered              
+    Coverpoint cp_slow_data                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                   56          1          -    Covered              
+        bin auto[4096:8191]                                30          1          -    Covered              
+        bin auto[8192:12287]                               28          1          -    Covered              
+        bin auto[12288:16383]                              15          1          -    Covered              
+        bin auto[16384:20479]                              10          1          -    Covered              
+        bin auto[20480:24575]                              30          1          -    Covered              
+        bin auto[24576:28671]                              21          1          -    Covered              
+        bin auto[28672:32767]                              30          1          -    Covered              
+        bin auto[32768:36863]                              20          1          -    Covered              
+        bin auto[36864:40959]                              10          1          -    Covered              
+        bin auto[40960:45055]                              31          1          -    Covered              
+        bin auto[45056:49151]                              15          1          -    Covered              
+        bin auto[49152:53247]                              10          1          -    Covered              
+        bin auto[53248:57343]                              20          1          -    Covered              
+        bin auto[57344:61439]                              18          1          -    Covered              
+        bin auto[61440:65535]                              48          1          -    Covered              
+    Coverpoint cp_slow_data_on_req                    100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                    8          1          -    Covered              
+        bin auto[4096:8191]                                 6          1          -    Covered              
+        bin auto[8192:12287]                                5          1          -    Covered              
+        bin auto[12288:16383]                               3          1          -    Covered              
+        bin auto[16384:20479]                               2          1          -    Covered              
+        bin auto[20480:24575]                               6          1          -    Covered              
+        bin auto[24576:28671]                               2          1          -    Covered              
+        bin auto[28672:32767]                               6          1          -    Covered              
+        bin auto[32768:36863]                               4          1          -    Covered              
+        bin auto[36864:40959]                               2          1          -    Covered              
+        bin auto[40960:45055]                               5          1          -    Covered              
+        bin auto[45056:49151]                               3          1          -    Covered              
+        bin auto[49152:53247]                               2          1          -    Covered              
+        bin auto[53248:57343]                               4          1          -    Covered              
+        bin auto[57344:61439]                               4          1          -    Covered              
+        bin auto[61440:65535]                               9          1          -    Covered              
+    Cross cross_slow_reset_req                        100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],auto[1]>                          71          1          -    Covered              
+            bin <auto[1],auto[0]>                         296          1          -    Covered              
+            bin <auto[0],auto[0]>                          24          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin rst_low_req_high                     0                     -    ZERO                 
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /data_sync_ra_mbrx_pkg/data_sync_ra_mbrx_subscriber/fast_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    40         40          -                      
+    missing/total bins:                                     0         40          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_fast_reset                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        30          1          -    Covered              
+        bin auto[1]                                      1147          1          -    Covered              
+    Coverpoint cp_Req_Src                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1057          1          -    Covered              
+        bin auto[1]                                       120          1          -    Covered              
+    Coverpoint cp_fast_data                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                  126          1          -    Covered              
+        bin auto[4096:8191]                                97          1          -    Covered              
+        bin auto[8192:12287]                               97          1          -    Covered              
+        bin auto[12288:16383]                              45          1          -    Covered              
+        bin auto[16384:20479]                              51          1          -    Covered              
+        bin auto[20480:24575]                              77          1          -    Covered              
+        bin auto[24576:28671]                              89          1          -    Covered              
+        bin auto[28672:32767]                              88          1          -    Covered              
+        bin auto[32768:36863]                              72          1          -    Covered              
+        bin auto[36864:40959]                              38          1          -    Covered              
+        bin auto[40960:45055]                              74          1          -    Covered              
+        bin auto[45056:49151]                              45          1          -    Covered              
+        bin auto[49152:53247]                              50          1          -    Covered              
+        bin auto[53248:57343]                              56          1          -    Covered              
+        bin auto[57344:61439]                              50          1          -    Covered              
+        bin auto[61440:65535]                             122          1          -    Covered              
+    Coverpoint cp_fast_data_on_req                    100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                    9          1          -    Covered              
+        bin auto[4096:8191]                                 7          1          -    Covered              
+        bin auto[8192:12287]                               14          1          -    Covered              
+        bin auto[12288:16383]                               3          1          -    Covered              
+        bin auto[16384:20479]                               3          1          -    Covered              
+        bin auto[20480:24575]                               6          1          -    Covered              
+        bin auto[24576:28671]                              11          1          -    Covered              
+        bin auto[28672:32767]                               6          1          -    Covered              
+        bin auto[32768:36863]                               4          1          -    Covered              
+        bin auto[36864:40959]                               2          1          -    Covered              
+        bin auto[40960:45055]                              16          1          -    Covered              
+        bin auto[45056:49151]                               4          1          -    Covered              
+        bin auto[49152:53247]                               3          1          -    Covered              
+        bin auto[53248:57343]                               4          1          -    Covered              
+        bin auto[57344:61439]                               4          1          -    Covered              
+        bin auto[61440:65535]                               9          1          -    Covered              
+    Cross cross_fast_reset_req                        100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],auto[1]>                         105          1          -    Covered              
+            bin <auto[0],auto[1]>                          15          1          -    Covered              
+            bin <auto[1],auto[0]>                        1042          1          -    Covered              
+            bin <auto[0],auto[0]>                          15          1          -    Covered              
+ Covergroup instance \/data_sync_ra_mbrx_pkg::data_sync_ra_mbrx_subscriber::fast_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    40         40          -                      
+    missing/total bins:                                     0         40          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_fast_reset                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        30          1          -    Covered              
+        bin auto[1]                                      1147          1          -    Covered              
+    Coverpoint cp_Req_Src                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                      1057          1          -    Covered              
+        bin auto[1]                                       120          1          -    Covered              
+    Coverpoint cp_fast_data                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                  126          1          -    Covered              
+        bin auto[4096:8191]                                97          1          -    Covered              
+        bin auto[8192:12287]                               97          1          -    Covered              
+        bin auto[12288:16383]                              45          1          -    Covered              
+        bin auto[16384:20479]                              51          1          -    Covered              
+        bin auto[20480:24575]                              77          1          -    Covered              
+        bin auto[24576:28671]                              89          1          -    Covered              
+        bin auto[28672:32767]                              88          1          -    Covered              
+        bin auto[32768:36863]                              72          1          -    Covered              
+        bin auto[36864:40959]                              38          1          -    Covered              
+        bin auto[40960:45055]                              74          1          -    Covered              
+        bin auto[45056:49151]                              45          1          -    Covered              
+        bin auto[49152:53247]                              50          1          -    Covered              
+        bin auto[53248:57343]                              56          1          -    Covered              
+        bin auto[57344:61439]                              50          1          -    Covered              
+        bin auto[61440:65535]                             122          1          -    Covered              
+    Coverpoint cp_fast_data_on_req                    100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                    9          1          -    Covered              
+        bin auto[4096:8191]                                 7          1          -    Covered              
+        bin auto[8192:12287]                               14          1          -    Covered              
+        bin auto[12288:16383]                               3          1          -    Covered              
+        bin auto[16384:20479]                               3          1          -    Covered              
+        bin auto[20480:24575]                               6          1          -    Covered              
+        bin auto[24576:28671]                              11          1          -    Covered              
+        bin auto[28672:32767]                               6          1          -    Covered              
+        bin auto[32768:36863]                               4          1          -    Covered              
+        bin auto[36864:40959]                               2          1          -    Covered              
+        bin auto[40960:45055]                              16          1          -    Covered              
+        bin auto[45056:49151]                               4          1          -    Covered              
+        bin auto[49152:53247]                               3          1          -    Covered              
+        bin auto[53248:57343]                               4          1          -    Covered              
+        bin auto[57344:61439]                               4          1          -    Covered              
+        bin auto[61440:65535]                               9          1          -    Covered              
+    Cross cross_fast_reset_req                        100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],auto[1]>                         105          1          -    Covered              
+            bin <auto[0],auto[1]>                          15          1          -    Covered              
+            bin <auto[1],auto[0]>                        1042          1          -    Covered              
+            bin <auto[0],auto[0]>                          15          1          -    Covered              
+ TYPE /data_sync_ra_mbrx_pkg/data_sync_ra_mbrx_subscriber/slow_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    39         39          -                      
+    missing/total bins:                                     0         39          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_slow_reset                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        24          1          -    Covered              
+        bin auto[1]                                       367          1          -    Covered              
+    Coverpoint cp_Req_Syn                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       320          1          -    Covered              
+        bin auto[1]                                        71          1          -    Covered              
+    Coverpoint cp_slow_data                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                   56          1          -    Covered              
+        bin auto[4096:8191]                                30          1          -    Covered              
+        bin auto[8192:12287]                               28          1          -    Covered              
+        bin auto[12288:16383]                              15          1          -    Covered              
+        bin auto[16384:20479]                              10          1          -    Covered              
+        bin auto[20480:24575]                              30          1          -    Covered              
+        bin auto[24576:28671]                              21          1          -    Covered              
+        bin auto[28672:32767]                              30          1          -    Covered              
+        bin auto[32768:36863]                              20          1          -    Covered              
+        bin auto[36864:40959]                              10          1          -    Covered              
+        bin auto[40960:45055]                              31          1          -    Covered              
+        bin auto[45056:49151]                              15          1          -    Covered              
+        bin auto[49152:53247]                              10          1          -    Covered              
+        bin auto[53248:57343]                              20          1          -    Covered              
+        bin auto[57344:61439]                              18          1          -    Covered              
+        bin auto[61440:65535]                              48          1          -    Covered              
+    Coverpoint cp_slow_data_on_req                    100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                    8          1          -    Covered              
+        bin auto[4096:8191]                                 6          1          -    Covered              
+        bin auto[8192:12287]                                5          1          -    Covered              
+        bin auto[12288:16383]                               3          1          -    Covered              
+        bin auto[16384:20479]                               2          1          -    Covered              
+        bin auto[20480:24575]                               6          1          -    Covered              
+        bin auto[24576:28671]                               2          1          -    Covered              
+        bin auto[28672:32767]                               6          1          -    Covered              
+        bin auto[32768:36863]                               4          1          -    Covered              
+        bin auto[36864:40959]                               2          1          -    Covered              
+        bin auto[40960:45055]                               5          1          -    Covered              
+        bin auto[45056:49151]                               3          1          -    Covered              
+        bin auto[49152:53247]                               2          1          -    Covered              
+        bin auto[53248:57343]                               4          1          -    Covered              
+        bin auto[57344:61439]                               4          1          -    Covered              
+        bin auto[61440:65535]                               9          1          -    Covered              
+    Cross cross_slow_reset_req                        100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],auto[1]>                          71          1          -    Covered              
+            bin <auto[1],auto[0]>                         296          1          -    Covered              
+            bin <auto[0],auto[0]>                          24          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin rst_low_req_high                     0                     -    ZERO                 
+ Covergroup instance \/data_sync_ra_mbrx_pkg::data_sync_ra_mbrx_subscriber::slow_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    39         39          -                      
+    missing/total bins:                                     0         39          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_slow_reset                          100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                        24          1          -    Covered              
+        bin auto[1]                                       367          1          -    Covered              
+    Coverpoint cp_Req_Syn                             100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       320          1          -    Covered              
+        bin auto[1]                                        71          1          -    Covered              
+    Coverpoint cp_slow_data                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                   56          1          -    Covered              
+        bin auto[4096:8191]                                30          1          -    Covered              
+        bin auto[8192:12287]                               28          1          -    Covered              
+        bin auto[12288:16383]                              15          1          -    Covered              
+        bin auto[16384:20479]                              10          1          -    Covered              
+        bin auto[20480:24575]                              30          1          -    Covered              
+        bin auto[24576:28671]                              21          1          -    Covered              
+        bin auto[28672:32767]                              30          1          -    Covered              
+        bin auto[32768:36863]                              20          1          -    Covered              
+        bin auto[36864:40959]                              10          1          -    Covered              
+        bin auto[40960:45055]                              31          1          -    Covered              
+        bin auto[45056:49151]                              15          1          -    Covered              
+        bin auto[49152:53247]                              10          1          -    Covered              
+        bin auto[53248:57343]                              20          1          -    Covered              
+        bin auto[57344:61439]                              18          1          -    Covered              
+        bin auto[61440:65535]                              48          1          -    Covered              
+    Coverpoint cp_slow_data_on_req                    100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                    8          1          -    Covered              
+        bin auto[4096:8191]                                 6          1          -    Covered              
+        bin auto[8192:12287]                                5          1          -    Covered              
+        bin auto[12288:16383]                               3          1          -    Covered              
+        bin auto[16384:20479]                               2          1          -    Covered              
+        bin auto[20480:24575]                               6          1          -    Covered              
+        bin auto[24576:28671]                               2          1          -    Covered              
+        bin auto[28672:32767]                               6          1          -    Covered              
+        bin auto[32768:36863]                               4          1          -    Covered              
+        bin auto[36864:40959]                               2          1          -    Covered              
+        bin auto[40960:45055]                               5          1          -    Covered              
+        bin auto[45056:49151]                               3          1          -    Covered              
+        bin auto[49152:53247]                               2          1          -    Covered              
+        bin auto[53248:57343]                               4          1          -    Covered              
+        bin auto[57344:61439]                               4          1          -    Covered              
+        bin auto[61440:65535]                               9          1          -    Covered              
+    Cross cross_slow_reset_req                        100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <auto[1],auto[1]>                          71          1          -    Covered              
+            bin <auto[1],auto[0]>                         296          1          -    Covered              
+            bin <auto[0],auto[0]>                          24          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin rst_low_req_high                     0                     -    ZERO                 
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 2
+
+Total Coverage By Instance (filtered view): 100.00%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_top/dut/sva_inst
+=== Design Unit: work.data_sync_ra_mbrx_sva
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      16        16         0   100.00%
+--------------------------------------------------------------------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass     Vacuous    Disable    Attempt     Active Peak Active ATV
+                                                  Count        Count    Count      Count      Count       Count  Count          
+--------------------------------------------------------------------------------------------------------------------------------
+/tb_top/dut/sva_inst/a_fast_rst_slow_data
+                     ../tb/data_sync_ra_mbrx_sva.sv(47)
+                                                        0          5          0          0          5          0           0 off
+/tb_top/dut/sva_inst/a_slow_rst_req_syn
+                     ../tb/data_sync_ra_mbrx_sva.sv(56)
+                                                        0          6          0          0          6          0           0 off
+/tb_top/dut/sva_inst/a_no_req_syn_after_slow_rst
+                     ../tb/data_sync_ra_mbrx_sva.sv(75)
+                                                        0          3        361         28        392          0           1 off
+/tb_top/dut/sva_inst/a_req_syn_one_cycle
+                     ../tb/data_sync_ra_mbrx_sva.sv(92)
+                                                        0         71        296         25        392          0           1 off
+/tb_top/dut/sva_inst/a_req_syn_min_spacing
+                     ../tb/data_sync_ra_mbrx_sva.sv(105)
+                                                        0         69        291         32        392          0           1 off
+/tb_top/dut/sva_inst/a_req_delivered
+                     ../tb/data_sync_ra_mbrx_sva.sv(126)
+                                                        0         71       1015         91       1178          1           1 off
+/tb_top/dut/sva_inst/a_slow_data_stable_on_req_syn
+                     ../tb/data_sync_ra_mbrx_sva.sv(140)
+                                                        0         71        291         30        392          0           1 off
+/tb_top/dut/sva_inst/a_no_spurious_req_syn
+                     ../tb/data_sync_ra_mbrx_sva.sv(158)
+                                                        0         73       1015         89       1178          1           1 off
+/tb_top/dut/sva_inst/a_data_held_until_ack
+                     ../tb/data_sync_ra_mbrx_sva.sv(180)
+                                                        0         69       1015         93       1178          1           2 off
+/tb_top/dut/sva_inst/a_no_change_when_idle
+                     ../tb/data_sync_ra_mbrx_sva.sv(194)
+                                                        0         73       1015         89       1178          1           1 off
+/tb_top/dut/sva_inst/a_busy_req_ignored
+                     ../tb/data_sync_ra_mbrx_sva.sv(210)
+                                                        0          2       1085         90       1178          1           1 off
+/tb_top/dut/sva_inst/a_busy_req_during_req_syn
+                     ../tb/data_sync_ra_mbrx_sva.sv(224)
+                                                        0          3       1090         85       1178          0           2 off
+/tb_top/dut/sva_inst/a_held_high_retrigger
+                     ../tb/data_sync_ra_mbrx_sva.sv(242)
+                                                        0          1       1091         86       1178          0           1 off
+/tb_top/dut/sva_inst/a_known_slow_data
+                     ../tb/data_sync_ra_mbrx_sva.sv(258)
+                                                        0       1147          0         31       1178          0           1 off
+/tb_top/dut/sva_inst/a_known_req_syn
+                     ../tb/data_sync_ra_mbrx_sva.sv(268)
+                                                        0        367          0         25        392          0           1 off
+/tb_top/dut/sva_inst/a_known_inputs
+                     ../tb/data_sync_ra_mbrx_sva.sv(278)
+                                                        0       1147          0         31       1178          0           1 off
+
+Directive Coverage:
+    Directives                      13        13         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/tb_top/dut/sva_inst/c_fast_rst_slow_data 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(49)
+                                                                                 5 Covered   
+/tb_top/dut/sva_inst/c_slow_rst_req_syn  data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(58)
+                                                                                 6 Covered   
+/tb_top/dut/sva_inst/c_no_req_syn_after_slow_rst 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(78)
+                                                                                 3 Covered   
+/tb_top/dut/sva_inst/c_req_syn_one_cycle data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(95)
+                                                                                71 Covered   
+/tb_top/dut/sva_inst/c_req_syn_min_spacing 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(108)
+                                                                                69 Covered   
+/tb_top/dut/sva_inst/c_req_delivered     data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(129)
+                                                                                71 Covered   
+/tb_top/dut/sva_inst/c_slow_data_stable_on_req_syn 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(143)
+                                                                                71 Covered   
+/tb_top/dut/sva_inst/c_no_spurious_req_syn 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(161)
+                                                                                73 Covered   
+/tb_top/dut/sva_inst/c_data_held_until_ack 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(183)
+                                                                                69 Covered   
+/tb_top/dut/sva_inst/c_no_change_when_idle 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(197)
+                                                                                73 Covered   
+/tb_top/dut/sva_inst/c_busy_req_ignored  data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(213)
+                                                                                 2 Covered   
+/tb_top/dut/sva_inst/c_busy_req_during_req_syn 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(227)
+                                                                                 3 Covered   
+/tb_top/dut/sva_inst/c_held_high_retrigger 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(245)
+                                                                                 1 Covered   
+
+=================================================================================
+=== Instance: /data_sync_ra_mbrx_pkg
+=== Design Unit: work.data_sync_ra_mbrx_pkg
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      23        23         0   100.00%
+--------------------------------------------------------------------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass     Vacuous    Disable    Attempt     Active Peak Active ATV
+                                                  Count        Count    Count      Count      Count       Count  Count          
+--------------------------------------------------------------------------------------------------------------------------------
+/data_sync_ra_mbrx_pkg/slow_reset_seq/body/immed__27
+                     ..//sequences/data_sync_ra_mbrx_slow_rst_seq.svh(27)
+                                                        0          6          0          0          6          0           0 off
+/data_sync_ra_mbrx_pkg/slow_reset_seq/body/#ublk#176477159#18/immed__21
+                     ..//sequences/data_sync_ra_mbrx_slow_rst_seq.svh(21)
+                                                        0         24          0          0         24          0           0 off
+/data_sync_ra_mbrx_pkg/fast_reset_seq/body/immed__27
+                     ..//sequences/data_sync_ra_mbrx_fast_rst_seq.svh(27)
+                                                        0          5          0          0          5          0           0 off
+/data_sync_ra_mbrx_pkg/fast_reset_seq/body/#ublk#176477159#18/immed__21
+                     ..//sequences/data_sync_ra_mbrx_fast_rst_seq.svh(21)
+                                                        0         30          0          0         30          0           0 off
+/data_sync_ra_mbrx_pkg/fast_idle_wait_seq/body/#ublk#176477159#22/immed__26
+                     ..//sequences/data_sync_ra_mbrx_fast_idle_wait_seq.svh(26)
+                                                        0        296          0          0        296          0           0 off
+/data_sync_ra_mbrx_pkg/fast_req_pulse_seq/body/immed__37
+                     ..//sequences/data_sync_ra_mbrx_fast_req_pulse_seq.svh(37)
+                                                        0         75          0          0         75          0           0 off
+/data_sync_ra_mbrx_pkg/fast_req_pulse_seq/body/immed__26
+                     ..//sequences/data_sync_ra_mbrx_fast_req_pulse_seq.svh(26)
+                                                        0         75          0          0         75          0           0 off
+/data_sync_ra_mbrx_pkg/fast_req_hold_seq/body/immed__39
+                     ..//sequences/data_sync_ra_mbrx_fast_req_hold_seq.svh(39)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/fast_req_hold_seq/body/#ublk#176477159#21/immed__25
+                     ..//sequences/data_sync_ra_mbrx_fast_req_hold_seq.svh(25)
+                                                        0         12          0          0         12          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/apply_coherent_reset/#ublk#176477159#30/immed__31
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(31)
+                                                        0          4          0          0          4          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/apply_coherent_reset/#ublk#176477159#37/immed__38
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(38)
+                                                        0          4          0          0          4          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/wait_for_source_idle/immed__91
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(91)
+                                                        0         69          0          0         69          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/send_normal_transaction/immed__108
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(108)
+                                                        0         17          0          0         17          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_random_traffic/#anonblk#176477159#163#4#/#ublk#176477159#163/immed__167
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(167)
+                                                        0         50          0          0         50          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_random_traffic/#anonblk#176477159#163#4#/#ublk#176477159#163/#ublk#176477159#172/immed__175
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(175)
+                                                        0          5          0          0          5          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_held_high_request_test/immed__197
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(197)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_fast_reset_during_transfer/immed__229
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(229)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_fast_reset_during_transfer/immed__222
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(222)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_slow_reset_during_transfer/immed__254
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(254)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_slow_reset_during_transfer/immed__247
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(247)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_reset_soon_after_request/immed__279
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(279)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_reset_soon_after_request/immed__274
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(274)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_long_idle_test/immed__295
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(295)
+                                                        0          1          0          0          1          0           0 off
+
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/tb_top/dut/sva_inst/c_fast_rst_slow_data 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(49)
+                                                                                 5 Covered   
+/tb_top/dut/sva_inst/c_slow_rst_req_syn  data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(58)
+                                                                                 6 Covered   
+/tb_top/dut/sva_inst/c_no_req_syn_after_slow_rst 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(78)
+                                                                                 3 Covered   
+/tb_top/dut/sva_inst/c_req_syn_one_cycle data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(95)
+                                                                                71 Covered   
+/tb_top/dut/sva_inst/c_req_syn_min_spacing 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(108)
+                                                                                69 Covered   
+/tb_top/dut/sva_inst/c_req_delivered     data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(129)
+                                                                                71 Covered   
+/tb_top/dut/sva_inst/c_slow_data_stable_on_req_syn 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(143)
+                                                                                71 Covered   
+/tb_top/dut/sva_inst/c_no_spurious_req_syn 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(161)
+                                                                                73 Covered   
+/tb_top/dut/sva_inst/c_data_held_until_ack 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(183)
+                                                                                69 Covered   
+/tb_top/dut/sva_inst/c_no_change_when_idle 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(197)
+                                                                                73 Covered   
+/tb_top/dut/sva_inst/c_busy_req_ignored  data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(213)
+                                                                                 2 Covered   
+/tb_top/dut/sva_inst/c_busy_req_during_req_syn 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(227)
+                                                                                 3 Covered   
+/tb_top/dut/sva_inst/c_held_high_retrigger 
+                                         data_sync_ra_mbrx_sva Verilog  SVA  ../tb/data_sync_ra_mbrx_sva.sv(245)
+                                                                                 1 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 13
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass     Vacuous    Disable    Attempt     Active Peak Active ATV
+                                                  Count        Count    Count      Count      Count       Count  Count          
+--------------------------------------------------------------------------------------------------------------------------------
+/tb_top/dut/sva_inst/a_fast_rst_slow_data
+                     ../tb/data_sync_ra_mbrx_sva.sv(47)
+                                                        0          5          0          0          5          0           0 off
+/tb_top/dut/sva_inst/a_slow_rst_req_syn
+                     ../tb/data_sync_ra_mbrx_sva.sv(56)
+                                                        0          6          0          0          6          0           0 off
+/tb_top/dut/sva_inst/a_no_req_syn_after_slow_rst
+                     ../tb/data_sync_ra_mbrx_sva.sv(75)
+                                                        0          3        361         28        392          0           1 off
+/tb_top/dut/sva_inst/a_req_syn_one_cycle
+                     ../tb/data_sync_ra_mbrx_sva.sv(92)
+                                                        0         71        296         25        392          0           1 off
+/tb_top/dut/sva_inst/a_req_syn_min_spacing
+                     ../tb/data_sync_ra_mbrx_sva.sv(105)
+                                                        0         69        291         32        392          0           1 off
+/tb_top/dut/sva_inst/a_req_delivered
+                     ../tb/data_sync_ra_mbrx_sva.sv(126)
+                                                        0         71       1015         91       1178          1           1 off
+/tb_top/dut/sva_inst/a_slow_data_stable_on_req_syn
+                     ../tb/data_sync_ra_mbrx_sva.sv(140)
+                                                        0         71        291         30        392          0           1 off
+/tb_top/dut/sva_inst/a_no_spurious_req_syn
+                     ../tb/data_sync_ra_mbrx_sva.sv(158)
+                                                        0         73       1015         89       1178          1           1 off
+/tb_top/dut/sva_inst/a_data_held_until_ack
+                     ../tb/data_sync_ra_mbrx_sva.sv(180)
+                                                        0         69       1015         93       1178          1           2 off
+/tb_top/dut/sva_inst/a_no_change_when_idle
+                     ../tb/data_sync_ra_mbrx_sva.sv(194)
+                                                        0         73       1015         89       1178          1           1 off
+/tb_top/dut/sva_inst/a_busy_req_ignored
+                     ../tb/data_sync_ra_mbrx_sva.sv(210)
+                                                        0          2       1085         90       1178          1           1 off
+/tb_top/dut/sva_inst/a_busy_req_during_req_syn
+                     ../tb/data_sync_ra_mbrx_sva.sv(224)
+                                                        0          3       1090         85       1178          0           2 off
+/tb_top/dut/sva_inst/a_held_high_retrigger
+                     ../tb/data_sync_ra_mbrx_sva.sv(242)
+                                                        0          1       1091         86       1178          0           1 off
+/tb_top/dut/sva_inst/a_known_slow_data
+                     ../tb/data_sync_ra_mbrx_sva.sv(258)
+                                                        0       1147          0         31       1178          0           1 off
+/tb_top/dut/sva_inst/a_known_req_syn
+                     ../tb/data_sync_ra_mbrx_sva.sv(268)
+                                                        0        367          0         25        392          0           1 off
+/tb_top/dut/sva_inst/a_known_inputs
+                     ../tb/data_sync_ra_mbrx_sva.sv(278)
+                                                        0       1147          0         31       1178          0           1 off
+/data_sync_ra_mbrx_pkg/slow_reset_seq/body/immed__27
+                     ..//sequences/data_sync_ra_mbrx_slow_rst_seq.svh(27)
+                                                        0          6          0          0          6          0           0 off
+/data_sync_ra_mbrx_pkg/slow_reset_seq/body/#ublk#176477159#18/immed__21
+                     ..//sequences/data_sync_ra_mbrx_slow_rst_seq.svh(21)
+                                                        0         24          0          0         24          0           0 off
+/data_sync_ra_mbrx_pkg/fast_reset_seq/body/immed__27
+                     ..//sequences/data_sync_ra_mbrx_fast_rst_seq.svh(27)
+                                                        0          5          0          0          5          0           0 off
+/data_sync_ra_mbrx_pkg/fast_reset_seq/body/#ublk#176477159#18/immed__21
+                     ..//sequences/data_sync_ra_mbrx_fast_rst_seq.svh(21)
+                                                        0         30          0          0         30          0           0 off
+/data_sync_ra_mbrx_pkg/fast_idle_wait_seq/body/#ublk#176477159#22/immed__26
+                     ..//sequences/data_sync_ra_mbrx_fast_idle_wait_seq.svh(26)
+                                                        0        296          0          0        296          0           0 off
+/data_sync_ra_mbrx_pkg/fast_req_pulse_seq/body/immed__37
+                     ..//sequences/data_sync_ra_mbrx_fast_req_pulse_seq.svh(37)
+                                                        0         75          0          0         75          0           0 off
+/data_sync_ra_mbrx_pkg/fast_req_pulse_seq/body/immed__26
+                     ..//sequences/data_sync_ra_mbrx_fast_req_pulse_seq.svh(26)
+                                                        0         75          0          0         75          0           0 off
+/data_sync_ra_mbrx_pkg/fast_req_hold_seq/body/immed__39
+                     ..//sequences/data_sync_ra_mbrx_fast_req_hold_seq.svh(39)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/fast_req_hold_seq/body/#ublk#176477159#21/immed__25
+                     ..//sequences/data_sync_ra_mbrx_fast_req_hold_seq.svh(25)
+                                                        0         12          0          0         12          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/apply_coherent_reset/#ublk#176477159#30/immed__31
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(31)
+                                                        0          4          0          0          4          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/apply_coherent_reset/#ublk#176477159#37/immed__38
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(38)
+                                                        0          4          0          0          4          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/wait_for_source_idle/immed__91
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(91)
+                                                        0         69          0          0         69          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/send_normal_transaction/immed__108
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(108)
+                                                        0         17          0          0         17          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_random_traffic/#anonblk#176477159#163#4#/#ublk#176477159#163/immed__167
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(167)
+                                                        0         50          0          0         50          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_random_traffic/#anonblk#176477159#163#4#/#ublk#176477159#163/#ublk#176477159#172/immed__175
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(175)
+                                                        0          5          0          0          5          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_held_high_request_test/immed__197
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(197)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_fast_reset_during_transfer/immed__229
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(229)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_fast_reset_during_transfer/immed__222
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(222)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_slow_reset_during_transfer/immed__254
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(254)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_slow_reset_during_transfer/immed__247
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(247)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_reset_soon_after_request/immed__279
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(279)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_reset_soon_after_request/immed__274
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(274)
+                                                        0          1          0          0          1          0           0 off
+/data_sync_ra_mbrx_pkg/data_sync_reactive_vseq/run_long_idle_test/immed__295
+                     ..//sequences/data_sync_ra_mbrx_reactive_vseq.svh(295)
+                                                        0          1          0          0          1          0           0 off
+
+Total Coverage By Instance (filtered view): 100.00%
+

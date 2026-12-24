@@ -1,0 +1,1385 @@
+Coverage Report by DU with details
+
+=================================================================================
+=== Design Unit: work.All_Lanes_LFSR_MBRX
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        13        13         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for Design Unit work.All_Lanes_LFSR_MBRX
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/All_Lanes_LFSR_MBRX.sv
+------------------------------------IF Branch------------------------------------
+    32                                    268968     Count coming in to IF
+    32              1                        298     
+    32              2                     268670     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                    268968     Count coming in to IF
+    33              1                        298     
+    33              2                     268670     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    42                                    268633     Count coming in to IF
+    42              1                        171     
+    47              1                     268462     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    51                                    268462     Count coming in to IF
+    51              1                     267893     
+    59              1                        255     
+                                             314     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    52                                    267893     Count coming in to IF
+    52              1                     267642     
+    55              1                        251     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    54                                    267642     Count coming in to IF
+    54              1                         58     
+    54              2                     267584     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       4         4         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for Design Unit work.All_Lanes_LFSR_MBRX --
+
+  File ../RTL/All_Lanes_LFSR_MBRX.sv
+----------------Focused Condition View-------------------
+Line       54 Item    1  (ui_cnt_eff == 4095)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       59 Item    1  ((in_mbtrain_eff || SEL_3) || opcode_changed)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      9         9         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for Design Unit work.All_Lanes_LFSR_MBRX --
+
+  File ../RTL/All_Lanes_LFSR_MBRX.sv
+----------------Focused Expression View-----------------
+Line       31 Item    1  (post_rst_sync && (Opcode_Synch != prev_opcode))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       33 Item    1  (opcode_changed? 1'b0: in_mbtrain_test)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       36 Item    1  ((((EN && SEL_3) && (ui_cnt_eff == 4095)) || (~EN && (in_mbtrain_eff || SEL_3))) || (~EN && opcode_changed))
+Expression totals: 5 of 5 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      18        18         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for Design Unit work.All_Lanes_LFSR_MBRX --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/All_Lanes_LFSR_MBRX.sv
+    30              1                     269012     
+    31              1                     269012     
+    32              1                     269012     
+    33              1                     269012     
+    36              1                     269012     
+    41              1                     268633     
+    43              1                        171     
+    44              1                        171     
+    45              1                        171     
+    46              1                        171     
+    48              1                     268462     
+    49              1                     268462     
+    53              1                     267642     
+    54              1                     267642     
+    56              1                        251     
+    57              1                        251     
+    60              1                        255     
+    61              1                        255     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        165       165         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for Design Unit work.All_Lanes_LFSR_MBRX
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                      Opcode_Synch               ENUM type       Value       Count 
+
+Total Node Count     =         95 
+Toggled Node Count   =         95 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (165 of 165 bins)
+
+
+Total Coverage By Design Unit (filtered view): 100.00%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /All_Lanes_LFSR_MBRX_pkg
+=== Design Unit: work.All_Lanes_LFSR_MBRX_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na    94.17%
+        Coverpoints/Crosses         17        na        na        na
+            Covergroup Bins        413       335        78    81.11%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /All_Lanes_LFSR_MBRX_pkg/All_Lanes_LFSR_MBRX_subscriber/All_Lanes_LFSR_MBRX_cg 
+                                                       94.17%        100          -    Uncovered            
+    covered/total bins:                                   335        413          -                      
+    missing/total bins:                                    78        413          -                      
+    % Hit:                                             81.11%        100          -                      
+    Coverpoint cp_RST_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_EN                                  100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_SEL_3                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_Opcode_Synch                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_Opcode_all_values                   100.00%        100          -    Covered              
+        covered/total bins:                                26         26          -                      
+        missing/total bins:                                 0         26          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_Data_In                             100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_Data_Out                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_opcode_change                       100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_post_rst_opcode                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_sel3_midstream_toggle               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_mbtrain_event                       100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_mbtrain_b2b                         100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross cx_rst_en_sel3                               78.12%        100          -    Uncovered            
+        covered/total bins:                                50         64          -                      
+        missing/total bins:                                14         64          -                      
+        % Hit:                                         78.12%        100          -                      
+    Cross cx_en_sel3_datain                            70.53%        100          -    Uncovered            
+        covered/total bins:                                79        112          -                      
+        missing/total bins:                                33        112          -                      
+        % Hit:                                         70.53%        100          -                      
+    Cross cx_opcode_mode                               77.34%        100          -    Uncovered            
+        covered/total bins:                                99        128          -                      
+        missing/total bins:                                29        128          -                      
+        % Hit:                                         77.34%        100          -                      
+    Cross cx_opcode_chg_mode                          100.00%        100          -    Covered              
+        covered/total bins:                                32         32          -                      
+        missing/total bins:                                 0         32          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross cx_post_rst_en                               75.00%        100          -    Uncovered            
+        covered/total bins:                                 6          8          -                      
+        missing/total bins:                                 2          8          -                      
+        % Hit:                                         75.00%        100          -                      
+ Covergroup instance \/All_Lanes_LFSR_MBRX_pkg::All_Lanes_LFSR_MBRX_subscriber::All_Lanes_LFSR_MBRX_cg  
+                                                       94.17%        100          -    Uncovered            
+    covered/total bins:                                   335        413          -                      
+    missing/total bins:                                    78        413          -                      
+    % Hit:                                             81.11%        100          -                      
+    Coverpoint cp_RST_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin reset_asserted                                200          1          -    Covered              
+        bin reset_deasserted                           311117          1          -    Covered              
+        bin rst_release                                    61          1          -    Covered              
+        bin rst_reassert                                   39          1          -    Covered              
+    Coverpoint cp_EN                                  100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled                                     4821          1          -    Covered              
+        bin enabled                                    306496          1          -    Covered              
+        bin en_rise                                       333          1          -    Covered              
+        bin en_fall                                       315          1          -    Covered              
+    Coverpoint cp_SEL_3                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin active_mode                                 43148          1          -    Covered              
+        bin mbtrain_mode                               268169          1          -    Covered              
+        bin sel_0_to_1                                    146          1          -    Covered              
+        bin sel_1_to_0                                    135          1          -    Covered              
+    Coverpoint cp_Opcode_Synch                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin reset_state                                    90          1          -    Covered              
+        bin sbinit                                        320          1          -    Covered              
+        bin mbinit_states                                1097          1          -    Covered              
+        bin mbtrain_states                             267650          1          -    Covered              
+        bin linkinit                                      479          1          -    Covered              
+        bin active_state                                40620          1          -    Covered              
+        bin retrain_err                                   583          1          -    Covered              
+        bin reserved                                      278          1          -    Covered              
+    Coverpoint cp_Opcode_all_values                   100.00%        100          -    Covered              
+        covered/total bins:                                26         26          -                      
+        missing/total bins:                                 0         26          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin valid_ltsm[0]                                  90          1          -    Covered              
+        bin valid_ltsm[1]                                 320          1          -    Covered              
+        bin valid_ltsm[2]                                  38          1          -    Covered              
+        bin valid_ltsm[3]                                  39          1          -    Covered              
+        bin valid_ltsm[4]                                  36          1          -    Covered              
+        bin valid_ltsm[5]                                 190          1          -    Covered              
+        bin valid_ltsm[6]                                 352          1          -    Covered              
+        bin valid_ltsm[7]                                 442          1          -    Covered              
+        bin valid_ltsm[8]                                 319          1          -    Covered              
+        bin valid_ltsm[9]                               57763          1          -    Covered              
+        bin valid_ltsm[10]                                101          1          -    Covered              
+        bin valid_ltsm[11]                                 34          1          -    Covered              
+        bin valid_ltsm[12]                                 37          1          -    Covered              
+        bin valid_ltsm[13]                                 37          1          -    Covered              
+        bin valid_ltsm[14]                                 36          1          -    Covered              
+        bin valid_ltsm[15]                              36935          1          -    Covered              
+        bin valid_ltsm[16]                              41003          1          -    Covered              
+        bin valid_ltsm[17]                              32947          1          -    Covered              
+        bin valid_ltsm[18]                              57395          1          -    Covered              
+        bin valid_ltsm[19]                              41008          1          -    Covered              
+        bin valid_ltsm[20]                                 35          1          -    Covered              
+        bin valid_ltsm[21]                                479          1          -    Covered              
+        bin valid_ltsm[22]                              40620          1          -    Covered              
+        bin valid_ltsm[23]                                349          1          -    Covered              
+        bin valid_ltsm[24]                                234          1          -    Covered              
+        bin reserved_ltsm                                 278          1          -    Covered              
+    Coverpoint cp_Data_In                             100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin all_zeros                                   71539          1          -    Covered              
+        bin all_ones                                    19564          1          -    Covered              
+        bin alt_5555                                    31796          1          -    Covered              
+        bin alt_AAAA                                    51332          1          -    Covered              
+        bin low_range                                   53954          1          -    Covered              
+        bin mid_range                                   30690          1          -    Covered              
+        bin high_range                                  52242          1          -    Covered              
+    Coverpoint cp_Data_Out                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin all_zeros                                   16288          1          -    Covered              
+        bin all_ones                                      415          1          -    Covered              
+        bin non_trivial                                294414          1          -    Covered              
+    Coverpoint cp_opcode_change                       100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin same_opcode                                310796          1          -    Covered              
+        bin changed                                       260          1          -    Covered              
+    Coverpoint cp_post_rst_opcode                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero_opcode                                    44          1          -    Covered              
+        bin nonzero_opcode                                 17          1          -    Covered              
+    Coverpoint cp_sel3_midstream_toggle               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hold                                       306109          1          -    Covered              
+        bin toggled                                        32          1          -    Covered              
+    Coverpoint cp_mbtrain_event                       100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin ui_start                                      126          1          -    Covered              
+        bin ui_mid                                     267458          1          -    Covered              
+        bin ui_4096_end                                    58          1          -    Covered              
+        bin abort_or_gap                                    3          1          -    Covered              
+    Coverpoint cp_mbtrain_b2b                         100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero_gap_next_test                              1          1          -    Covered              
+        bin gapped_or_mode_switch                           1          1          -    Covered              
+        bin state_exit                                     54          1          -    Covered              
+    Cross cx_rst_en_sel3                               78.12%        100          -    Uncovered            
+        covered/total bins:                                50         64          -                      
+        missing/total bins:                                14         64          -                      
+        % Hit:                                         78.12%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <rst_reassert,en_fall,sel_1_to_0>           5          1          -    Covered              
+            bin <rst_reassert,en_fall,active_mode>          8          1          -    Covered              
+            bin <rst_release,en_rise,sel_0_to_1>            2          1          -    Covered              
+            bin <rst_release,enabled,sel_0_to_1>            2          1          -    Covered              
+            bin <rst_release,en_rise,mbtrain_mode>          2          1          -    Covered              
+            bin <rst_release,enabled,mbtrain_mode>          2          1          -    Covered              
+            bin <reset_deasserted,en_fall,sel_1_to_0> 
+                                                           84          1          -    Covered              
+            bin <reset_asserted,en_fall,sel_1_to_0> 
+                                                            7          1          -    Covered              
+            bin <rst_release,en_rise,sel_1_to_0>            1          1          -    Covered              
+            bin <reset_deasserted,en_rise,sel_1_to_0> 
+                                                            5          1          -    Covered              
+            bin <reset_asserted,en_rise,sel_1_to_0> 
+                                                            1          1          -    Covered              
+            bin <rst_release,enabled,sel_1_to_0>            1          1          -    Covered              
+            bin <reset_deasserted,enabled,sel_1_to_0> 
+                                                           22          1          -    Covered              
+            bin <reset_asserted,enabled,sel_1_to_0> 
+                                                            4          1          -    Covered              
+            bin <rst_reassert,disabled,sel_1_to_0>          7          1          -    Covered              
+            bin <rst_release,disabled,sel_1_to_0>           5          1          -    Covered              
+            bin <reset_deasserted,disabled,sel_1_to_0> 
+                                                           93          1          -    Covered              
+            bin <reset_asserted,disabled,sel_1_to_0> 
+                                                           16          1          -    Covered              
+            bin <reset_deasserted,en_fall,sel_0_to_1> 
+                                                            3          1          -    Covered              
+            bin <reset_asserted,en_fall,sel_0_to_1> 
+                                                            3          1          -    Covered              
+            bin <reset_deasserted,en_rise,sel_0_to_1> 
+                                                           95          1          -    Covered              
+            bin <reset_asserted,en_rise,sel_0_to_1> 
+                                                            2          1          -    Covered              
+            bin <reset_deasserted,enabled,sel_0_to_1> 
+                                                          116          1          -    Covered              
+            bin <reset_asserted,enabled,sel_0_to_1> 
+                                                            5          1          -    Covered              
+            bin <rst_reassert,disabled,sel_0_to_1>          5          1          -    Covered              
+            bin <rst_release,disabled,sel_0_to_1>           3          1          -    Covered              
+            bin <reset_deasserted,disabled,sel_0_to_1> 
+                                                           12          1          -    Covered              
+            bin <reset_asserted,disabled,sel_0_to_1> 
+                                                           13          1          -    Covered              
+            bin <reset_deasserted,en_fall,mbtrain_mode> 
+                                                            6          1          -    Covered              
+            bin <reset_asserted,en_fall,mbtrain_mode> 
+                                                            6          1          -    Covered              
+            bin <reset_deasserted,en_rise,mbtrain_mode> 
+                                                           99          1          -    Covered              
+            bin <reset_asserted,en_rise,mbtrain_mode> 
+                                                            4          1          -    Covered              
+            bin <reset_deasserted,enabled,mbtrain_mode> 
+                                                       267642          1          -    Covered              
+            bin <reset_asserted,enabled,mbtrain_mode> 
+                                                            9          1          -    Covered              
+            bin <rst_reassert,disabled,mbtrain_mode> 
+                                                            7          1          -    Covered              
+            bin <rst_release,disabled,mbtrain_mode> 
+                                                            5          1          -    Covered              
+            bin <reset_deasserted,disabled,mbtrain_mode> 
+                                                          497          1          -    Covered              
+            bin <reset_asserted,disabled,mbtrain_mode> 
+                                                           21          1          -    Covered              
+            bin <reset_deasserted,en_fall,active_mode> 
+                                                          292          1          -    Covered              
+            bin <reset_asserted,en_fall,active_mode> 
+                                                           11          1          -    Covered              
+            bin <rst_release,en_rise,active_mode>           2          1          -    Covered              
+            bin <reset_deasserted,en_rise,active_mode> 
+                                                          226          1          -    Covered              
+            bin <reset_asserted,en_rise,active_mode> 
+                                                            4          1          -    Covered              
+            bin <rst_release,enabled,active_mode>           2          1          -    Covered              
+            bin <reset_deasserted,enabled,active_mode> 
+                                                        38835          1          -    Covered              
+            bin <reset_asserted,enabled,active_mode> 
+                                                           10          1          -    Covered              
+            bin <rst_reassert,disabled,active_mode> 
+                                                           32          1          -    Covered              
+            bin <rst_release,disabled,active_mode>         52          1          -    Covered              
+            bin <reset_deasserted,disabled,active_mode> 
+                                                         4143          1          -    Covered              
+            bin <reset_asserted,disabled,active_mode> 
+                                                          160          1          -    Covered              
+            bin <rst_release,en_fall,*>                     0          1          4    ZERO                 
+            bin <rst_reassert,en_rise,*>                    0          1          4    ZERO                 
+            bin <rst_reassert,enabled,*>                    0          1          4    ZERO                 
+            bin <rst_reassert,en_fall,sel_0_to_1>           0          1          1    ZERO                 
+            bin <rst_reassert,en_fall,mbtrain_mode> 
+                                                            0          1          1    ZERO                 
+    Cross cx_en_sel3_datain                            70.53%        100          -    Uncovered            
+        covered/total bins:                                79        112          -                      
+        missing/total bins:                                33        112          -                      
+        % Hit:                                         70.53%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <en_rise,sel_0_to_1,alt_AAAA>              10          1          -    Covered              
+            bin <enabled,sel_0_to_1,alt_AAAA>              10          1          -    Covered              
+            bin <en_rise,mbtrain_mode,alt_AAAA>            10          1          -    Covered              
+            bin <en_rise,active_mode,alt_AAAA>             11          1          -    Covered              
+            bin <enabled,active_mode,alt_AAAA>           2182          1          -    Covered              
+            bin <en_rise,sel_0_to_1,alt_5555>               5          1          -    Covered              
+            bin <enabled,sel_0_to_1,alt_5555>               5          1          -    Covered              
+            bin <en_rise,mbtrain_mode,alt_5555>             5          1          -    Covered              
+            bin <en_rise,active_mode,alt_5555>             11          1          -    Covered              
+            bin <enabled,active_mode,alt_5555>           3124          1          -    Covered              
+            bin <en_rise,active_mode,all_ones>             23          1          -    Covered              
+            bin <en_fall,sel_1_to_0,high_range>            10          1          -    Covered              
+            bin <en_fall,active_mode,high_range>           59          1          -    Covered              
+            bin <enabled,active_mode,all_ones>           3129          1          -    Covered              
+            bin <en_rise,active_mode,all_zeros>            15          1          -    Covered              
+            bin <enabled,active_mode,all_zeros>          1248          1          -    Covered              
+            bin <en_fall,sel_1_to_0,all_zeros>             51          1          -    Covered              
+            bin <disabled,sel_1_to_0,all_zeros>            51          1          -    Covered              
+            bin <en_fall,active_mode,all_zeros>            68          1          -    Covered              
+            bin <enabled,mbtrain_mode,alt_AAAA>         49150          1          -    Covered              
+            bin <enabled,mbtrain_mode,alt_5555>         28672          1          -    Covered              
+            bin <en_rise,sel_0_to_1,all_ones>              12          1          -    Covered              
+            bin <enabled,sel_0_to_1,all_ones>              12          1          -    Covered              
+            bin <en_rise,mbtrain_mode,all_ones>            12          1          -    Covered              
+            bin <enabled,mbtrain_mode,all_ones>         16392          1          -    Covered              
+            bin <en_rise,sel_0_to_1,all_zeros>             22          1          -    Covered              
+            bin <enabled,sel_0_to_1,all_zeros>             22          1          -    Covered              
+            bin <en_rise,mbtrain_mode,all_zeros>           22          1          -    Covered              
+            bin <enabled,mbtrain_mode,all_zeros>        70097          1          -    Covered              
+            bin <disabled,mbtrain_mode,all_ones>            4          1          -    Covered              
+            bin <disabled,sel_0_to_1,all_zeros>             2          1          -    Covered              
+            bin <disabled,mbtrain_mode,all_zeros>           4          1          -    Covered              
+            bin <disabled,active_mode,all_ones>            39          1          -    Covered              
+            bin <disabled,active_mode,all_zeros>          190          1          -    Covered              
+            bin <en_rise,sel_0_to_1,high_range>            13          1          -    Covered              
+            bin <enabled,sel_0_to_1,high_range>            19          1          -    Covered              
+            bin <en_rise,sel_0_to_1,mid_range>             11          1          -    Covered              
+            bin <en_rise,sel_1_to_0,low_range>              2          1          -    Covered              
+            bin <en_rise,sel_1_to_0,high_range>             1          1          -    Covered              
+            bin <enabled,sel_1_to_0,high_range>             8          1          -    Covered              
+            bin <disabled,sel_1_to_0,high_range>           12          1          -    Covered              
+            bin <en_fall,sel_0_to_1,high_range>             2          1          -    Covered              
+            bin <disabled,sel_0_to_1,high_range>            5          1          -    Covered              
+            bin <en_fall,mbtrain_mode,high_range>           2          1          -    Covered              
+            bin <en_rise,mbtrain_mode,high_range>          16          1          -    Covered              
+            bin <enabled,mbtrain_mode,high_range>       33736          1          -    Covered              
+            bin <disabled,mbtrain_mode,high_range>        189          1          -    Covered              
+            bin <en_rise,active_mode,high_range>           98          1          -    Covered              
+            bin <enabled,active_mode,high_range>        16853          1          -    Covered              
+            bin <disabled,active_mode,high_range>        1464          1          -    Covered              
+            bin <en_fall,sel_1_to_0,mid_range>             13          1          -    Covered              
+            bin <en_rise,sel_1_to_0,mid_range>              2          1          -    Covered              
+            bin <enabled,sel_1_to_0,mid_range>              5          1          -    Covered              
+            bin <disabled,sel_1_to_0,mid_range>            16          1          -    Covered              
+            bin <en_fall,sel_0_to_1,mid_range>              1          1          -    Covered              
+            bin <enabled,sel_0_to_1,mid_range>             21          1          -    Covered              
+            bin <disabled,sel_0_to_1,mid_range>             3          1          -    Covered              
+            bin <en_fall,mbtrain_mode,mid_range>            3          1          -    Covered              
+            bin <en_rise,mbtrain_mode,mid_range>           12          1          -    Covered              
+            bin <enabled,mbtrain_mode,mid_range>        24498          1          -    Covered              
+            bin <disabled,mbtrain_mode,mid_range>         123          1          -    Covered              
+            bin <en_fall,active_mode,mid_range>            81          1          -    Covered              
+            bin <en_rise,active_mode,mid_range>            17          1          -    Covered              
+            bin <enabled,active_mode,mid_range>          5091          1          -    Covered              
+            bin <disabled,active_mode,mid_range>          978          1          -    Covered              
+            bin <en_fall,sel_1_to_0,low_range>             10          1          -    Covered              
+            bin <enabled,sel_1_to_0,low_range>              9          1          -    Covered              
+            bin <disabled,sel_1_to_0,low_range>            14          1          -    Covered              
+            bin <en_rise,sel_0_to_1,low_range>             22          1          -    Covered              
+            bin <enabled,sel_0_to_1,low_range>             27          1          -    Covered              
+            bin <disabled,sel_0_to_1,low_range>             2          1          -    Covered              
+            bin <en_fall,mbtrain_mode,low_range>            1          1          -    Covered              
+            bin <en_rise,mbtrain_mode,low_range>           22          1          -    Covered              
+            bin <enabled,mbtrain_mode,low_range>        45097          1          -    Covered              
+            bin <disabled,mbtrain_mode,low_range>         177          1          -    Covered              
+            bin <en_fall,active_mode,low_range>            84          1          -    Covered              
+            bin <en_rise,active_mode,low_range>            51          1          -    Covered              
+            bin <enabled,active_mode,low_range>          7208          1          -    Covered              
+            bin <disabled,active_mode,low_range>         1472          1          -    Covered              
+            bin <en_fall,*,alt_AAAA>                        0          1          4    ZERO                 
+            bin <disabled,*,alt_AAAA>                       0          1          4    ZERO                 
+            bin <en_fall,*,alt_5555>                        0          1          4    ZERO                 
+            bin <disabled,*,alt_5555>                       0          1          4    ZERO                 
+            bin <en_fall,*,all_ones>                        0          1          4    ZERO                 
+            bin <*,sel_1_to_0,alt_AAAA>                     0          1          4    ZERO                 
+            bin <*,sel_1_to_0,alt_5555>                     0          1          4    ZERO                 
+            bin <*,sel_1_to_0,all_ones>                     0          1          4    ZERO                 
+            bin <en_fall,sel_0_to_1,low_range>              0          1          1    ZERO                 
+            bin <disabled,sel_0_to_1,all_ones>              0          1          1    ZERO                 
+            bin <en_rise,sel_1_to_0,all_zeros>              0          1          1    ZERO                 
+            bin <enabled,sel_1_to_0,all_zeros>              0          1          1    ZERO                 
+            bin <en_fall,sel_0_to_1,all_zeros>              0          1          1    ZERO                 
+            bin <en_fall,mbtrain_mode,all_zeros>            0          1          1    ZERO                 
+    Cross cx_opcode_mode                               77.34%        100          -    Uncovered            
+        covered/total bins:                                99        128          -                      
+        missing/total bins:                                29        128          -                      
+        % Hit:                                         77.34%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <sbinit,en_fall,sel_1_to_0>                 1          1          -    Covered              
+            bin <sbinit,disabled,sel_1_to_0>                1          1          -    Covered              
+            bin <sbinit,en_rise,active_mode>                1          1          -    Covered              
+            bin <sbinit,enabled,active_mode>               32          1          -    Covered              
+            bin <reserved,en_fall,sel_1_to_0>               3          1          -    Covered              
+            bin <active_state,en_fall,sel_1_to_0>          27          1          -    Covered              
+            bin <reserved,disabled,sel_1_to_0>              3          1          -    Covered              
+            bin <active_state,disabled,sel_1_to_0>         27          1          -    Covered              
+            bin <reserved,en_rise,sel_0_to_1>               4          1          -    Covered              
+            bin <linkinit,en_rise,sel_0_to_1>               1          1          -    Covered              
+            bin <mbinit_states,en_rise,sel_0_to_1>          3          1          -    Covered              
+            bin <sbinit,en_rise,sel_0_to_1>                 1          1          -    Covered              
+            bin <reserved,enabled,sel_0_to_1>               4          1          -    Covered              
+            bin <linkinit,enabled,sel_0_to_1>               1          1          -    Covered              
+            bin <sbinit,enabled,sel_0_to_1>                 2          1          -    Covered              
+            bin <reserved,en_rise,mbtrain_mode>             4          1          -    Covered              
+            bin <linkinit,en_rise,mbtrain_mode>             1          1          -    Covered              
+            bin <sbinit,en_rise,mbtrain_mode>               1          1          -    Covered              
+            bin <reserved,enabled,mbtrain_mode>           127          1          -    Covered              
+            bin <linkinit,enabled,mbtrain_mode>            32          1          -    Covered              
+            bin <sbinit,enabled,mbtrain_mode>              64          1          -    Covered              
+            bin <reserved,en_fall,active_mode>              8          1          -    Covered              
+            bin <sbinit,en_fall,active_mode>                3          1          -    Covered              
+            bin <reserved,en_rise,active_mode>              3          1          -    Covered              
+            bin <retrain_err,en_rise,active_mode>           1          1          -    Covered              
+            bin <reserved,enabled,active_mode>             96          1          -    Covered              
+            bin <retrain_err,enabled,active_mode>          32          1          -    Covered              
+            bin <reserved,disabled,active_mode>            55          1          -    Covered              
+            bin <active_state,enabled,sel_0_to_1>          14          1          -    Covered              
+            bin <active_state,enabled,mbtrain_mode> 
+                                                           32          1          -    Covered              
+            bin <linkinit,en_fall,sel_1_to_0>               3          1          -    Covered              
+            bin <linkinit,disabled,sel_1_to_0>              3          1          -    Covered              
+            bin <linkinit,en_fall,active_mode>              5          1          -    Covered              
+            bin <linkinit,disabled,active_mode>           446          1          -    Covered              
+            bin <active_state,en_fall,active_mode>        212          1          -    Covered              
+            bin <active_state,en_rise,sel_1_to_0>           1          1          -    Covered              
+            bin <active_state,enabled,sel_1_to_0>          16          1          -    Covered              
+            bin <active_state,disabled,mbtrain_mode> 
+                                                          136          1          -    Covered              
+            bin <active_state,en_rise,active_mode>        206          1          -    Covered              
+            bin <active_state,enabled,active_mode>      38409          1          -    Covered              
+            bin <active_state,disabled,active_mode> 
+                                                         2043          1          -    Covered              
+            bin <reset_state,en_fall,sel_1_to_0>            1          1          -    Covered              
+            bin <reset_state,en_rise,sel_1_to_0>            1          1          -    Covered              
+            bin <reset_state,enabled,sel_1_to_0>            1          1          -    Covered              
+            bin <reset_state,en_fall,sel_0_to_1>            1          1          -    Covered              
+            bin <retrain_err,en_rise,sel_0_to_1>            2          1          -    Covered              
+            bin <reset_state,en_rise,sel_0_to_1>            1          1          -    Covered              
+            bin <retrain_err,enabled,sel_0_to_1>            2          1          -    Covered              
+            bin <reset_state,enabled,sel_0_to_1>            1          1          -    Covered              
+            bin <reset_state,disabled,sel_0_to_1>           2          1          -    Covered              
+            bin <reset_state,en_fall,mbtrain_mode>          1          1          -    Covered              
+            bin <retrain_err,en_rise,mbtrain_mode>          2          1          -    Covered              
+            bin <reset_state,en_rise,mbtrain_mode>          1          1          -    Covered              
+            bin <reset_state,enabled,mbtrain_mode>          2          1          -    Covered              
+            bin <reset_state,disabled,mbtrain_mode> 
+                                                            2          1          -    Covered              
+            bin <reset_state,en_fall,active_mode>           1          1          -    Covered              
+            bin <reset_state,en_rise,active_mode>           3          1          -    Covered              
+            bin <reset_state,enabled,active_mode>          35          1          -    Covered              
+            bin <retrain_err,en_fall,sel_1_to_0>            4          1          -    Covered              
+            bin <mbtrain_states,en_fall,sel_1_to_0> 
+                                                           38          1          -    Covered              
+            bin <mbinit_states,en_fall,sel_1_to_0>          7          1          -    Covered              
+            bin <mbtrain_states,en_rise,sel_1_to_0> 
+                                                            3          1          -    Covered              
+            bin <mbtrain_states,enabled,sel_1_to_0> 
+                                                            3          1          -    Covered              
+            bin <mbinit_states,enabled,sel_1_to_0>          2          1          -    Covered              
+            bin <retrain_err,disabled,sel_1_to_0>           5          1          -    Covered              
+            bin <mbtrain_states,disabled,sel_1_to_0> 
+                                                           41          1          -    Covered              
+            bin <mbinit_states,disabled,sel_1_to_0> 
+                                                           10          1          -    Covered              
+            bin <reset_state,disabled,sel_1_to_0>           3          1          -    Covered              
+            bin <mbinit_states,en_fall,sel_0_to_1>          2          1          -    Covered              
+            bin <mbtrain_states,en_rise,sel_0_to_1> 
+                                                           83          1          -    Covered              
+            bin <mbtrain_states,enabled,sel_0_to_1> 
+                                                           85          1          -    Covered              
+            bin <mbinit_states,enabled,sel_0_to_1>          7          1          -    Covered              
+            bin <retrain_err,disabled,sel_0_to_1>           2          1          -    Covered              
+            bin <linkinit,disabled,sel_0_to_1>              1          1          -    Covered              
+            bin <mbtrain_states,disabled,sel_0_to_1> 
+                                                            3          1          -    Covered              
+            bin <mbinit_states,disabled,sel_0_to_1> 
+                                                            4          1          -    Covered              
+            bin <mbtrain_states,en_fall,mbtrain_mode> 
+                                                            1          1          -    Covered              
+            bin <mbinit_states,en_fall,mbtrain_mode> 
+                                                            4          1          -    Covered              
+            bin <mbtrain_states,en_rise,mbtrain_mode> 
+                                                           85          1          -    Covered              
+            bin <mbinit_states,en_rise,mbtrain_mode> 
+                                                            5          1          -    Covered              
+            bin <retrain_err,enabled,mbtrain_mode>         96          1          -    Covered              
+            bin <mbtrain_states,enabled,mbtrain_mode> 
+                                                       267156          1          -    Covered              
+            bin <mbinit_states,enabled,mbtrain_mode> 
+                                                          133          1          -    Covered              
+            bin <retrain_err,disabled,mbtrain_mode> 
+                                                            2          1          -    Covered              
+            bin <linkinit,disabled,mbtrain_mode>            1          1          -    Covered              
+            bin <mbtrain_states,disabled,mbtrain_mode> 
+                                                           76          1          -    Covered              
+            bin <mbinit_states,disabled,mbtrain_mode> 
+                                                          280          1          -    Covered              
+            bin <retrain_err,en_fall,active_mode>           9          1          -    Covered              
+            bin <mbtrain_states,en_fall,active_mode> 
+                                                           44          1          -    Covered              
+            bin <mbinit_states,en_fall,active_mode> 
+                                                           10          1          -    Covered              
+            bin <mbtrain_states,en_rise,active_mode> 
+                                                            7          1          -    Covered              
+            bin <mbinit_states,en_rise,active_mode> 
+                                                            5          1          -    Covered              
+            bin <mbtrain_states,enabled,active_mode> 
+                                                          100          1          -    Covered              
+            bin <mbinit_states,enabled,active_mode> 
+                                                          131          1          -    Covered              
+            bin <retrain_err,disabled,active_mode>        453          1          -    Covered              
+            bin <mbtrain_states,disabled,active_mode> 
+                                                          318          1          -    Covered              
+            bin <mbinit_states,disabled,active_mode> 
+                                                          553          1          -    Covered              
+            bin <sbinit,disabled,active_mode>             224          1          -    Covered              
+            bin <reset_state,disabled,active_mode>         51          1          -    Covered              
+            bin <reserved,en_rise,sel_1_to_0>               0          1          1    ZERO                 
+            bin <retrain_err,en_rise,sel_1_to_0>            0          1          1    ZERO                 
+            bin <linkinit,en_rise,sel_1_to_0>               0          1          1    ZERO                 
+            bin <mbinit_states,en_rise,sel_1_to_0>          0          1          1    ZERO                 
+            bin <sbinit,en_rise,sel_1_to_0>                 0          1          1    ZERO                 
+            bin <reserved,enabled,sel_1_to_0>               0          1          1    ZERO                 
+            bin <retrain_err,enabled,sel_1_to_0>            0          1          1    ZERO                 
+            bin <linkinit,enabled,sel_1_to_0>               0          1          1    ZERO                 
+            bin <sbinit,enabled,sel_1_to_0>                 0          1          1    ZERO                 
+            bin <reserved,en_fall,sel_0_to_1>               0          1          1    ZERO                 
+            bin <retrain_err,en_fall,sel_0_to_1>            0          1          1    ZERO                 
+            bin <active_state,en_fall,sel_0_to_1>           0          1          1    ZERO                 
+            bin <linkinit,en_fall,sel_0_to_1>               0          1          1    ZERO                 
+            bin <mbtrain_states,en_fall,sel_0_to_1> 
+                                                            0          1          1    ZERO                 
+            bin <sbinit,en_fall,sel_0_to_1>                 0          1          1    ZERO                 
+            bin <active_state,en_rise,sel_0_to_1>           0          1          1    ZERO                 
+            bin <reserved,disabled,sel_0_to_1>              0          1          1    ZERO                 
+            bin <active_state,disabled,sel_0_to_1>          0          1          1    ZERO                 
+            bin <sbinit,disabled,sel_0_to_1>                0          1          1    ZERO                 
+            bin <reserved,en_fall,mbtrain_mode>             0          1          1    ZERO                 
+            bin <retrain_err,en_fall,mbtrain_mode>          0          1          1    ZERO                 
+            bin <active_state,en_fall,mbtrain_mode> 
+                                                            0          1          1    ZERO                 
+            bin <linkinit,en_fall,mbtrain_mode>             0          1          1    ZERO                 
+            bin <sbinit,en_fall,mbtrain_mode>               0          1          1    ZERO                 
+            bin <active_state,en_rise,mbtrain_mode> 
+                                                            0          1          1    ZERO                 
+            bin <reserved,disabled,mbtrain_mode>            0          1          1    ZERO                 
+            bin <sbinit,disabled,mbtrain_mode>              0          1          1    ZERO                 
+            bin <linkinit,en_rise,active_mode>              0          1          1    ZERO                 
+            bin <linkinit,enabled,active_mode>              0          1          1    ZERO                 
+    Cross cx_opcode_chg_mode                          100.00%        100          -    Covered              
+        covered/total bins:                                32         32          -                      
+        missing/total bins:                                 0         32          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <same_opcode,en_fall,sel_1_to_0>            3          1          -    Covered              
+            bin <same_opcode,en_rise,sel_1_to_0>            2          1          -    Covered              
+            bin <same_opcode,enabled,sel_1_to_0>           16          1          -    Covered              
+            bin <same_opcode,disabled,sel_1_to_0>           4          1          -    Covered              
+            bin <same_opcode,en_fall,sel_0_to_1>            1          1          -    Covered              
+            bin <same_opcode,en_rise,sel_0_to_1>           92          1          -    Covered              
+            bin <same_opcode,enabled,sel_0_to_1>          110          1          -    Covered              
+            bin <same_opcode,en_fall,mbtrain_mode>          1          1          -    Covered              
+            bin <same_opcode,en_rise,mbtrain_mode>         92          1          -    Covered              
+            bin <same_opcode,enabled,mbtrain_mode>     267627          1          -    Covered              
+            bin <same_opcode,en_fall,active_mode>         188          1          -    Covered              
+            bin <same_opcode,en_rise,active_mode>         220          1          -    Covered              
+            bin <same_opcode,enabled,active_mode>       38826          1          -    Covered              
+            bin <same_opcode,disabled,active_mode>       3869          1          -    Covered              
+            bin <changed,en_fall,sel_1_to_0>               81          1          -    Covered              
+            bin <changed,en_rise,sel_1_to_0>                2          1          -    Covered              
+            bin <changed,enabled,sel_1_to_0>                5          1          -    Covered              
+            bin <changed,disabled,sel_1_to_0>              84          1          -    Covered              
+            bin <changed,en_fall,sel_0_to_1>                2          1          -    Covered              
+            bin <changed,en_rise,sel_0_to_1>                1          1          -    Covered              
+            bin <changed,enabled,sel_0_to_1>                4          1          -    Covered              
+            bin <changed,disabled,sel_0_to_1>               6          1          -    Covered              
+            bin <same_opcode,disabled,sel_0_to_1>           3          1          -    Covered              
+            bin <changed,en_fall,mbtrain_mode>              5          1          -    Covered              
+            bin <changed,en_rise,mbtrain_mode>              5          1          -    Covered              
+            bin <changed,enabled,mbtrain_mode>             13          1          -    Covered              
+            bin <changed,disabled,mbtrain_mode>            18          1          -    Covered              
+            bin <same_opcode,disabled,mbtrain_mode> 
+                                                          474          1          -    Covered              
+            bin <changed,en_fall,active_mode>             104          1          -    Covered              
+            bin <changed,en_rise,active_mode>               4          1          -    Covered              
+            bin <changed,enabled,active_mode>               7          1          -    Covered              
+            bin <changed,disabled,active_mode>            222          1          -    Covered              
+    Cross cx_post_rst_en                               75.00%        100          -    Uncovered            
+        covered/total bins:                                 6          8          -                      
+        missing/total bins:                                 2          8          -                      
+        % Hit:                                         75.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <zero_opcode,en_rise>                       1          1          -    Covered              
+            bin <zero_opcode,enabled>                       1          1          -    Covered              
+            bin <nonzero_opcode,en_rise>                    3          1          -    Covered              
+            bin <nonzero_opcode,enabled>                    3          1          -    Covered              
+            bin <nonzero_opcode,disabled>                  14          1          -    Covered              
+            bin <zero_opcode,disabled>                     43          1          -    Covered              
+            bin <*,en_fall>                                 0          1          2    ZERO                 
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /All_Lanes_LFSR_MBRX_pkg/All_Lanes_LFSR_MBRX_subscriber/All_Lanes_LFSR_MBRX_cg 
+                                                       94.17%        100          -    Uncovered            
+    covered/total bins:                                   335        413          -                      
+    missing/total bins:                                    78        413          -                      
+    % Hit:                                             81.11%        100          -                      
+    Coverpoint cp_RST_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_EN                                  100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_SEL_3                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_Opcode_Synch                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_Opcode_all_values                   100.00%        100          -    Covered              
+        covered/total bins:                                26         26          -                      
+        missing/total bins:                                 0         26          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_Data_In                             100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_Data_Out                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_opcode_change                       100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_post_rst_opcode                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_sel3_midstream_toggle               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_mbtrain_event                       100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_mbtrain_b2b                         100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross cx_rst_en_sel3                               78.12%        100          -    Uncovered            
+        covered/total bins:                                50         64          -                      
+        missing/total bins:                                14         64          -                      
+        % Hit:                                         78.12%        100          -                      
+    Cross cx_en_sel3_datain                            70.53%        100          -    Uncovered            
+        covered/total bins:                                79        112          -                      
+        missing/total bins:                                33        112          -                      
+        % Hit:                                         70.53%        100          -                      
+    Cross cx_opcode_mode                               77.34%        100          -    Uncovered            
+        covered/total bins:                                99        128          -                      
+        missing/total bins:                                29        128          -                      
+        % Hit:                                         77.34%        100          -                      
+    Cross cx_opcode_chg_mode                          100.00%        100          -    Covered              
+        covered/total bins:                                32         32          -                      
+        missing/total bins:                                 0         32          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross cx_post_rst_en                               75.00%        100          -    Uncovered            
+        covered/total bins:                                 6          8          -                      
+        missing/total bins:                                 2          8          -                      
+        % Hit:                                         75.00%        100          -                      
+ Covergroup instance \/All_Lanes_LFSR_MBRX_pkg::All_Lanes_LFSR_MBRX_subscriber::All_Lanes_LFSR_MBRX_cg  
+                                                       94.17%        100          -    Uncovered            
+    covered/total bins:                                   335        413          -                      
+    missing/total bins:                                    78        413          -                      
+    % Hit:                                             81.11%        100          -                      
+    Coverpoint cp_RST_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin reset_asserted                                200          1          -    Covered              
+        bin reset_deasserted                           311117          1          -    Covered              
+        bin rst_release                                    61          1          -    Covered              
+        bin rst_reassert                                   39          1          -    Covered              
+    Coverpoint cp_EN                                  100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin disabled                                     4821          1          -    Covered              
+        bin enabled                                    306496          1          -    Covered              
+        bin en_rise                                       333          1          -    Covered              
+        bin en_fall                                       315          1          -    Covered              
+    Coverpoint cp_SEL_3                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin active_mode                                 43148          1          -    Covered              
+        bin mbtrain_mode                               268169          1          -    Covered              
+        bin sel_0_to_1                                    146          1          -    Covered              
+        bin sel_1_to_0                                    135          1          -    Covered              
+    Coverpoint cp_Opcode_Synch                        100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin reset_state                                    90          1          -    Covered              
+        bin sbinit                                        320          1          -    Covered              
+        bin mbinit_states                                1097          1          -    Covered              
+        bin mbtrain_states                             267650          1          -    Covered              
+        bin linkinit                                      479          1          -    Covered              
+        bin active_state                                40620          1          -    Covered              
+        bin retrain_err                                   583          1          -    Covered              
+        bin reserved                                      278          1          -    Covered              
+    Coverpoint cp_Opcode_all_values                   100.00%        100          -    Covered              
+        covered/total bins:                                26         26          -                      
+        missing/total bins:                                 0         26          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin valid_ltsm[0]                                  90          1          -    Covered              
+        bin valid_ltsm[1]                                 320          1          -    Covered              
+        bin valid_ltsm[2]                                  38          1          -    Covered              
+        bin valid_ltsm[3]                                  39          1          -    Covered              
+        bin valid_ltsm[4]                                  36          1          -    Covered              
+        bin valid_ltsm[5]                                 190          1          -    Covered              
+        bin valid_ltsm[6]                                 352          1          -    Covered              
+        bin valid_ltsm[7]                                 442          1          -    Covered              
+        bin valid_ltsm[8]                                 319          1          -    Covered              
+        bin valid_ltsm[9]                               57763          1          -    Covered              
+        bin valid_ltsm[10]                                101          1          -    Covered              
+        bin valid_ltsm[11]                                 34          1          -    Covered              
+        bin valid_ltsm[12]                                 37          1          -    Covered              
+        bin valid_ltsm[13]                                 37          1          -    Covered              
+        bin valid_ltsm[14]                                 36          1          -    Covered              
+        bin valid_ltsm[15]                              36935          1          -    Covered              
+        bin valid_ltsm[16]                              41003          1          -    Covered              
+        bin valid_ltsm[17]                              32947          1          -    Covered              
+        bin valid_ltsm[18]                              57395          1          -    Covered              
+        bin valid_ltsm[19]                              41008          1          -    Covered              
+        bin valid_ltsm[20]                                 35          1          -    Covered              
+        bin valid_ltsm[21]                                479          1          -    Covered              
+        bin valid_ltsm[22]                              40620          1          -    Covered              
+        bin valid_ltsm[23]                                349          1          -    Covered              
+        bin valid_ltsm[24]                                234          1          -    Covered              
+        bin reserved_ltsm                                 278          1          -    Covered              
+    Coverpoint cp_Data_In                             100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin all_zeros                                   71539          1          -    Covered              
+        bin all_ones                                    19564          1          -    Covered              
+        bin alt_5555                                    31796          1          -    Covered              
+        bin alt_AAAA                                    51332          1          -    Covered              
+        bin low_range                                   53954          1          -    Covered              
+        bin mid_range                                   30690          1          -    Covered              
+        bin high_range                                  52242          1          -    Covered              
+    Coverpoint cp_Data_Out                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin all_zeros                                   16288          1          -    Covered              
+        bin all_ones                                      415          1          -    Covered              
+        bin non_trivial                                294414          1          -    Covered              
+    Coverpoint cp_opcode_change                       100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin same_opcode                                310796          1          -    Covered              
+        bin changed                                       260          1          -    Covered              
+    Coverpoint cp_post_rst_opcode                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero_opcode                                    44          1          -    Covered              
+        bin nonzero_opcode                                 17          1          -    Covered              
+    Coverpoint cp_sel3_midstream_toggle               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hold                                       306109          1          -    Covered              
+        bin toggled                                        32          1          -    Covered              
+    Coverpoint cp_mbtrain_event                       100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin ui_start                                      126          1          -    Covered              
+        bin ui_mid                                     267458          1          -    Covered              
+        bin ui_4096_end                                    58          1          -    Covered              
+        bin abort_or_gap                                    3          1          -    Covered              
+    Coverpoint cp_mbtrain_b2b                         100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin zero_gap_next_test                              1          1          -    Covered              
+        bin gapped_or_mode_switch                           1          1          -    Covered              
+        bin state_exit                                     54          1          -    Covered              
+    Cross cx_rst_en_sel3                               78.12%        100          -    Uncovered            
+        covered/total bins:                                50         64          -                      
+        missing/total bins:                                14         64          -                      
+        % Hit:                                         78.12%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <rst_reassert,en_fall,sel_1_to_0>           5          1          -    Covered              
+            bin <rst_reassert,en_fall,active_mode>          8          1          -    Covered              
+            bin <rst_release,en_rise,sel_0_to_1>            2          1          -    Covered              
+            bin <rst_release,enabled,sel_0_to_1>            2          1          -    Covered              
+            bin <rst_release,en_rise,mbtrain_mode>          2          1          -    Covered              
+            bin <rst_release,enabled,mbtrain_mode>          2          1          -    Covered              
+            bin <reset_deasserted,en_fall,sel_1_to_0> 
+                                                           84          1          -    Covered              
+            bin <reset_asserted,en_fall,sel_1_to_0> 
+                                                            7          1          -    Covered              
+            bin <rst_release,en_rise,sel_1_to_0>            1          1          -    Covered              
+            bin <reset_deasserted,en_rise,sel_1_to_0> 
+                                                            5          1          -    Covered              
+            bin <reset_asserted,en_rise,sel_1_to_0> 
+                                                            1          1          -    Covered              
+            bin <rst_release,enabled,sel_1_to_0>            1          1          -    Covered              
+            bin <reset_deasserted,enabled,sel_1_to_0> 
+                                                           22          1          -    Covered              
+            bin <reset_asserted,enabled,sel_1_to_0> 
+                                                            4          1          -    Covered              
+            bin <rst_reassert,disabled,sel_1_to_0>          7          1          -    Covered              
+            bin <rst_release,disabled,sel_1_to_0>           5          1          -    Covered              
+            bin <reset_deasserted,disabled,sel_1_to_0> 
+                                                           93          1          -    Covered              
+            bin <reset_asserted,disabled,sel_1_to_0> 
+                                                           16          1          -    Covered              
+            bin <reset_deasserted,en_fall,sel_0_to_1> 
+                                                            3          1          -    Covered              
+            bin <reset_asserted,en_fall,sel_0_to_1> 
+                                                            3          1          -    Covered              
+            bin <reset_deasserted,en_rise,sel_0_to_1> 
+                                                           95          1          -    Covered              
+            bin <reset_asserted,en_rise,sel_0_to_1> 
+                                                            2          1          -    Covered              
+            bin <reset_deasserted,enabled,sel_0_to_1> 
+                                                          116          1          -    Covered              
+            bin <reset_asserted,enabled,sel_0_to_1> 
+                                                            5          1          -    Covered              
+            bin <rst_reassert,disabled,sel_0_to_1>          5          1          -    Covered              
+            bin <rst_release,disabled,sel_0_to_1>           3          1          -    Covered              
+            bin <reset_deasserted,disabled,sel_0_to_1> 
+                                                           12          1          -    Covered              
+            bin <reset_asserted,disabled,sel_0_to_1> 
+                                                           13          1          -    Covered              
+            bin <reset_deasserted,en_fall,mbtrain_mode> 
+                                                            6          1          -    Covered              
+            bin <reset_asserted,en_fall,mbtrain_mode> 
+                                                            6          1          -    Covered              
+            bin <reset_deasserted,en_rise,mbtrain_mode> 
+                                                           99          1          -    Covered              
+            bin <reset_asserted,en_rise,mbtrain_mode> 
+                                                            4          1          -    Covered              
+            bin <reset_deasserted,enabled,mbtrain_mode> 
+                                                       267642          1          -    Covered              
+            bin <reset_asserted,enabled,mbtrain_mode> 
+                                                            9          1          -    Covered              
+            bin <rst_reassert,disabled,mbtrain_mode> 
+                                                            7          1          -    Covered              
+            bin <rst_release,disabled,mbtrain_mode> 
+                                                            5          1          -    Covered              
+            bin <reset_deasserted,disabled,mbtrain_mode> 
+                                                          497          1          -    Covered              
+            bin <reset_asserted,disabled,mbtrain_mode> 
+                                                           21          1          -    Covered              
+            bin <reset_deasserted,en_fall,active_mode> 
+                                                          292          1          -    Covered              
+            bin <reset_asserted,en_fall,active_mode> 
+                                                           11          1          -    Covered              
+            bin <rst_release,en_rise,active_mode>           2          1          -    Covered              
+            bin <reset_deasserted,en_rise,active_mode> 
+                                                          226          1          -    Covered              
+            bin <reset_asserted,en_rise,active_mode> 
+                                                            4          1          -    Covered              
+            bin <rst_release,enabled,active_mode>           2          1          -    Covered              
+            bin <reset_deasserted,enabled,active_mode> 
+                                                        38835          1          -    Covered              
+            bin <reset_asserted,enabled,active_mode> 
+                                                           10          1          -    Covered              
+            bin <rst_reassert,disabled,active_mode> 
+                                                           32          1          -    Covered              
+            bin <rst_release,disabled,active_mode>         52          1          -    Covered              
+            bin <reset_deasserted,disabled,active_mode> 
+                                                         4143          1          -    Covered              
+            bin <reset_asserted,disabled,active_mode> 
+                                                          160          1          -    Covered              
+            bin <rst_release,en_fall,*>                     0          1          4    ZERO                 
+            bin <rst_reassert,en_rise,*>                    0          1          4    ZERO                 
+            bin <rst_reassert,enabled,*>                    0          1          4    ZERO                 
+            bin <rst_reassert,en_fall,sel_0_to_1>           0          1          1    ZERO                 
+            bin <rst_reassert,en_fall,mbtrain_mode> 
+                                                            0          1          1    ZERO                 
+    Cross cx_en_sel3_datain                            70.53%        100          -    Uncovered            
+        covered/total bins:                                79        112          -                      
+        missing/total bins:                                33        112          -                      
+        % Hit:                                         70.53%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <en_rise,sel_0_to_1,alt_AAAA>              10          1          -    Covered              
+            bin <enabled,sel_0_to_1,alt_AAAA>              10          1          -    Covered              
+            bin <en_rise,mbtrain_mode,alt_AAAA>            10          1          -    Covered              
+            bin <en_rise,active_mode,alt_AAAA>             11          1          -    Covered              
+            bin <enabled,active_mode,alt_AAAA>           2182          1          -    Covered              
+            bin <en_rise,sel_0_to_1,alt_5555>               5          1          -    Covered              
+            bin <enabled,sel_0_to_1,alt_5555>               5          1          -    Covered              
+            bin <en_rise,mbtrain_mode,alt_5555>             5          1          -    Covered              
+            bin <en_rise,active_mode,alt_5555>             11          1          -    Covered              
+            bin <enabled,active_mode,alt_5555>           3124          1          -    Covered              
+            bin <en_rise,active_mode,all_ones>             23          1          -    Covered              
+            bin <en_fall,sel_1_to_0,high_range>            10          1          -    Covered              
+            bin <en_fall,active_mode,high_range>           59          1          -    Covered              
+            bin <enabled,active_mode,all_ones>           3129          1          -    Covered              
+            bin <en_rise,active_mode,all_zeros>            15          1          -    Covered              
+            bin <enabled,active_mode,all_zeros>          1248          1          -    Covered              
+            bin <en_fall,sel_1_to_0,all_zeros>             51          1          -    Covered              
+            bin <disabled,sel_1_to_0,all_zeros>            51          1          -    Covered              
+            bin <en_fall,active_mode,all_zeros>            68          1          -    Covered              
+            bin <enabled,mbtrain_mode,alt_AAAA>         49150          1          -    Covered              
+            bin <enabled,mbtrain_mode,alt_5555>         28672          1          -    Covered              
+            bin <en_rise,sel_0_to_1,all_ones>              12          1          -    Covered              
+            bin <enabled,sel_0_to_1,all_ones>              12          1          -    Covered              
+            bin <en_rise,mbtrain_mode,all_ones>            12          1          -    Covered              
+            bin <enabled,mbtrain_mode,all_ones>         16392          1          -    Covered              
+            bin <en_rise,sel_0_to_1,all_zeros>             22          1          -    Covered              
+            bin <enabled,sel_0_to_1,all_zeros>             22          1          -    Covered              
+            bin <en_rise,mbtrain_mode,all_zeros>           22          1          -    Covered              
+            bin <enabled,mbtrain_mode,all_zeros>        70097          1          -    Covered              
+            bin <disabled,mbtrain_mode,all_ones>            4          1          -    Covered              
+            bin <disabled,sel_0_to_1,all_zeros>             2          1          -    Covered              
+            bin <disabled,mbtrain_mode,all_zeros>           4          1          -    Covered              
+            bin <disabled,active_mode,all_ones>            39          1          -    Covered              
+            bin <disabled,active_mode,all_zeros>          190          1          -    Covered              
+            bin <en_rise,sel_0_to_1,high_range>            13          1          -    Covered              
+            bin <enabled,sel_0_to_1,high_range>            19          1          -    Covered              
+            bin <en_rise,sel_0_to_1,mid_range>             11          1          -    Covered              
+            bin <en_rise,sel_1_to_0,low_range>              2          1          -    Covered              
+            bin <en_rise,sel_1_to_0,high_range>             1          1          -    Covered              
+            bin <enabled,sel_1_to_0,high_range>             8          1          -    Covered              
+            bin <disabled,sel_1_to_0,high_range>           12          1          -    Covered              
+            bin <en_fall,sel_0_to_1,high_range>             2          1          -    Covered              
+            bin <disabled,sel_0_to_1,high_range>            5          1          -    Covered              
+            bin <en_fall,mbtrain_mode,high_range>           2          1          -    Covered              
+            bin <en_rise,mbtrain_mode,high_range>          16          1          -    Covered              
+            bin <enabled,mbtrain_mode,high_range>       33736          1          -    Covered              
+            bin <disabled,mbtrain_mode,high_range>        189          1          -    Covered              
+            bin <en_rise,active_mode,high_range>           98          1          -    Covered              
+            bin <enabled,active_mode,high_range>        16853          1          -    Covered              
+            bin <disabled,active_mode,high_range>        1464          1          -    Covered              
+            bin <en_fall,sel_1_to_0,mid_range>             13          1          -    Covered              
+            bin <en_rise,sel_1_to_0,mid_range>              2          1          -    Covered              
+            bin <enabled,sel_1_to_0,mid_range>              5          1          -    Covered              
+            bin <disabled,sel_1_to_0,mid_range>            16          1          -    Covered              
+            bin <en_fall,sel_0_to_1,mid_range>              1          1          -    Covered              
+            bin <enabled,sel_0_to_1,mid_range>             21          1          -    Covered              
+            bin <disabled,sel_0_to_1,mid_range>             3          1          -    Covered              
+            bin <en_fall,mbtrain_mode,mid_range>            3          1          -    Covered              
+            bin <en_rise,mbtrain_mode,mid_range>           12          1          -    Covered              
+            bin <enabled,mbtrain_mode,mid_range>        24498          1          -    Covered              
+            bin <disabled,mbtrain_mode,mid_range>         123          1          -    Covered              
+            bin <en_fall,active_mode,mid_range>            81          1          -    Covered              
+            bin <en_rise,active_mode,mid_range>            17          1          -    Covered              
+            bin <enabled,active_mode,mid_range>          5091          1          -    Covered              
+            bin <disabled,active_mode,mid_range>          978          1          -    Covered              
+            bin <en_fall,sel_1_to_0,low_range>             10          1          -    Covered              
+            bin <enabled,sel_1_to_0,low_range>              9          1          -    Covered              
+            bin <disabled,sel_1_to_0,low_range>            14          1          -    Covered              
+            bin <en_rise,sel_0_to_1,low_range>             22          1          -    Covered              
+            bin <enabled,sel_0_to_1,low_range>             27          1          -    Covered              
+            bin <disabled,sel_0_to_1,low_range>             2          1          -    Covered              
+            bin <en_fall,mbtrain_mode,low_range>            1          1          -    Covered              
+            bin <en_rise,mbtrain_mode,low_range>           22          1          -    Covered              
+            bin <enabled,mbtrain_mode,low_range>        45097          1          -    Covered              
+            bin <disabled,mbtrain_mode,low_range>         177          1          -    Covered              
+            bin <en_fall,active_mode,low_range>            84          1          -    Covered              
+            bin <en_rise,active_mode,low_range>            51          1          -    Covered              
+            bin <enabled,active_mode,low_range>          7208          1          -    Covered              
+            bin <disabled,active_mode,low_range>         1472          1          -    Covered              
+            bin <en_fall,*,alt_AAAA>                        0          1          4    ZERO                 
+            bin <disabled,*,alt_AAAA>                       0          1          4    ZERO                 
+            bin <en_fall,*,alt_5555>                        0          1          4    ZERO                 
+            bin <disabled,*,alt_5555>                       0          1          4    ZERO                 
+            bin <en_fall,*,all_ones>                        0          1          4    ZERO                 
+            bin <*,sel_1_to_0,alt_AAAA>                     0          1          4    ZERO                 
+            bin <*,sel_1_to_0,alt_5555>                     0          1          4    ZERO                 
+            bin <*,sel_1_to_0,all_ones>                     0          1          4    ZERO                 
+            bin <en_fall,sel_0_to_1,low_range>              0          1          1    ZERO                 
+            bin <disabled,sel_0_to_1,all_ones>              0          1          1    ZERO                 
+            bin <en_rise,sel_1_to_0,all_zeros>              0          1          1    ZERO                 
+            bin <enabled,sel_1_to_0,all_zeros>              0          1          1    ZERO                 
+            bin <en_fall,sel_0_to_1,all_zeros>              0          1          1    ZERO                 
+            bin <en_fall,mbtrain_mode,all_zeros>            0          1          1    ZERO                 
+    Cross cx_opcode_mode                               77.34%        100          -    Uncovered            
+        covered/total bins:                                99        128          -                      
+        missing/total bins:                                29        128          -                      
+        % Hit:                                         77.34%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <sbinit,en_fall,sel_1_to_0>                 1          1          -    Covered              
+            bin <sbinit,disabled,sel_1_to_0>                1          1          -    Covered              
+            bin <sbinit,en_rise,active_mode>                1          1          -    Covered              
+            bin <sbinit,enabled,active_mode>               32          1          -    Covered              
+            bin <reserved,en_fall,sel_1_to_0>               3          1          -    Covered              
+            bin <active_state,en_fall,sel_1_to_0>          27          1          -    Covered              
+            bin <reserved,disabled,sel_1_to_0>              3          1          -    Covered              
+            bin <active_state,disabled,sel_1_to_0>         27          1          -    Covered              
+            bin <reserved,en_rise,sel_0_to_1>               4          1          -    Covered              
+            bin <linkinit,en_rise,sel_0_to_1>               1          1          -    Covered              
+            bin <mbinit_states,en_rise,sel_0_to_1>          3          1          -    Covered              
+            bin <sbinit,en_rise,sel_0_to_1>                 1          1          -    Covered              
+            bin <reserved,enabled,sel_0_to_1>               4          1          -    Covered              
+            bin <linkinit,enabled,sel_0_to_1>               1          1          -    Covered              
+            bin <sbinit,enabled,sel_0_to_1>                 2          1          -    Covered              
+            bin <reserved,en_rise,mbtrain_mode>             4          1          -    Covered              
+            bin <linkinit,en_rise,mbtrain_mode>             1          1          -    Covered              
+            bin <sbinit,en_rise,mbtrain_mode>               1          1          -    Covered              
+            bin <reserved,enabled,mbtrain_mode>           127          1          -    Covered              
+            bin <linkinit,enabled,mbtrain_mode>            32          1          -    Covered              
+            bin <sbinit,enabled,mbtrain_mode>              64          1          -    Covered              
+            bin <reserved,en_fall,active_mode>              8          1          -    Covered              
+            bin <sbinit,en_fall,active_mode>                3          1          -    Covered              
+            bin <reserved,en_rise,active_mode>              3          1          -    Covered              
+            bin <retrain_err,en_rise,active_mode>           1          1          -    Covered              
+            bin <reserved,enabled,active_mode>             96          1          -    Covered              
+            bin <retrain_err,enabled,active_mode>          32          1          -    Covered              
+            bin <reserved,disabled,active_mode>            55          1          -    Covered              
+            bin <active_state,enabled,sel_0_to_1>          14          1          -    Covered              
+            bin <active_state,enabled,mbtrain_mode> 
+                                                           32          1          -    Covered              
+            bin <linkinit,en_fall,sel_1_to_0>               3          1          -    Covered              
+            bin <linkinit,disabled,sel_1_to_0>              3          1          -    Covered              
+            bin <linkinit,en_fall,active_mode>              5          1          -    Covered              
+            bin <linkinit,disabled,active_mode>           446          1          -    Covered              
+            bin <active_state,en_fall,active_mode>        212          1          -    Covered              
+            bin <active_state,en_rise,sel_1_to_0>           1          1          -    Covered              
+            bin <active_state,enabled,sel_1_to_0>          16          1          -    Covered              
+            bin <active_state,disabled,mbtrain_mode> 
+                                                          136          1          -    Covered              
+            bin <active_state,en_rise,active_mode>        206          1          -    Covered              
+            bin <active_state,enabled,active_mode>      38409          1          -    Covered              
+            bin <active_state,disabled,active_mode> 
+                                                         2043          1          -    Covered              
+            bin <reset_state,en_fall,sel_1_to_0>            1          1          -    Covered              
+            bin <reset_state,en_rise,sel_1_to_0>            1          1          -    Covered              
+            bin <reset_state,enabled,sel_1_to_0>            1          1          -    Covered              
+            bin <reset_state,en_fall,sel_0_to_1>            1          1          -    Covered              
+            bin <retrain_err,en_rise,sel_0_to_1>            2          1          -    Covered              
+            bin <reset_state,en_rise,sel_0_to_1>            1          1          -    Covered              
+            bin <retrain_err,enabled,sel_0_to_1>            2          1          -    Covered              
+            bin <reset_state,enabled,sel_0_to_1>            1          1          -    Covered              
+            bin <reset_state,disabled,sel_0_to_1>           2          1          -    Covered              
+            bin <reset_state,en_fall,mbtrain_mode>          1          1          -    Covered              
+            bin <retrain_err,en_rise,mbtrain_mode>          2          1          -    Covered              
+            bin <reset_state,en_rise,mbtrain_mode>          1          1          -    Covered              
+            bin <reset_state,enabled,mbtrain_mode>          2          1          -    Covered              
+            bin <reset_state,disabled,mbtrain_mode> 
+                                                            2          1          -    Covered              
+            bin <reset_state,en_fall,active_mode>           1          1          -    Covered              
+            bin <reset_state,en_rise,active_mode>           3          1          -    Covered              
+            bin <reset_state,enabled,active_mode>          35          1          -    Covered              
+            bin <retrain_err,en_fall,sel_1_to_0>            4          1          -    Covered              
+            bin <mbtrain_states,en_fall,sel_1_to_0> 
+                                                           38          1          -    Covered              
+            bin <mbinit_states,en_fall,sel_1_to_0>          7          1          -    Covered              
+            bin <mbtrain_states,en_rise,sel_1_to_0> 
+                                                            3          1          -    Covered              
+            bin <mbtrain_states,enabled,sel_1_to_0> 
+                                                            3          1          -    Covered              
+            bin <mbinit_states,enabled,sel_1_to_0>          2          1          -    Covered              
+            bin <retrain_err,disabled,sel_1_to_0>           5          1          -    Covered              
+            bin <mbtrain_states,disabled,sel_1_to_0> 
+                                                           41          1          -    Covered              
+            bin <mbinit_states,disabled,sel_1_to_0> 
+                                                           10          1          -    Covered              
+            bin <reset_state,disabled,sel_1_to_0>           3          1          -    Covered              
+            bin <mbinit_states,en_fall,sel_0_to_1>          2          1          -    Covered              
+            bin <mbtrain_states,en_rise,sel_0_to_1> 
+                                                           83          1          -    Covered              
+            bin <mbtrain_states,enabled,sel_0_to_1> 
+                                                           85          1          -    Covered              
+            bin <mbinit_states,enabled,sel_0_to_1>          7          1          -    Covered              
+            bin <retrain_err,disabled,sel_0_to_1>           2          1          -    Covered              
+            bin <linkinit,disabled,sel_0_to_1>              1          1          -    Covered              
+            bin <mbtrain_states,disabled,sel_0_to_1> 
+                                                            3          1          -    Covered              
+            bin <mbinit_states,disabled,sel_0_to_1> 
+                                                            4          1          -    Covered              
+            bin <mbtrain_states,en_fall,mbtrain_mode> 
+                                                            1          1          -    Covered              
+            bin <mbinit_states,en_fall,mbtrain_mode> 
+                                                            4          1          -    Covered              
+            bin <mbtrain_states,en_rise,mbtrain_mode> 
+                                                           85          1          -    Covered              
+            bin <mbinit_states,en_rise,mbtrain_mode> 
+                                                            5          1          -    Covered              
+            bin <retrain_err,enabled,mbtrain_mode>         96          1          -    Covered              
+            bin <mbtrain_states,enabled,mbtrain_mode> 
+                                                       267156          1          -    Covered              
+            bin <mbinit_states,enabled,mbtrain_mode> 
+                                                          133          1          -    Covered              
+            bin <retrain_err,disabled,mbtrain_mode> 
+                                                            2          1          -    Covered              
+            bin <linkinit,disabled,mbtrain_mode>            1          1          -    Covered              
+            bin <mbtrain_states,disabled,mbtrain_mode> 
+                                                           76          1          -    Covered              
+            bin <mbinit_states,disabled,mbtrain_mode> 
+                                                          280          1          -    Covered              
+            bin <retrain_err,en_fall,active_mode>           9          1          -    Covered              
+            bin <mbtrain_states,en_fall,active_mode> 
+                                                           44          1          -    Covered              
+            bin <mbinit_states,en_fall,active_mode> 
+                                                           10          1          -    Covered              
+            bin <mbtrain_states,en_rise,active_mode> 
+                                                            7          1          -    Covered              
+            bin <mbinit_states,en_rise,active_mode> 
+                                                            5          1          -    Covered              
+            bin <mbtrain_states,enabled,active_mode> 
+                                                          100          1          -    Covered              
+            bin <mbinit_states,enabled,active_mode> 
+                                                          131          1          -    Covered              
+            bin <retrain_err,disabled,active_mode>        453          1          -    Covered              
+            bin <mbtrain_states,disabled,active_mode> 
+                                                          318          1          -    Covered              
+            bin <mbinit_states,disabled,active_mode> 
+                                                          553          1          -    Covered              
+            bin <sbinit,disabled,active_mode>             224          1          -    Covered              
+            bin <reset_state,disabled,active_mode>         51          1          -    Covered              
+            bin <reserved,en_rise,sel_1_to_0>               0          1          1    ZERO                 
+            bin <retrain_err,en_rise,sel_1_to_0>            0          1          1    ZERO                 
+            bin <linkinit,en_rise,sel_1_to_0>               0          1          1    ZERO                 
+            bin <mbinit_states,en_rise,sel_1_to_0>          0          1          1    ZERO                 
+            bin <sbinit,en_rise,sel_1_to_0>                 0          1          1    ZERO                 
+            bin <reserved,enabled,sel_1_to_0>               0          1          1    ZERO                 
+            bin <retrain_err,enabled,sel_1_to_0>            0          1          1    ZERO                 
+            bin <linkinit,enabled,sel_1_to_0>               0          1          1    ZERO                 
+            bin <sbinit,enabled,sel_1_to_0>                 0          1          1    ZERO                 
+            bin <reserved,en_fall,sel_0_to_1>               0          1          1    ZERO                 
+            bin <retrain_err,en_fall,sel_0_to_1>            0          1          1    ZERO                 
+            bin <active_state,en_fall,sel_0_to_1>           0          1          1    ZERO                 
+            bin <linkinit,en_fall,sel_0_to_1>               0          1          1    ZERO                 
+            bin <mbtrain_states,en_fall,sel_0_to_1> 
+                                                            0          1          1    ZERO                 
+            bin <sbinit,en_fall,sel_0_to_1>                 0          1          1    ZERO                 
+            bin <active_state,en_rise,sel_0_to_1>           0          1          1    ZERO                 
+            bin <reserved,disabled,sel_0_to_1>              0          1          1    ZERO                 
+            bin <active_state,disabled,sel_0_to_1>          0          1          1    ZERO                 
+            bin <sbinit,disabled,sel_0_to_1>                0          1          1    ZERO                 
+            bin <reserved,en_fall,mbtrain_mode>             0          1          1    ZERO                 
+            bin <retrain_err,en_fall,mbtrain_mode>          0          1          1    ZERO                 
+            bin <active_state,en_fall,mbtrain_mode> 
+                                                            0          1          1    ZERO                 
+            bin <linkinit,en_fall,mbtrain_mode>             0          1          1    ZERO                 
+            bin <sbinit,en_fall,mbtrain_mode>               0          1          1    ZERO                 
+            bin <active_state,en_rise,mbtrain_mode> 
+                                                            0          1          1    ZERO                 
+            bin <reserved,disabled,mbtrain_mode>            0          1          1    ZERO                 
+            bin <sbinit,disabled,mbtrain_mode>              0          1          1    ZERO                 
+            bin <linkinit,en_rise,active_mode>              0          1          1    ZERO                 
+            bin <linkinit,enabled,active_mode>              0          1          1    ZERO                 
+    Cross cx_opcode_chg_mode                          100.00%        100          -    Covered              
+        covered/total bins:                                32         32          -                      
+        missing/total bins:                                 0         32          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <same_opcode,en_fall,sel_1_to_0>            3          1          -    Covered              
+            bin <same_opcode,en_rise,sel_1_to_0>            2          1          -    Covered              
+            bin <same_opcode,enabled,sel_1_to_0>           16          1          -    Covered              
+            bin <same_opcode,disabled,sel_1_to_0>           4          1          -    Covered              
+            bin <same_opcode,en_fall,sel_0_to_1>            1          1          -    Covered              
+            bin <same_opcode,en_rise,sel_0_to_1>           92          1          -    Covered              
+            bin <same_opcode,enabled,sel_0_to_1>          110          1          -    Covered              
+            bin <same_opcode,en_fall,mbtrain_mode>          1          1          -    Covered              
+            bin <same_opcode,en_rise,mbtrain_mode>         92          1          -    Covered              
+            bin <same_opcode,enabled,mbtrain_mode>     267627          1          -    Covered              
+            bin <same_opcode,en_fall,active_mode>         188          1          -    Covered              
+            bin <same_opcode,en_rise,active_mode>         220          1          -    Covered              
+            bin <same_opcode,enabled,active_mode>       38826          1          -    Covered              
+            bin <same_opcode,disabled,active_mode>       3869          1          -    Covered              
+            bin <changed,en_fall,sel_1_to_0>               81          1          -    Covered              
+            bin <changed,en_rise,sel_1_to_0>                2          1          -    Covered              
+            bin <changed,enabled,sel_1_to_0>                5          1          -    Covered              
+            bin <changed,disabled,sel_1_to_0>              84          1          -    Covered              
+            bin <changed,en_fall,sel_0_to_1>                2          1          -    Covered              
+            bin <changed,en_rise,sel_0_to_1>                1          1          -    Covered              
+            bin <changed,enabled,sel_0_to_1>                4          1          -    Covered              
+            bin <changed,disabled,sel_0_to_1>               6          1          -    Covered              
+            bin <same_opcode,disabled,sel_0_to_1>           3          1          -    Covered              
+            bin <changed,en_fall,mbtrain_mode>              5          1          -    Covered              
+            bin <changed,en_rise,mbtrain_mode>              5          1          -    Covered              
+            bin <changed,enabled,mbtrain_mode>             13          1          -    Covered              
+            bin <changed,disabled,mbtrain_mode>            18          1          -    Covered              
+            bin <same_opcode,disabled,mbtrain_mode> 
+                                                          474          1          -    Covered              
+            bin <changed,en_fall,active_mode>             104          1          -    Covered              
+            bin <changed,en_rise,active_mode>               4          1          -    Covered              
+            bin <changed,enabled,active_mode>               7          1          -    Covered              
+            bin <changed,disabled,active_mode>            222          1          -    Covered              
+    Cross cx_post_rst_en                               75.00%        100          -    Uncovered            
+        covered/total bins:                                 6          8          -                      
+        missing/total bins:                                 2          8          -                      
+        % Hit:                                         75.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <zero_opcode,en_rise>                       1          1          -    Covered              
+            bin <zero_opcode,enabled>                       1          1          -    Covered              
+            bin <nonzero_opcode,en_rise>                    3          1          -    Covered              
+            bin <nonzero_opcode,enabled>                    3          1          -    Covered              
+            bin <nonzero_opcode,disabled>                  14          1          -    Covered              
+            bin <zero_opcode,disabled>                     43          1          -    Covered              
+            bin <*,en_fall>                                 0          1          2    ZERO                 
+
+TOTAL COVERGROUP COVERAGE: 94.17%  COVERGROUP TYPES: 1
+
+Total Coverage By Instance (filtered view): 94.17%
+
