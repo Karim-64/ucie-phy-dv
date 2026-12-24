@@ -3,7 +3,8 @@
 
 class Enable_Generator_MBRX_sequencer extends uvm_sequencer #(Enable_Generator_MBRX_sequence_item);
   `uvm_component_utils(Enable_Generator_MBRX_sequencer)
-  uvm_analysis_port#(Enable_Generator_MBRX_sequence_item) seqr_ap;
+
+  uvm_analysis_port#(Enable_Generator_MBRX_sequence_item) seqr_aport;
 
   function new(string name = "Enable_Generator_MBRX_sequencer", uvm_component parent = null);
     super.new(name, parent);
@@ -11,7 +12,7 @@ class Enable_Generator_MBRX_sequencer extends uvm_sequencer #(Enable_Generator_M
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-    seqr_ap = new("seqr_ap", this);
+    seqr_aport = new("seqr_aport", this);
   endfunction
 
   function void connect_phase(uvm_phase phase);

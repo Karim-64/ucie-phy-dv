@@ -1,0 +1,418 @@
+{
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "coverage": {
+    "code_pct": 100.0,
+    "code_metrics": {
+      "branches": 100.0,
+      "conditions": 100.0,
+      "expressions": 100.0,
+      "statements": 100.0,
+      "toggles": 100.0
+    },
+    "functional_pct": 100.0,
+    "covergroup_types": 1,
+    "assertions_total": 14,
+    "assertions_passed": 14,
+    "assertions_failed": 0
+  },
+  "results": [
+    {
+      "job": {
+        "test_name": "eg_premature_state_change_test",
+        "seed": 501,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 147.04700000000003,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_premature_state_change_test_seed501\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_premature_state_change_test_seed501\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_unarmed_valid_test",
+        "seed": 401,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 147.35899999999992,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_unarmed_valid_test_seed401\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_unarmed_valid_test_seed401\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_all_states_sweep_test",
+        "seed": 301,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 147.84300000000007,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_all_states_sweep_test_seed301\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_all_states_sweep_test_seed301\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_protocol_reset_test",
+        "seed": 201,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 148.56200000000013,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_protocol_reset_test_seed201\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_protocol_reset_test_seed201\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_async_reset_test",
+        "seed": 101,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 149.09300000000007,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_async_reset_test_seed101\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_async_reset_test_seed101\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_active_b2b_test",
+        "seed": 601,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 149.34300000000007,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_active_b2b_test_seed601\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_active_b2b_test_seed601\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_cycle0_active_entry_test",
+        "seed": 701,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 133.0,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_cycle0_active_entry_test_seed701\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_cycle0_active_entry_test_seed701\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_vchk_isolation_test",
+        "seed": 901,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 134.90599999999995,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_vchk_isolation_test_seed901\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_vchk_isolation_test_seed901\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_cross_state_arm_leak_test",
+        "seed": 801,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 136.34400000000005,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_cross_state_arm_leak_test_seed801\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_cross_state_arm_leak_test_seed801\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_state_chg_test_resp_test",
+        "seed": 1101,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 135.29700000000003,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_state_chg_test_resp_test_seed1101\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_state_chg_test_resp_test_seed1101\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_mid_window_abort_test",
+        "seed": 1001,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 136.7349999999999,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_mid_window_abort_test_seed1001\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_mid_window_abort_test_seed1001\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_width_degrade_matrix_test",
+        "seed": 1201,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 136.67200000000003,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_width_degrade_matrix_test_seed1201\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_width_degrade_matrix_test_seed1201\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_cross_domain_term_test",
+        "seed": 1301,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 84.29700000000003,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_cross_domain_term_test_seed1301\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_cross_domain_term_test_seed1301\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_bringup_term_valid_test",
+        "seed": 1501,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 85.5,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_bringup_term_valid_test_seed1501\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_bringup_term_valid_test_seed1501\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_same_cycle_tr_valid_test",
+        "seed": 1401,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 87.4849999999999,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_same_cycle_tr_valid_test_seed1401\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_same_cycle_tr_valid_test_seed1401\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_valid_framing_robust_test",
+        "seed": 1601,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 86.78099999999995,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_valid_framing_robust_test_seed1601\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_valid_framing_robust_test_seed1601\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_full_ucie_lifecycle_test",
+        "seed": 1701,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 89.57899999999995,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_full_ucie_lifecycle_test_seed1701\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_full_ucie_lifecycle_test_seed1701\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_random_stress_test",
+        "seed": 1801,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 90.65599999999995,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_random_stress_test_seed1801\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_random_stress_test_seed1801\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_random_stress_test",
+        "seed": 1802,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 103.78099999999995,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_random_stress_test_seed1802\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_random_stress_test_seed1802\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_random_stress_test",
+        "seed": 1803,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 101.125,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_random_stress_test_seed1803\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_random_stress_test_seed1803\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_random_stress_test",
+        "seed": 1804,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 100.625,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_random_stress_test_seed1804\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_random_stress_test_seed1804\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "eg_random_stress_test",
+        "seed": 1805,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_LOW"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 100.51600000000008,
+      "log_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_random_stress_test_seed1805\\sim.log",
+      "ucdb_path": "D:\\GP\\UCIe-phy-ver\\ucie-phy-dv\\verification\\MB_RX\\ip_level\\Enable_Generator_MBRX\\sim\\sim_runs\\eg_random_stress_test_seed1805\\cov.ucdb",
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    }
+  ]
+}

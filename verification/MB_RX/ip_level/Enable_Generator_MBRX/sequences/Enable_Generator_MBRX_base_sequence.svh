@@ -1,591 +1,162 @@
-class Enable_Generator_MBRX_Reset_Sequence extends uvm_sequence #(Enable_Generator_MBRX_sequence_item);
-  `uvm_object_utils(Enable_Generator_MBRX_Reset_Sequence)
+`ifndef ENABLE_GENERATOR_MBRX_BASE_SEQUENCE_SVH
+`define ENABLE_GENERATOR_MBRX_BASE_SEQUENCE_SVH
+
+class Enable_Generator_MBRX_base_sequence extends uvm_sequence #(Enable_Generator_MBRX_sequence_item);
+  `uvm_object_utils(Enable_Generator_MBRX_base_sequence)
   `uvm_declare_p_sequencer(Enable_Generator_MBRX_sequencer)
 
-  Enable_Generator_MBRX_sequence_item seq_item;
+  // Common configurable parameters (overridable by derived sequences or tests)
+  int unsigned reset_cycles = 2;
+  int unsigned idle_cycles  = 2;
+  int unsigned num_frames   = 2;
 
-  
-  function new(string name = "Enable_Generator_MBRX_Reset_Sequence");
+  function new(string name = "Enable_Generator_MBRX_base_sequence");
     super.new(name);
   endfunction
 
-  task body();
-    seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
-    seq_item.constraint_mode(0); // Disable all constraints by default.
-    seq_item.reset_c.constraint_mode(1);  // Enable the reset constraint.
-    repeat(20)begin
-      start_item(seq_item); 
-        if (!seq_item.randomize()) `uvm_error("RESET_SEQ", "Randomization failed")
-      finish_item(seq_item);
-      // Send the generated transaction to the scoreboard through monitor.
-      p_sequencer.seqr_ap.write(seq_item);
-    end
-  endtask
-endclass
-
-// Sequence to verify setting and clearing of the Chunk_Marker.
-class Enable_Generator_MBRX_Chunk_Marker_Sequence extends uvm_sequence #(Enable_Generator_MBRX_sequence_item);
-  `uvm_object_utils(Enable_Generator_MBRX_Chunk_Marker_Sequence)
-  `uvm_declare_p_sequencer(Enable_Generator_MBRX_sequencer)
-  Enable_Generator_MBRX_sequence_item seq_item;
-
-
-  function new(string name = "Enable_Generator_MBRX_Chunk_Marker_Sequence");
-    super.new(name);
+  // Helper: true for the 4 VALID_TRAIN states (terminated by Detec_succ | Valid_Frame_Error)
+  function bit is_valid_train_state(logic [4:0] st);
+    return (st inside {_MBINIT_REPAIRVAL, _MBTRAIN_VALVREF, _MBTRAIN_VALTRAINCENTER, _MBTRAIN_VALTRAINVREF});
   endfunction
 
-  task send_data(bit valid,bit frame_error,bit detec_succ,bit comparison_done,LTSM_states state);
-    seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
-    seq_item.constraint_mode(0);
-    start_item(seq_item);
-    if (!seq_item.randomize() with {
-      seq_item.RST_n == 1; 
-      seq_item.Valid == valid;
-      seq_item.Valid_Frame_Error == frame_error;
-      seq_item.Detec_succ == detec_succ;
-      seq_item.Comparison_Done == comparison_done;
-      seq_item.LTSM_State == state;
-      seq_item.Width_Degrade == 3'b011;
-    })`uvm_error("CHUNK_MARKER_SEQ", "Randomization failed")
-    finish_item(seq_item);
-    // Send the generated transaction to the scoreboard through monitor.
-    p_sequencer.seqr_ap.write(seq_item);
+  // Drive a single clock cycle and publish the item to the monitor
+  virtual task drive_cycle(
+    logic       rst_n = 1'b1,
+    logic [4:0] state = _RESET,
+    logic       valid = 1'b0,
+    logic [2:0] wd    = 3'b011,
+    logic       wdu   = 1'b0,
+    logic       tr    = 1'b0,
+    logic       cd    = 1'b0,
+    logic       vfe   = 1'b0,
+    logic       ds    = 1'b0
+  );
+    Enable_Generator_MBRX_sequence_item req;
+    req = Enable_Generator_MBRX_sequence_item::type_id::create("req");
+    start_item(req);
+    req.RST_n                = rst_n;
+    req.LTSM_State           = state;
+    req.Valid                = valid;
+    req.Width_Degrade        = wd;
+    req.Width_Degrade_Update = wdu;
+    req.Test_Resp            = tr;
+    req.Comparison_Done      = cd;
+    req.Valid_Frame_Error    = vfe;
+    req.Detec_succ           = ds;
+    finish_item(req);
+    p_sequencer.seqr_aport.write(req);
   endtask
 
-  task body();
-
-    // Apply normal valid framing: 4 ui high followed by 4 ui low.
-    repeat(10)begin
-      repeat (2) send_data(1, 0, 0, 0, _ACTIVE);
-      repeat (2) send_data(0, 0, 0, 0, _ACTIVE);
-    end
-
-    // Assert a frame error during a high phase to test marker clearing.
-    repeat(10)begin
-      send_data(1, 0, 0, 0, _ACTIVE);
-      //send_data(1, 1, 0, 0, _ACTIVE);
-      repeat (1) send_data(1, 0, 0, 0, _ACTIVE);
-      repeat (2) send_data(0, 0, 0, 0, _ACTIVE);
-    end
-
-    // Assert detection success during a high phase to test marker clearing.
-    repeat(10)begin
-      send_data(1, 0, 0, 0, _ACTIVE);
-      send_data(1, 0, 1, 0, _ACTIVE);
-      //repeat (2) send_data(1, 0, 0, 0, _ACTIVE);
-      repeat (2) send_data(0, 0, 0, 0, _ACTIVE);
-    end
-
-    // Change the LTSM state while the marker to test state-change clearing.
-    repeat (2) send_data(1, 0, 0, 0, _ACTIVE);
-    repeat (2) send_data(0, 0, 0, 0, _PHYRETRAIN);
-
-  endtask
-endclass
-
-
-class Enable_Generator_MBRX_Vchk_EN_Sequence extends uvm_sequence #(Enable_Generator_MBRX_sequence_item);
-  `uvm_object_utils(Enable_Generator_MBRX_Vchk_EN_Sequence)
-  `uvm_declare_p_sequencer(Enable_Generator_MBRX_sequencer)
-
-  Enable_Generator_MBRX_sequence_item seq_item;
-
-  LTSM_states all_states[] = '{
-    _RESET,
-    _SBINIT,
-    _MBINIT_PARAM,
-    _MBINIT_CAL,
-    _MBINIT_REPAIRCLK,
-    _MBINIT_REPAIRVAL,
-    _MBINIT_REVERSALMB,
-    _MBINIT_REPAIRMB,
-    _MBTRAIN_VALVREF,
-    _MBTRAIN_DATAVREF,
-    _MBTRAIN_SPEEDIDLE,
-    _MBTRAIN_TXSELFCAL,
-    _MBTRAIN_RXCLKCAL,
-    _MBTRAIN_VALTRAINCENTER,
-    _MBTRAIN_DATATRAINCENTER1,
-    _MBTRAIN_DATATRAINVREF,
-    _MBTRAIN_RXDESKEW,
-    _MBTRAIN_DATATRAINCENTER2,
-    _MBTRAIN_LINKSPEED,
-    _ACTIVE
-};
-
-  function new(string name = "Enable_Generator_MBRX_Vchk_EN_Sequence");
-    super.new(name);
-  endfunction
-
-  task send_data(bit valid, bit test_resp,bit frame_error, bit detec_succ,bit comparison_done, LTSM_states state,logic [2:0] width_degrade);
-    seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
-    seq_item.constraint_mode(0);
-    start_item(seq_item);
-    if (!seq_item.randomize() with {
-      seq_item.RST_n             == 1;
-      seq_item.Valid             == valid;
-      seq_item.Test_Resp         == test_resp;
-      seq_item.Valid_Frame_Error == frame_error;
-      seq_item.Detec_succ        == detec_succ;
-      seq_item.Comparison_Done   == comparison_done;
-      seq_item.LTSM_State        == state;
-      seq_item.Width_Degrade     == width_degrade;
-    })`uvm_fatal("VCHK_SEQ", "Randomization failed")
-    finish_item(seq_item);
-    p_sequencer.seqr_ap.write(seq_item);
+  // Drive constant pin values for n cycles
+  virtual task drive_cycles(
+    int unsigned n,
+    logic        rst_n = 1'b1,
+    logic [4:0]  state = _RESET,
+    logic        valid = 1'b0,
+    logic [2:0]  wd    = 3'b011,
+    logic        wdu   = 1'b0,
+    logic        tr    = 1'b0,
+    logic        cd    = 1'b0,
+    logic        vfe   = 1'b0,
+    logic        ds    = 1'b0
+  );
+    repeat (n) drive_cycle(rst_n, state, valid, wd, wdu, tr, cd, vfe, ds);
   endtask
 
-  task body();
-    send_data(0,0,0,0,0,_RESET,3'b011);
-
-    // ACTIVE: valid rising edge.
-    repeat(2) send_data(1,0,0,0,0,_ACTIVE,3'b011);
-    repeat(2) send_data(0,0,0,0,0,_ACTIVE,3'b011);
-
-    // Termination events.
-    send_data(1,0,1,0,0,_ACTIVE,3'b011);
-    send_data(1,0,0,1,0,_ACTIVE,3'b011);
-    // try Inactive states
-    for(int i=0;i<19;i++)begin 
-      send_data(1,1,1,0,0,all_states[i],3'b011);
-    end
-
-
-  endtask
-endclass
-
-
-
-class Enable_Generator_MBRX_Data_Comparator_EN_Sequence extends uvm_sequence #(Enable_Generator_MBRX_sequence_item);
-  `uvm_object_utils(Enable_Generator_MBRX_Data_Comparator_EN_Sequence)
-  `uvm_declare_p_sequencer(Enable_Generator_MBRX_sequencer)
-
-  Enable_Generator_MBRX_sequence_item seq_item;
-    LTSM_states all_states[] = '{
-    _RESET,
-    _SBINIT,
-    _MBINIT_PARAM,
-    _MBINIT_CAL,
-    _MBINIT_REPAIRCLK,
-    _MBINIT_REPAIRVAL,
-    _MBINIT_REVERSALMB,
-    _MBINIT_REPAIRMB,
-    _MBTRAIN_VALVREF,
-    _MBTRAIN_DATAVREF,
-    _MBTRAIN_SPEEDIDLE,
-    _MBTRAIN_TXSELFCAL,
-    _MBTRAIN_RXCLKCAL,
-    _MBTRAIN_VALTRAINCENTER,
-    _MBTRAIN_DATATRAINCENTER1,
-    _MBTRAIN_DATATRAINVREF,
-    _MBTRAIN_RXDESKEW,
-    _MBTRAIN_DATATRAINCENTER2,
-    _MBTRAIN_LINKSPEED,
-    _ACTIVE
-};
-
-  function new(string name = "Enable_Generator_MBRX_Data_Comparator_EN_Sequence");
-    super.new(name);
-  endfunction
-
-  task send_data(bit rst_n, bit valid, bit test_resp,bit frame_error, bit detec_succ,bit comparison_done, LTSM_states state,logic [2:0] width_degrade);
-    seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
-    seq_item.constraint_mode(0);
-    start_item(seq_item);
-    if (!seq_item.randomize() with {
-      seq_item.RST_n              == rst_n;
-      seq_item.Valid              == valid;
-      seq_item.Test_Resp          == test_resp;
-      seq_item.Valid_Frame_Error  == frame_error;
-      seq_item.Detec_succ         == detec_succ;
-      seq_item.Comparison_Done    == comparison_done;
-      seq_item.LTSM_State         == state;
-      seq_item.Width_Degrade      == width_degrade;
-    })
-      `uvm_fatal("CMP_EN_SEQ", "Randomization failed")
-    finish_item(seq_item);
-    p_sequencer.seqr_ap.write(seq_item);
-  endtask
-
-  task body();
-    send_data(0,0,0,0,0,0,_RESET,3'b011);
-
-    send_data(1,1,0,0,0,0,_MBINIT_REVERSALMB,3'b011);
-
-    // Test_Resp latch enables the comparator.
-    send_data(1,0,1,0,0,0,_MBINIT_REVERSALMB,3'b011);
-    send_data(1,1,0,0,0,0,_MBINIT_REVERSALMB,3'b011);
-    send_data(1,1,0,0,0,0,_MBINIT_REPAIRMB,3'b011);
-
-    send_data(1,0,1,0,0,0,_MBTRAIN_DATAVREF,3'b011);
-    send_data(1,1,0,0,0,0,_MBTRAIN_DATATRAINCENTER1,3'b011);
-    send_data(1,1,0,0,0,0,_MBTRAIN_DATATRAINVREF,3'b011);
-    send_data(1,1,0,0,0,0,_MBTRAIN_RXDESKEW,3'b011);
-    send_data(1,1,0,0,0,0,_MBTRAIN_DATATRAINCENTER2,3'b011);
-    send_data(1,1,0,0,0,0,_MBTRAIN_LINKSPEED,3'b011);
-
-    // comparison_Done disables the comparator.
-    send_data(1,1,0,0,0,1,_MBTRAIN_DATAVREF,3'b011);
-
-    // unsupported state.
-    for(int i=0;i<19;i++)begin 
-      send_data(1,1,1,0,0,0,all_states[i],3'b011);
-    end
-
-  endtask
-endclass
-
-
-class Enable_Generator_MBRX_LFSR_SEL_Sequence extends uvm_sequence #(Enable_Generator_MBRX_sequence_item);
-  `uvm_object_utils(Enable_Generator_MBRX_LFSR_SEL_Sequence)
-  `uvm_declare_p_sequencer(Enable_Generator_MBRX_sequencer)
-
-  Enable_Generator_MBRX_sequence_item seq_item;
-
-  function new(string name = "Enable_Generator_MBRX_LFSR_SEL_Sequence");
-    super.new(name);
-  endfunction
-
-  task send_data(bit rst_n, bit valid, bit test_resp,bit frame_error, bit detec_succ,bit comparison_done, LTSM_states state,logic [2:0] width_degrade);
-
-    seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
-    seq_item.constraint_mode(0);
-
-    start_item(seq_item);
-    if (!seq_item.randomize() with {
-      seq_item.RST_n             == rst_n;
-      seq_item.Valid             == valid;
-      seq_item.Test_Resp         == test_resp;
-      seq_item.Valid_Frame_Error == frame_error;
-      seq_item.Detec_succ        == detec_succ;
-      seq_item.Comparison_Done   == comparison_done;
-      seq_item.LTSM_State        == state;
-      seq_item.Width_Degrade     == width_degrade;
-    })`uvm_fatal("LFSR_SEL_SEQ", "Randomization failed")
-
-    finish_item(seq_item);
-    p_sequencer.seqr_ap.write(seq_item);
-  endtask
-
-  task body();
-
-    send_data(0,0,0,0,0,0,_RESET,3'b011);
-
-    // LFSR_SEL = 1 in the specified training states.
-    send_data(1,1,1,0,0,0,_MBTRAIN_DATAVREF,3'b011);
-    send_data(1,1,0,0,0,0,_MBTRAIN_DATATRAINCENTER1,3'b011);
-    send_data(1,1,0,0,0,0,_MBTRAIN_DATATRAINVREF,3'b011);
-    send_data(1,1,0,0,0,0,_MBTRAIN_RXDESKEW,3'b011);
-    send_data(1,1,0,0,0,0,_MBTRAIN_DATATRAINCENTER2,3'b011);
-    send_data(1,1,0,0,0,0,_MBTRAIN_LINKSPEED,3'b011);
-
-    // LFSR_SEL = 0 in ACTIVE.
-    send_data(1,1,0,0,0,0,_ACTIVE,3'b011);
-    
-
-  endtask
-endclass
-
-
-class Enable_Generator_MBRX_Descr_EN_Sequence extends uvm_sequence #(Enable_Generator_MBRX_sequence_item);
-  `uvm_object_utils(Enable_Generator_MBRX_Descr_EN_Sequence)
-  `uvm_declare_p_sequencer(Enable_Generator_MBRX_sequencer)
-
-  Enable_Generator_MBRX_sequence_item seq_item;
-  LTSM_states all_states[] = '{
-    _RESET,
-    _SBINIT,
-    _MBINIT_PARAM,
-    _MBINIT_CAL,
-    _MBINIT_REPAIRCLK,
-    _MBINIT_REPAIRVAL,
-    _MBINIT_REVERSALMB,
-    _MBINIT_REPAIRMB,
-    _MBTRAIN_VALVREF,
-    _MBTRAIN_DATAVREF,
-    _MBTRAIN_SPEEDIDLE,
-    _MBTRAIN_TXSELFCAL,
-    _MBTRAIN_RXCLKCAL,
-    _MBTRAIN_VALTRAINCENTER,
-    _MBTRAIN_DATATRAINCENTER1,
-    _MBTRAIN_DATATRAINVREF,
-    _MBTRAIN_RXDESKEW,
-    _MBTRAIN_DATATRAINCENTER2,
-    _MBTRAIN_LINKSPEED,
-    _ACTIVE
-  };
-
-  function new(string name = "Enable_Generator_MBRX_Descr_EN_Sequence");
-    super.new(name);
-  endfunction
-
-  task send_data(bit rst_n, bit valid, bit test_resp,bit frame_error, bit detec_succ,bit comparison_done, LTSM_states state,logic [2:0] width_degrade);
-
-    seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
-    seq_item.constraint_mode(0);
-
-    start_item(seq_item);
-    if (!seq_item.randomize() with {
-      seq_item.RST_n             == rst_n;
-      seq_item.Valid             == valid;
-      seq_item.Test_Resp         == test_resp;
-      seq_item.Valid_Frame_Error == frame_error;
-      seq_item.Detec_succ        == detec_succ;
-      seq_item.Comparison_Done   == comparison_done;
-      seq_item.LTSM_State        == state;
-      seq_item.Width_Degrade     == width_degrade;
-    })`uvm_fatal("DESCR_SEQ", "Randomization failed")
-
-    finish_item(seq_item);
-    p_sequencer.seqr_ap.write(seq_item);
-  endtask
-
-  task body();
-
-    send_data(0,0,0,0,0,0,_RESET,3'b011);
-
-    // active descrambler enable.
-    send_data(1,1,0,0,0,0,_ACTIVE,3'b011);
-    send_data(1,1,0,1,0,0,_ACTIVE,3'b011);
-    send_data(1,1,0,0,1,0,_ACTIVE,3'b011);
-
-    // Test_Resp must be latched.
-    send_data(1,0,1,0,0,0,_MBTRAIN_DATAVREF,3'b011);
-    send_data(1,1,0,0,0,0,_MBTRAIN_DATAVREF,3'b011);
-    send_data(1,1,0,0,0,1,_MBTRAIN_DATAVREF,3'b011);
-
-    // Other states where Descr_EN is enabled.
-    send_data(1,1,1,0,0,0,_MBTRAIN_DATATRAINCENTER1,3'b011);
-    send_data(1,1,1,0,0,0,_MBTRAIN_DATATRAINVREF,3'b011);
-    send_data(1,1,1,0,0,0,_MBTRAIN_RXDESKEW,3'b011);
-    send_data(1,1,1,0,0,0,_MBTRAIN_DATATRAINCENTER2,3'b011);
-    send_data(1,1,1,0,0,0,_MBTRAIN_LINKSPEED,3'b011);
-
-    // unsupported state.
-    for(int i=0;i<19;i++)begin 
-      send_data(1,1,1,0,0,0,all_states[i],3'b011);
-    end
-
-  endtask
-endclass
-
-
-class Enable_Generator_MBRX_Comparison_Type_Sequence extends uvm_sequence #(Enable_Generator_MBRX_sequence_item);
-    `uvm_object_utils(Enable_Generator_MBRX_Comparison_Type_Sequence)
-    `uvm_declare_p_sequencer(Enable_Generator_MBRX_sequencer)
-    Enable_Generator_MBRX_sequence_item seq_item;
-      LTSM_states all_states[] = '{
-    _RESET,
-    _SBINIT,
-    _MBINIT_PARAM,
-    _MBINIT_CAL,
-    _MBINIT_REPAIRCLK,
-    _MBINIT_REPAIRVAL,
-    _MBINIT_REVERSALMB,
-    _MBINIT_REPAIRMB,
-    _MBTRAIN_VALVREF,
-    _MBTRAIN_DATAVREF,
-    _MBTRAIN_SPEEDIDLE,
-    _MBTRAIN_TXSELFCAL,
-    _MBTRAIN_RXCLKCAL,
-    _MBTRAIN_VALTRAINCENTER,
-    _MBTRAIN_DATATRAINCENTER1,
-    _MBTRAIN_DATATRAINVREF,
-    _MBTRAIN_RXDESKEW,
-    _MBTRAIN_DATATRAINCENTER2,
-    _MBTRAIN_LINKSPEED,
-    _ACTIVE
-  };
-    function new(string name = "Enable_Generator_MBRX_Comparison_Type_Sequence");
-        super.new(name);
-    endfunction
-    LTSM_states STATES; 
-
-    task send_data(bit valid,bit frame_error,bit detec_succ,bit comparison_done,LTSM_states state,logic [2:0] width_degrade);
-        seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
-        seq_item.constraint_mode(0);
-        start_item(seq_item);
-        if (!seq_item.randomize() with {
-            seq_item.RST_n              == 1 ;
-            seq_item.LTSM_State         == state;
-            seq_item.Valid              == valid;
-            seq_item.Valid_Frame_Error  == frame_error;
-            seq_item.Detec_succ         == detec_succ;
-            seq_item.Comparison_Done    == comparison_done;
-            seq_item.Width_Degrade      == width_degrade;
-        })
-            `uvm_error("COMPARISON_TYPE_SEQ", "Transaction randomization failed")
-        finish_item(seq_item);
-        p_sequencer.seqr_ap.write(seq_item);
-    endtask
-    task body();
-        // Reset to a known state before starting comparison-type checks.
-        send_data(0, 0, 0, 0, _RESET, 3'b000);
-        // Comparison_Type = 1 in _MBINIT_REVERSALMB
-        send_data(0, 0, 0, 0, _MBINIT_REVERSALMB, 3'b000);
-        // Comparison_Type = 1 in _MBINIT_REPAIRMB
-        send_data(0, 0, 0, 0, _MBINIT_REPAIRMB, 3'b000);
-        // try other states
-        for(int i=0;i<19;i++)begin
-          send_data(0, 0, 0, 0, all_states[i], 3'b000);
-        end  
-    endtask
-endclass
-
-// Sequence to verify deserializer enables for legal Width_Degrade values.
-class Enable_Generator_MBRX_Width_Degrade_Sequence extends uvm_sequence #(Enable_Generator_MBRX_sequence_item);
-  `uvm_object_utils(Enable_Generator_MBRX_Width_Degrade_Sequence)
-  `uvm_declare_p_sequencer(Enable_Generator_MBRX_sequencer)
-  Enable_Generator_MBRX_sequence_item seq_item;
-  function new(string name = "Enable_Generator_MBRX_Width_Degrade_Sequence");
-    super.new(name);
-  endfunction
-
-  // Helper task to drive Valid, Width_Degrade, and LTSM state.
-  task send_data(bit valid, logic [2:0] width_degrade, LTSM_states state);
-    seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
-    seq_item.constraint_mode(0);
-    start_item(seq_item);
-    if (!seq_item.randomize() with {
-      seq_item.RST_n == 1;
-      seq_item.LTSM_State == state;
-      seq_item.Valid == valid;
-      seq_item.Width_Degrade == width_degrade;
-      seq_item.Test_Resp == 0;
-      seq_item.Valid_Frame_Error == 0;
-      seq_item.Detec_succ == 0;
-      seq_item.Comparison_Done == 0;
-    })
-      `uvm_error("WIDTH_SEQ", "Randomization failed")
-    finish_item(seq_item);
-    p_sequencer.seqr_ap.write(seq_item);
-  endtask
-
-  task body();
-    seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
-    seq_item.constraint_mode(0);
-    start_item(seq_item);
-    if (!seq_item.randomize() with {
-      RST_n == 0;
-      LTSM_State == _RESET;
-      Valid == 0;
-      Width_Degrade == 3'b001;
-      Test_Resp == 0;
-      Valid_Frame_Error == 0;
-      Detec_succ == 0;
-      Comparison_Done == 0;
-    })`uvm_error("WIDTH_SEQ", "Reset randomization failed")
-    finish_item(seq_item);
-    p_sequencer.seqr_ap.write(seq_item);
-
-    // select the lower half 
-    repeat (4) send_data(1, 3'b001, _ACTIVE);
-    repeat (4) send_data(0, 3'b001, _ACTIVE);
-    // select the upper half.
-    repeat (4) send_data(1, 3'b010, _ACTIVE);
-    repeat (4) send_data(0, 3'b010, _ACTIVE);
-    // select both halves.
-    repeat (4) send_data(1, 3'b011, _ACTIVE);
-    repeat (4) send_data(0, 3'b011, _ACTIVE);
-    // any other state, deserializer enables should be low.
-    repeat (4) send_data(1, 3'b011, _MBTRAIN_DATATRAINVREF);
-    repeat (4) send_data(0, 3'b011, _MBTRAIN_DATATRAINVREF);
-    repeat (4) send_data(1, 3'b011, _MBTRAIN_DATATRAINCENTER2);
-    repeat (4) send_data(0, 3'b011, _MBTRAIN_DATATRAINCENTER2);
-
-  endtask
-endclass
-
-// Sequence to inject invalid Width_Degrade encodings and test their behavior.
-class Enable_Generator_MBRX_inject_error_sequence extends uvm_sequence #(Enable_Generator_MBRX_sequence_item);
-    `uvm_object_utils(Enable_Generator_MBRX_inject_error_sequence)
-    `uvm_declare_p_sequencer(Enable_Generator_MBRX_sequencer)
-    Enable_Generator_MBRX_sequence_item seq_item;
-
-    function new(string name = "Enable_Generator_MBRX_inject_error_sequence");
-        super.new(name);
-    endfunction
-
-    task send_data(bit valid, logic [2:0] width_degrade, LTSM_states state);
-      seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
-      seq_item.constraint_mode(0);
-      start_item(seq_item);
-      if (!seq_item.randomize() with {
-        seq_item.RST_n == 1;
-        seq_item.LTSM_State == state;
-        seq_item.Valid == valid;
-        seq_item.Width_Degrade == width_degrade;
-        seq_item.Test_Resp == 0;
-        seq_item.Valid_Frame_Error == 0;
-        seq_item.Detec_succ == 0;
-        seq_item.Comparison_Done == 0;
-      })`uvm_error("WIDTH_SEQ", "Randomization failed")
-      finish_item(seq_item);
-      p_sequencer.seqr_ap.write(seq_item);
-    endtask
-
-    task body();
-      seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("reset_item");
-      seq_item.constraint_mode(0);
-      start_item(seq_item);
-      if (!seq_item.randomize() with {
-        RST_n == 0;
-        LTSM_State == _RESET;
-        Valid == 0;
-        Width_Degrade == 3'b001;
-        Test_Resp == 0;
-        Valid_Frame_Error == 0;
-        Detec_succ == 0;
-        Comparison_Done == 0;
-      })
-        `uvm_error("WIDTH_SEQ", "Reset randomization failed")
-      finish_item(seq_item);
-      p_sequencer.seqr_ap.write(seq_item);
-
-      // inject invalid encoding 000.
-      repeat (4) send_data(1, 3'b000, _ACTIVE);
-      repeat (4) send_data(0, 3'b000, _ACTIVE);
-      // inject invalid encoding 100.
-      repeat (4) send_data(1, 3'b100, _ACTIVE);
-      repeat (4) send_data(0, 3'b100, _ACTIVE);
-      // inject invalid encoding 110.
-      repeat (4) send_data(1, 3'b110, _ACTIVE);
-      repeat (4) send_data(0, 3'b110, _ACTIVE);
-      // inject invalid encoding 101.
-      repeat (4) send_data(1, 3'b101, _ACTIVE);
-      repeat (4) send_data(0, 3'b101, _ACTIVE);
-      // inject invalid encoding 111.
-      repeat (4) send_data(1, 3'b111, _ACTIVE);
-      repeat (4) send_data(0, 3'b111, _ACTIVE);
-
-    endtask
-endclass
-
-// Sequence to stress the DUT with repeated valid framing in ACTIVE.
-class Enable_Generator_MBRX_random_stress_sequence extends uvm_sequence #(Enable_Generator_MBRX_sequence_item);
-    `uvm_object_utils(Enable_Generator_MBRX_random_stress_sequence)
-    `uvm_declare_p_sequencer(Enable_Generator_MBRX_sequencer)
-    Enable_Generator_MBRX_sequence_item seq_item;
-
-    function new(string name = "Enable_Generator_MBRX_random_stress_sequence");
-        super.new(name);
-    endfunction
-
-    task body();
-      bit valid_value;
-      seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
-      seq_item.constraint_mode(0);
-      seq_item.random_stress_c.constraint_mode(1);
-
-      repeat (1000) begin
-        // Generate 4 UI with Valid high, followed by 4 UI with Valid low.
-        for (int i = 0; i < 8; i++) begin
-          valid_value = (i);
-          start_item(seq_item);
-          if (!seq_item.randomize() with {seq_item.Valid == valid_value;})`uvm_error("RANDOM_STRESS","Random stress sequence item randomization failed")
-          finish_item(seq_item);
-          p_sequencer.seqr_ap.write(seq_item);
-        end
+  // Assert active-low hardware reset for n cycles (optionally randomizing all other inputs)
+  virtual task send_reset(int unsigned n = 2, bit randomize_inputs = 1'b0);
+    if (!randomize_inputs) begin
+      drive_cycles(n, .rst_n(1'b0), .state(_RESET), .valid(1'b0), .wd(3'b011));
+    end else begin
+      repeat (n) begin
+        Enable_Generator_MBRX_sequence_item req;
+        req = Enable_Generator_MBRX_sequence_item::type_id::create("req");
+        start_item(req);
+        if (!req.randomize() with { RST_n == 1'b0; })
+          `uvm_fatal(get_type_name(), "Randomization failed during send_reset")
+        finish_item(req);
+        p_sequencer.seqr_aport.write(req);
       end
-    endtask
+    end
+  endtask
+
+  // Drive n 8-UI valid framing patterns (MSB first, default 11110000)
+  virtual task send_valid_frames(
+    logic [4:0]  state,
+    int unsigned frames  = 2,
+    logic [2:0]  wd      = 3'b011,
+    logic [7:0]  pattern = 8'b1111_0000
+  );
+    repeat (frames) begin
+      for (int i = 7; i >= 0; i--) begin
+        drive_cycle(.state(state), .valid(pattern[i]), .wd(wd));
+      end
+    end
+  endtask
+
+  // Pulse Test_Resp for 1 cycle and wait idle_after cycles in a Bring-Up state
+  virtual task arm_bringup(
+    logic [4:0]  state,
+    int unsigned idle_after = 2,
+    logic [2:0]  wd         = 3'b011
+  );
+    drive_cycle(.state(state), .valid(1'b0), .wd(wd), .tr(1'b1));
+    drive_cycles(idle_after, .state(state), .valid(1'b0), .wd(wd));
+  endtask
+
+  // Pulse Width_Degrade_Update for 1 cycle
+  virtual task update_width(
+    logic [4:0] state,
+    logic [2:0] wd,
+    logic       valid = 1'b0,
+    logic       ds    = 1'b0,
+    logic       vfe   = 1'b0,
+    logic       cd    = 1'b0
+  );
+    drive_cycle(.state(state), .valid(valid), .wd(wd), .wdu(1'b1), .cd(cd), .vfe(vfe), .ds(ds));
+  endtask
+
+  // Run a complete Bring-Up test window (idle -> arm -> frames -> category-specific termination)
+  virtual task run_bringup_window(
+    logic [4:0]  state,
+    int unsigned frames    = 2,
+    bit          use_error = 1'b0,
+    logic [2:0]  wd        = 3'b011,
+    logic [7:0]  pattern   = 8'b1111_0000
+  );
+    drive_cycles(1, .state(state), .valid(1'b0), .wd(wd));
+    arm_bringup(state, idle_cycles, wd);
+    send_valid_frames(state, frames, wd, pattern);
+    if (is_valid_train_state(state))
+      drive_cycle(.state(state), .valid(1'b0), .wd(wd), .vfe(use_error), .ds(!use_error));
+    else
+      drive_cycle(.state(state), .valid(1'b0), .wd(wd), .cd(1'b1));
+    drive_cycles(1, .state(state), .valid(1'b0), .wd(wd));
+  endtask
+
+  // Run an _ACTIVE chunk (frames of 11110000 + termination; b2b_next=1 drives Valid=1 on T_end)
+  virtual task run_active_chunk(
+    int unsigned frames      = 4,
+    bit          use_error   = 1'b0,
+    logic [2:0]  wd          = 3'b011,
+    bit          b2b_next    = 1'b0,
+    bit          tr_in_chunk = 1'b0,
+    logic [7:0]  pattern     = 8'b1111_0000
+  );
+    send_valid_frames(_ACTIVE, frames, wd, pattern);
+    drive_cycle(.state(_ACTIVE), .valid(b2b_next), .wd(wd), .tr(tr_in_chunk),
+                .vfe(use_error), .ds(!use_error));
+  endtask
+
+  // Trailing idle cycle so the final transaction is sampled on mon_cb before objection drop
+  virtual task finish_drain(logic [4:0] state = _RESET);
+    drive_cycle(.state(state), .valid(1'b0));
+  endtask
+
+  virtual task body();
+    send_reset(reset_cycles);
+    finish_drain();
+  endtask
 endclass
+
+`endif // ENABLE_GENERATOR_MBRX_BASE_SEQUENCE_SVH

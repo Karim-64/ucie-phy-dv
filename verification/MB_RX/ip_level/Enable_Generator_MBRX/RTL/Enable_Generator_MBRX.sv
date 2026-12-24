@@ -5,6 +5,7 @@ module Enable_Generator_MBRX #(parameter NUM_LANES=16,FRAME_LENGTH=8)
 input  logic CLK,RST_n                               ,  //MB CLK
 input  LTSM_states LTSM_State                        ,
 input  logic [WIDTH_DEGRADE_LENGTH-1:0] Width_Degrade,  //only half the lanes are used (011-> 15:0,001->7:0 , 010->15:8)
+input  logic Width_Degrade_Update                    ,  //synchronized width-renegotiation pulse
 input  logic Valid                                   ,  //valid lane 
 input  logic Comparison_Done                         ,  //indication of Data_Comparator finished comparison
 input  logic Valid_Frame_Error                       ,  //Control Signals that mark end of deserializing a Frame or End of Valid Test
@@ -183,4 +184,3 @@ end
 assign Comparison_Type= ((LTSM_State== _MBINIT_REVERSALMB || LTSM_State== _MBINIT_REPAIRMB))? 1'b1:1'b0;
 
 endmodule
-

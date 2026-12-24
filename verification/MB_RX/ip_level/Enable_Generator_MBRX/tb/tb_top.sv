@@ -1,4 +1,4 @@
-`timescale 1ns/1ns
+`timescale 1ns/1ps
 module tb_top();
   import uvm_pkg::*;
   `include "uvm_macros.svh"
@@ -7,7 +7,7 @@ module tb_top();
 
   bit CLK;
 
-  // Clock generator
+  // Clock generator (period = 2ns)
   initial begin
     CLK = 0;
     forever begin
@@ -16,8 +16,11 @@ module tb_top();
   end
 
   // Interface instantiation
-  Enable_Generator_MBRX_if #(.NUM_LANES(NUM_LANES), .FRAME_LENGTH(FRAME_LENGTH))
-      Enable_Generator_MBRX_if_inst (.CLK(CLK));
+  Enable_Generator_MBRX_if #(.NUM_LANES(NUM_LANES), .FRAME_LENGTH(FRAME_LENGTH)) Enable_Generator_MBRX_if_inst (.CLK(CLK));
+
+  // Cast 5-bit interface bus to the DUT's enum port type
+  Universal_pkg::LTSM_states dut_ltsm_state;
+  assign dut_ltsm_state = Universal_pkg::LTSM_states'(Enable_Generator_MBRX_if_inst.LTSM_State);
 
   // DUT instantiation
   Enable_Generator_MBRX #(
@@ -26,8 +29,9 @@ module tb_top();
   ) dut (
     .CLK(CLK),
     .RST_n(Enable_Generator_MBRX_if_inst.RST_n),
-    .LTSM_State(Enable_Generator_MBRX_if_inst.LTSM_State),
+    .LTSM_State(dut_ltsm_state),
     .Width_Degrade(Enable_Generator_MBRX_if_inst.Width_Degrade),
+    .Width_Degrade_Update(Enable_Generator_MBRX_if_inst.Width_Degrade_Update),
     .Valid(Enable_Generator_MBRX_if_inst.Valid),
     .Comparison_Done(Enable_Generator_MBRX_if_inst.Comparison_Done),
     .Valid_Frame_Error(Enable_Generator_MBRX_if_inst.Valid_Frame_Error),
@@ -43,10 +47,35 @@ module tb_top();
     .LFSR_SEL(Enable_Generator_MBRX_if_inst.LFSR_SEL)
   );
 
+  // SVA bind (vertical-reuse ready: binds directly to DUT module scope)
+  bind Enable_Generator_MBRX Enable_Generator_MBRX_sva #(
+    .NUM_LANES(NUM_LANES),
+    .FRAME_LENGTH(FRAME_LENGTH)
+  ) u_Enable_Generator_MBRX_sva (
+    .CLK(CLK),
+    .RST_n(RST_n),
+    .LTSM_State(LTSM_State),
+    .Width_Degrade(Width_Degrade),
+    .Width_Degrade_Update(Width_Degrade_Update),
+    .Valid(Valid),
+    .Comparison_Done(Comparison_Done),
+    .Valid_Frame_Error(Valid_Frame_Error),
+    .Detec_succ(Detec_succ),
+    .Test_Resp(Test_Resp),
+    .Vchk_EN(Vchk_EN),
+    .Descr_EN(Descr_EN),
+    .Deserializer_EN1(Deserializer_EN1),
+    .Deserializer_EN2(Deserializer_EN2),
+    .Data_Comparator_EN(Data_Comparator_EN),
+    .Valid_Detected(Valid_Detected),
+    .Comparison_Type(Comparison_Type),
+    .LFSR_SEL(LFSR_SEL)
+  );
+
   // Config DB & test start
   initial begin
     uvm_config_db#(virtual Enable_Generator_MBRX_if#(NUM_LANES, FRAME_LENGTH))::set(
         null, "uvm_test_top", "ENABLE_GENERATOR_MBRX_VIF", Enable_Generator_MBRX_if_inst);
-    run_test("Enable_Generator_MBRX_base_test");
+    run_test();
   end
 endmodule
