@@ -1,0 +1,49 @@
+`ifndef DATA_SYNC_RA_MBRX_SLOW_MONITOR_SVH
+`define DATA_SYNC_RA_MBRX_SLOW_MONITOR_SVH
+
+class data_sync_ra_mbrx_slow_monitor extends uvm_monitor;
+  `uvm_component_utils(data_sync_ra_mbrx_slow_monitor)
+
+  data_sync_ra_mbrx_sequence_item seq_item;
+  data_sync_ra_mbrx_sequence_item seqr_item;
+  data_sync_ra_mbrx_drv_mon_cfg_obj cfg;
+  uvm_analysis_imp#(data_sync_ra_mbrx_sequence_item, data_sync_ra_mbrx_slow_monitor) mon_aimp;
+  uvm_analysis_port#(data_sync_ra_mbrx_sequence_item) mon_aport;
+
+  function new(string name = "data_sync_ra_mbrx_slow_monitor", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    if (!uvm_config_db#(data_sync_ra_mbrx_drv_mon_cfg_obj)::get(this, "", "cfg", cfg))
+      `uvm_fatal("DATA_SYNC_RA_MBRX_MON", "data_sync_ra_mbrx_cfg_obj not found in config_db for data_sync_ra_mbrx_slow_monitor")
+    mon_aport = new("mon_aport", this);
+    mon_aimp = new("mon_aimp", this);
+  endfunction
+
+  function void connect_phase(uvm_phase phase);
+    super.connect_phase(phase);
+  endfunction
+
+  function void write(data_sync_ra_mbrx_sequence_item t);
+    seqr_item = data_sync_ra_mbrx_sequence_item::type_id::create("seqr_item");
+    seqr_item.slow_reset = t.slow_reset;
+  endfunction
+
+  task run_phase(uvm_phase phase);
+    super.run_phase(phase);
+    forever begin
+      seq_item = data_sync_ra_mbrx_sequence_item::type_id::create("seq_item");
+      @(cfg.data_sync_ra_mbrx_vif.slow_mon_cb);
+      if (seqr_item) begin
+        seq_item.slow_reset <= seqr_item.slow_reset;
+      end
+      seq_item.Req_Syn <= cfg.data_sync_ra_mbrx_vif.slow_mon_cb.Req_Syn;
+      seq_item.slow_data <= cfg.data_sync_ra_mbrx_vif.slow_mon_cb.slow_data;
+      #1step mon_aport.write(seq_item);
+    end
+  endtask
+endclass
+
+`endif // DATA_SYNC_RA_MBRX_SLOW_MONITOR_SVH
