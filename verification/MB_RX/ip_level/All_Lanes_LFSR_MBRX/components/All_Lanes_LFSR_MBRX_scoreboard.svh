@@ -3,7 +3,8 @@
 
 class All_Lanes_LFSR_MBRX_scoreboard extends uvm_scoreboard;
   `uvm_component_utils(All_Lanes_LFSR_MBRX_scoreboard)
-  uvm_analysis_imp#(All_Lanes_LFSR_MBRX_sequence_item, All_Lanes_LFSR_MBRX_scoreboard) sb_aimp;
+  uvm_analysis_export#(All_Lanes_LFSR_MBRX_sequence_item)   sb_aimp;
+  uvm_tlm_analysis_fifo#(All_Lanes_LFSR_MBRX_sequence_item) sb_fifo;
 
   // -------------------------------------------------------------------------
   //  Protocol-Golden Constants (UCIe + Thesis Specification)
@@ -43,6 +44,7 @@ class All_Lanes_LFSR_MBRX_scoreboard extends uvm_scoreboard;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     sb_aimp = new("sb_aimp", this);
+    sb_fifo = new("sb_fifo", this);
     reload_seeds();
     prev_opcode     = _RESET;
     post_rst_sync   = 1'b0;
@@ -52,6 +54,7 @@ class All_Lanes_LFSR_MBRX_scoreboard extends uvm_scoreboard;
 
   function void connect_phase(uvm_phase phase);
     super.connect_phase(phase);
+    sb_aimp.connect(sb_fifo.analysis_export);
   endfunction
 
   // -------------------------------------------------------------------------
@@ -76,75 +79,84 @@ class All_Lanes_LFSR_MBRX_scoreboard extends uvm_scoreboard;
   endfunction
 
   // -------------------------------------------------------------------------
-  //  write(): Protocol-Golden 0-Cycle Combinational Check + Post-Edge Advance
+  //  run_phase(): Protocol-Golden 0-Cycle Combinational Check + Post-Edge Advance
   // -------------------------------------------------------------------------
-  function void write(All_Lanes_LFSR_MBRX_sequence_item t);
-    logic [NUM_LANES-1:0] exp_Data_Out;
+  task run_phase(uvm_phase phase);
+    All_Lanes_LFSR_MBRX_sequence_item t;
+    logic [NUM_LANES-1:0]             exp_Data_Out;
 
-    if (t == null) begin
-      `uvm_error("ALL_LANES_LFSR_MBRX_SB", "Received a null transaction")
-      return;
-    end
+    super.run_phase(phase);
 
-    // Step 1 & 2: Async Reset / Zero-Latency Opcode_Synch Tracking
-    if (t.RST_n === 1'b0) begin
-      reload_seeds();
-      mbtrain_ui_cnt  = 0;
-      in_mbtrain_test = 1'b0;
-      post_rst_sync   = 1'b0;
-    end else if (!post_rst_sync) begin
-      prev_opcode   = t.Opcode_Synch;
-      post_rst_sync = 1'b1;
-    end else if (t.Opcode_Synch !== prev_opcode) begin
-      reload_seeds();
-      mbtrain_ui_cnt  = 0;
-      in_mbtrain_test = 1'b0;
-      prev_opcode     = t.Opcode_Synch;
-    end
+    forever begin
+      sb_fifo.get(t);
 
-    // Step 3: Combinational Output Prediction & 4-State Check
-    if (t.EN === 1'b0) begin
-      exp_Data_Out = t.Data_In;
-    end else if (t.EN === 1'b1) begin
-      for (int i = 0; i < NUM_LANES; i++)
-        exp_Data_Out[i] = (t.SEL_3 ? 1'b0 : t.Data_In[i]) ^ ref_lfsr[i][LFSR_WIDTH-1];
-    end 
-
-    total_tx_cnt++;
-    if (t.Data_Out !== exp_Data_Out) begin
-      fail_cnt++;
-      `uvm_error("ALL_LANES_LFSR_MBRX_SB",
-        $sformatf("Data_Out mismatch! Actual=0x%04h Expected=0x%04h (Diff=0x%04h) | mbtrain_ui_cnt=%0d | %s",
-          t.Data_Out, exp_Data_Out, (t.Data_Out ^ exp_Data_Out), mbtrain_ui_cnt, t.convert2string()))
-    end else begin
-      pass_cnt++;
-    end
-
-    // Step 4: Post-Edge State Advance (do not advance while in reset)
-    if (t.RST_n === 1'b0)
-      return;
-
-    if (t.EN === 1'b1) begin
-      if (t.SEL_3 === 1'b1) begin
-        in_mbtrain_test = 1'b1;
-        if (mbtrain_ui_cnt == MBTRAIN_UI_MAX) begin
-          reload_seeds();
-          mbtrain_ui_cnt = 0;
-        end else begin
-          advance_lfsrs();
-          mbtrain_ui_cnt++;
-        end
-      end else if (t.SEL_3 === 1'b0) begin
-        in_mbtrain_test = 1'b0;
-        mbtrain_ui_cnt  = 0;
-        advance_lfsrs();
+      if (t == null) begin
+        `uvm_error("ALL_LANES_LFSR_MBRX_SB", "Received a null transaction")
+        continue;
       end
-    end else if (t.EN === 1'b0 && (in_mbtrain_test || t.SEL_3 === 1'b1)) begin
-      reload_seeds();
-      mbtrain_ui_cnt  = 0;
-      in_mbtrain_test = 1'b0;
+
+      exp_Data_Out = 'x;
+
+      // Step 1 & 2: Async Reset / Zero-Latency Opcode_Synch Tracking
+      if (t.RST_n === 1'b0) begin
+        reload_seeds();
+        mbtrain_ui_cnt  = 0;
+        in_mbtrain_test = 1'b0;
+        post_rst_sync   = 1'b0;
+      end else if (!post_rst_sync) begin
+        prev_opcode   = t.Opcode_Synch;
+        post_rst_sync = 1'b1;
+      end else if (t.Opcode_Synch !== prev_opcode) begin
+        reload_seeds();
+        mbtrain_ui_cnt  = 0;
+        in_mbtrain_test = 1'b0;
+        prev_opcode     = t.Opcode_Synch;
+      end
+
+      // Step 3: Combinational Output Prediction & 4-State Check
+      if (t.EN === 1'b0) begin
+        exp_Data_Out = t.Data_In;
+      end else if (t.EN === 1'b1) begin
+        for (int i = 0; i < NUM_LANES; i++)
+          exp_Data_Out[i] = (t.SEL_3 ? 1'b0 : t.Data_In[i]) ^ ref_lfsr[i][LFSR_WIDTH-1];
+      end
+
+      total_tx_cnt++;
+      if (t.Data_Out !== exp_Data_Out) begin
+        fail_cnt++;
+        `uvm_error("ALL_LANES_LFSR_MBRX_SB",
+          $sformatf("Data_Out mismatch! Actual=0x%04h Expected=0x%04h (Diff=0x%04h) | mbtrain_ui_cnt=%0d | %s",
+            t.Data_Out, exp_Data_Out, (t.Data_Out ^ exp_Data_Out), mbtrain_ui_cnt, t.convert2string()))
+      end else begin
+        pass_cnt++;
+      end
+
+      // Step 4: Post-Edge State Advance (do not advance while in reset)
+      if (t.RST_n === 1'b0)
+        continue;
+
+      if (t.EN === 1'b1) begin
+        if (t.SEL_3 === 1'b1) begin
+          in_mbtrain_test = 1'b1;
+          if (mbtrain_ui_cnt == MBTRAIN_UI_MAX) begin
+            reload_seeds();
+            mbtrain_ui_cnt = 0;
+          end else begin
+            advance_lfsrs();
+            mbtrain_ui_cnt++;
+          end
+        end else if (t.SEL_3 === 1'b0) begin
+          in_mbtrain_test = 1'b0;
+          mbtrain_ui_cnt  = 0;
+          advance_lfsrs();
+        end
+      end else if (t.EN === 1'b0 && (in_mbtrain_test || t.SEL_3 === 1'b1)) begin
+        reload_seeds();
+        mbtrain_ui_cnt  = 0;
+        in_mbtrain_test = 1'b0;
+      end
     end
-  endfunction
+  endtask
 
   // -------------------------------------------------------------------------
   //  report_phase(): Scoreboard Summary Statistics
