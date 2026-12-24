@@ -15,11 +15,14 @@ class sbtx_top_sbrx_sbinit_base_seq extends uvm_sequence#(sbtx_top_sbrx_sbinit_s
     logic _SB_RST_n = SB_RST_n;
     logic _Pattern_Detected = Pattern_Detected;
 
-    `uvm_do_with(m_item, {
+    m_item = sbtx_top_sbrx_sbinit_sequence_item::type_id::create("m_item");
+    start_item(m_item);
+    if (!m_item.randomize() with {
       m_item.SB_RST_n == _SB_RST_n;
       m_item.Pattern_Detected == _Pattern_Detected;
-    })
+    }) `uvm_fatal("SBRX_SBINIT_BASE_SEQ", "Randomization failed for sbrx_sbinit m_item")
     p_sequencer.seqr_aport.write(m_item);
+    finish_item(m_item);
   endtask
 
   // Helper task to drive N idle cycles on the sbrx_sbinit interface

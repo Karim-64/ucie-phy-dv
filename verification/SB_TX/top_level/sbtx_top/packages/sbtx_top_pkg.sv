@@ -116,7 +116,6 @@ package sbtx_top_pkg;
   // Top-level new agents
   `include "components/agents/ctrl_agent/sbtx_top_ctrl_sequencer.svh"
   `include "components/agents/sbrx_sbinit_agent/sbtx_top_sbrx_sbinit_sequencer.svh"
-  `include "components/sbtx_top_vseqr.svh"
 
   // Sub-env sequencers
   `include "components/sub_envs/WR_Control_SBTX_env/wr_control_sbtx_sequencer.svh"
@@ -133,6 +132,7 @@ package sbtx_top_pkg;
   `include "components/sub_envs/Priority_Encoder_SBTX_env/pe_sbtx_vseqr.svh"
 
   `include "components/sub_envs/TX_FSM_SBTX_env/fsm_sbtx_sequencer.svh"
+  `include "components/sbtx_top_vseqr.svh"
 
   // ---------------------------------------------------------------------------
   // Drivers & Monitors

@@ -35,6 +35,7 @@ interface wr_control_sbtx_if #(
 
   clocking mon_cb @(posedge CLK);
     // signals sampled by the monitor
+    input RST_n;
     input Interface_Message;
     input Data_Marker;
     input Reg_Acc_Marker;

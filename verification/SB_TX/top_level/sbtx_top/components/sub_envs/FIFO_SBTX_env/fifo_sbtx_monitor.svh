@@ -40,6 +40,7 @@ class FIFO_SBTX_monitor extends uvm_monitor;
   endfunction
 
   task run_phase(uvm_phase phase);
+    event nba_done;
     super.run_phase(phase);
     forever begin
       seq_item = FIFO_SBTX_sequence_item::type_id::create("seq_item");
@@ -62,7 +63,9 @@ class FIFO_SBTX_monitor extends uvm_monitor;
       seq_item.comp_marker_out <= cfg.FIFO_SBTX_vif.mon_cb.comp_marker_out;
       seq_item.empty <= cfg.FIFO_SBTX_vif.mon_cb.empty;
       seq_item.rd_ack <= cfg.FIFO_SBTX_vif.mon_cb.rd_ack;
-      #1step mon_aport.write(seq_item);
+      ->> nba_done;
+      @(nba_done);
+      mon_aport.write(seq_item);
     end
   endtask
 endclass

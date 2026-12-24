@@ -12,6 +12,7 @@ class fsm_sbtx_environment extends uvm_env;
   fsm_sbtx_agt_cfg_obj agt_cfg;
 
   uvm_analysis_port#(fsm_sbtx_sequence_item) fsm_sbtx_env_aport;
+  uvm_analysis_export#(sbtx_top_sbrx_sbinit_sequence_item) fsm_sbrx_sbinit_aexport;
 
   function new(string name = "fsm_sbtx_environment", uvm_component parent = null);
     super.new(name, parent);
@@ -21,6 +22,7 @@ class fsm_sbtx_environment extends uvm_env;
     super.build_phase(phase);
 
     fsm_sbtx_env_aport = new("fsm_sbtx_env_aport", this);
+    fsm_sbrx_sbinit_aexport = new("fsm_sbrx_sbinit_aexport", this);
 
     if (!uvm_config_db#(fsm_sbtx_env_cfg_obj)::get(this, "", "cfg", cfg))
       `uvm_fatal("FSM_SBTX_ENV", "fsm_sbtx_env_cfg_obj not found in config_db for fsm_sbtx_environment")
@@ -56,6 +58,12 @@ class fsm_sbtx_environment extends uvm_env;
 
       agt.agt_aport.connect(fsm_sbtx_env_aport);
     end
+
+    if (cfg.fsm_sbtx_has_scoreboard)
+      fsm_sbrx_sbinit_aexport.connect(sb.sb_sbrx_aexp);
+
+    if (cfg.fsm_sbtx_has_subscriber)
+      fsm_sbrx_sbinit_aexport.connect(sub.sub_sbrx_aexp);
   endfunction
 endclass
 

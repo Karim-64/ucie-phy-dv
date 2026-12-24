@@ -28,14 +28,16 @@ class sbtx_top_ctrl_monitor extends uvm_monitor;
 
   // Called by the sequences (through seqr_aport) with the item currently being driven
   function void write(sbtx_top_ctrl_sequence_item t);
-    seqr_item = sbtx_top_ctrl_sequence_item::type_id::create("seqr_item");
-    seqr_item.RST_n = t.RST_n;
-    seqr_item.State = t.State;
-    seqr_item.Send_Pattern = t.Send_Pattern;
-    seqr_item.Progress_Stop = t.Progress_Stop;
+    sbtx_top_ctrl_sequence_item tmp = sbtx_top_ctrl_sequence_item::type_id::create("seqr_item");
+    tmp.RST_n = t.RST_n;
+    tmp.State = t.State;
+    tmp.Send_Pattern = t.Send_Pattern;
+    tmp.Progress_Stop = t.Progress_Stop;
+    seqr_item <= tmp;
   endfunction
 
   task run_phase(uvm_phase phase);
+    event nba_done;
     super.run_phase(phase);
     forever begin
       seq_item = sbtx_top_ctrl_sequence_item::type_id::create("seq_item");
@@ -60,7 +62,9 @@ class sbtx_top_ctrl_monitor extends uvm_monitor;
       seq_item.Ser_Done <= cfg.sbtx_top_vif.mon_cb.Ser_Done;
       seq_item.Comp_Vld <= cfg.sbtx_top_vif.mon_cb.Comp_Vld;
       seq_item.Completion_Message <= cfg.sbtx_top_vif.mon_cb.Completion_Message;
-      #1step mon_aport.write(seq_item);
+      ->> nba_done;
+      @(nba_done);
+      mon_aport.write(seq_item);
     end
   endtask
 endclass

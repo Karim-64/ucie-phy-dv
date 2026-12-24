@@ -30,14 +30,15 @@ class Decoder_SBTX_fifo_monitor extends uvm_monitor;
 
   // Called by the sequences (through seqr_aport) with the item currently being driven
   function void write(Decoder_SBTX_fifo_sequence_item t);
-    seqr_item = Decoder_SBTX_fifo_sequence_item::type_id::create("seqr_item");
-    seqr_item.empty_flag = t.empty_flag;
-    seqr_item.interface_message = t.interface_message;
-    seqr_item.data_marker_out = t.data_marker_out;
-    seqr_item.reg_acc_marker_out = t.reg_acc_marker_out;
-    seqr_item.reg_acc_data_marker_out = t.reg_acc_data_marker_out;
-    seqr_item.comp_marker_out = t.comp_marker_out;
-    seqr_item.rd_ack = t.rd_ack;
+    Decoder_SBTX_fifo_sequence_item tmp = Decoder_SBTX_fifo_sequence_item::type_id::create("seqr_item");
+    tmp.empty_flag = t.empty_flag;
+    tmp.interface_message = t.interface_message;
+    tmp.data_marker_out = t.data_marker_out;
+    tmp.reg_acc_marker_out = t.reg_acc_marker_out;
+    tmp.reg_acc_data_marker_out = t.reg_acc_data_marker_out;
+    tmp.comp_marker_out = t.comp_marker_out;
+    tmp.rd_ack = t.rd_ack;
+    seqr_item <= tmp;
   endfunction
 
   task run_phase(uvm_phase phase);

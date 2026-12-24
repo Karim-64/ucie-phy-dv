@@ -27,22 +27,24 @@ class wr_control_sbtx_monitor extends uvm_monitor;
   endfunction
 
   function void write(wr_control_sbtx_sequence_item t);
-    seqr_item = wr_control_sbtx_sequence_item#()::type_id::create("seqr_item");
-    seqr_item.RST_n = t.RST_n;
-    seqr_item.lp_cfg_vld = t.lp_cfg_vld;
-    seqr_item.lp_cfg = t.lp_cfg;
+    wr_control_sbtx_sequence_item tmp = wr_control_sbtx_sequence_item#()::type_id::create("seqr_item");
+    tmp.RST_n = t.RST_n;
+    tmp.lp_cfg_vld = t.lp_cfg_vld;
+    tmp.lp_cfg = t.lp_cfg;
+    seqr_item <= tmp;
   endfunction
 
   task run_phase(uvm_phase phase);
+    event nba_done;
     super.run_phase(phase);
     forever begin
       seq_item = wr_control_sbtx_sequence_item#()::type_id::create("seq_item");
       @(cfg.wr_control_sbtx_vif.mon_cb);
       if (seqr_item) begin
-        seq_item.RST_n <= seqr_item.RST_n;
         seq_item.lp_cfg_vld <= seqr_item.lp_cfg_vld;
         seq_item.lp_cfg <= seqr_item.lp_cfg;
       end
+      seq_item.RST_n <= cfg.wr_control_sbtx_vif.mon_cb.RST_n;
       seq_item.Interface_Message <= cfg.wr_control_sbtx_vif.mon_cb.Interface_Message;
       seq_item.Data_Marker <= cfg.wr_control_sbtx_vif.mon_cb.Data_Marker;
       seq_item.Reg_Acc_Marker <= cfg.wr_control_sbtx_vif.mon_cb.Reg_Acc_Marker;
@@ -63,7 +65,9 @@ class wr_control_sbtx_monitor extends uvm_monitor;
       seq_item.FIFO_WR_exp <= cfg.wr_control_sbtx_vif.mon_cb.FIFO_WR_exp;
       seq_item.UIE_exp <= cfg.wr_control_sbtx_vif.mon_cb.UIE_exp;
 
-      #1step mon_aport.write(seq_item);
+      ->> nba_done;
+      @(nba_done);
+      mon_aport.write(seq_item);
     end
   endtask
 endclass

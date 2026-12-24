@@ -7,7 +7,7 @@ interface pe_sbtx_in_if #(
   inout wire logic                  data_marker,
   inout wire logic                  comp_marker,
   inout wire logic [DATA_WIDTH-1:0] data,
-  inout wire logic                  resend_req
+  input wire logic                  resend_req
 );
   clocking drv_cb @(posedge clk);
     output rst_n; 

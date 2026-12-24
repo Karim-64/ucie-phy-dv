@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="uvm-drawio-diagrams">
   <diagram id="sbtx_top_uvm_arch" name="SB_TX_Top UVM Architecture">
-    <mxGraphModel dx="1830" dy="1630" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2920" pageHeight="1700" math="0" shadow="0">
+    <mxGraphModel dx="2188" dy="1138" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2920" pageHeight="1700" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -493,21 +493,22 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="e_dec_to_fifo_asm" edge="1" parent="uvm_env" source="dec_fifo_mon" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;jumpStyle=arc;jumpSize=7;html=1;endArrow=block;endFill=1;startArrow=diamondThin;startFill=1;strokeColor=#ef6c00;strokeWidth=2;fontSize=9;labelBackgroundColor=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="fifo_asm" value="">
-          <mxGeometry relative="1" as="geometry">
+          <mxGeometry relative="1" x="-0.0008" as="geometry">
             <Array as="points">
-              <mxPoint x="1070" y="566" />
-              <mxPoint x="688" y="566" />
-              <mxPoint x="688" y="319.4" />
+              <mxPoint x="1070" y="570" />
+              <mxPoint x="680" y="570" />
+              <mxPoint x="680" y="319.5" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_ctrl_seqr_to_dec_scb" edge="1" parent="uvm_env" source="ctrl_seqr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;jumpStyle=arc;jumpSize=7;html=1;endArrow=block;endFill=1;startArrow=diamondThin;startFill=1;strokeColor=#ef6c00;strokeWidth=1.8;fontSize=9;labelBackgroundColor=none;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="dec_scb" value="">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="e_ctrl_seqr_to_dec_scb" edge="1" parent="uvm_env" source="ctrl_seqr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;jumpStyle=arc;jumpSize=7;html=1;endArrow=block;endFill=1;startArrow=diamondThin;startFill=1;strokeColor=#ef6c00;strokeWidth=1.8;fontSize=9;labelBackgroundColor=none;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="dec_scb" value="">
+          <mxGeometry relative="1" x="-0.0465" as="geometry">
             <Array as="points">
-              <mxPoint x="466" y="678.2" />
+              <mxPoint x="466" y="678.3" />
               <mxPoint x="466" y="558" />
               <mxPoint x="694" y="558" />
-              <mxPoint x="694" y="226" />
+              <mxPoint x="694" y="280" />
+              <mxPoint x="811.3" y="280" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -695,7 +696,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_vseqr_sbrx" edge="1" parent="1" source="vseqr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;jumpStyle=arc;jumpSize=7;html=1;dashed=1;endArrow=open;strokeColor=#7b1fa2;strokeWidth=1.8;exitX=0.95;exitY=1;entryX=0.5;entryY=0;fontSize=9;labelBackgroundColor=none;align=left;entryDx=0;entryDy=0;" target="sbrx_seqr" value="">
+        <mxCell id="e_vseqr_sbrx" edge="1" parent="1" source="vseqr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;jumpStyle=arc;jumpSize=7;html=1;dashed=1;endArrow=open;strokeColor=#7b1fa2;strokeWidth=1.8;exitX=0.95;exitY=1;entryX=0.377;entryY=0.01;fontSize=9;labelBackgroundColor=none;align=left;entryDx=0;entryDy=0;entryPerimeter=0;" target="sbrx_seqr" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="309" y="340" />

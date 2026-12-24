@@ -42,11 +42,11 @@ class pe_sbtx_PHY_monitor extends uvm_monitor;
       seq_item = pe_sbtx_PHY_sequence_item::type_id::create("seq_item");
       @(cfg.pe_sbtx_vif.mon_cb);
       if(seqr_item) begin
-        seq_item.rst_n       <= seqr_item.rst_n;
         seq_item.en          <= seqr_item.en;
         seq_item.data_marker <= seqr_item.data_marker;
         seq_item.data        <= seqr_item.data;
       end
+      seq_item.rst_n       <= cfg.pe_sbtx_vif.mon_cb.rst_n;
       seq_item.resend_req  <= cfg.pe_sbtx_vif.mon_cb.resend_req;
       ->> nba_done;
       @(nba_done);

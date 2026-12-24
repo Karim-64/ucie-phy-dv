@@ -80,7 +80,7 @@ class sbtx_top_environment extends uvm_env;
     // ---- WR_Control_SBTX Sub-Env ----
     wr_control_env_cfg = wr_control_sbtx_env_cfg_obj::type_id::create("wr_control_env_cfg");
     wr_control_env_cfg.wr_control_sbtx_vif           = cfg.wr_control_vif;
-    wr_control_env_cfg.active_passive_agents["wr_control"] = UVM_ACTIVE;
+    wr_control_env_cfg.active_passive_agents["wr_control_sbtx"] = UVM_ACTIVE;
     wr_control_env_cfg.wr_control_sbtx_has_agent     = 1'b1;
     wr_control_env_cfg.wr_control_sbtx_has_monitor   = 1'b1;
     wr_control_env_cfg.wr_control_sbtx_has_scoreboard = cfg.enable_ip_envs;
@@ -93,11 +93,13 @@ class sbtx_top_environment extends uvm_env;
     decoder_env_cfg.fifo_vif                        = cfg.decoder_fifo_vif;
     decoder_env_cfg.uirb_vif                        = cfg.decoder_uirb_vif;
     decoder_env_cfg.demux_vif                       = cfg.decoder_demux_vif;
+    decoder_env_cfg.pe_vif                          = cfg.decoder_pe_vif;
     decoder_env_cfg.active_passive_agents["fifo"]   = UVM_PASSIVE;
     decoder_env_cfg.active_passive_agents["uirb"]   = UVM_ACTIVE;
     decoder_env_cfg.active_passive_agents["demux"]  = UVM_PASSIVE;
+    decoder_env_cfg.active_passive_agents["pe"]     = UVM_PASSIVE;
     decoder_env_cfg.Decoder_SBTX_has_control_agent  = 1'b0;
-    decoder_env_cfg.Decoder_SBTX_has_pe_agent       = 1'b0;
+    decoder_env_cfg.Decoder_SBTX_has_pe_agent       = 1'b1;
     decoder_env_cfg.Decoder_SBTX_has_fifo_agent     = 1'b1;
     decoder_env_cfg.Decoder_SBTX_has_uirb_agent     = 1'b1;
     decoder_env_cfg.Decoder_SBTX_has_demux_agent    = 1'b1;
@@ -126,7 +128,7 @@ class sbtx_top_environment extends uvm_env;
     if (cfg.enable_ip_envs) begin
       fifo_env_cfg = FIFO_SBTX_env_cfg_obj::type_id::create("fifo_env_cfg");
       fifo_env_cfg.FIFO_SBTX_vif                   = cfg.fifo_vif;
-      fifo_env_cfg.active_passive_agents["fifo"]   = UVM_PASSIVE;
+      fifo_env_cfg.active_passive_agents["FIFO_SBTX"] = UVM_PASSIVE;
       fifo_env_cfg.FIFO_SBTX_has_agent             = 1'b1;
       fifo_env_cfg.FIFO_SBTX_has_monitor           = 1'b1;
       fifo_env_cfg.FIFO_SBTX_has_scoreboard        = 1'b1;
@@ -136,7 +138,7 @@ class sbtx_top_environment extends uvm_env;
 
       fsm_env_cfg = fsm_sbtx_env_cfg_obj::type_id::create("fsm_env_cfg");
       fsm_env_cfg.fsm_sbtx_vif                   = cfg.fsm_vif;
-      fsm_env_cfg.active_passive_agents["fsm"]   = UVM_PASSIVE;
+      fsm_env_cfg.active_passive_agents["fsm_sbtx"] = UVM_PASSIVE;
       fsm_env_cfg.fsm_sbtx_has_agent             = 1'b1;
       fsm_env_cfg.fsm_sbtx_has_monitor           = 1'b1;
       fsm_env_cfg.fsm_sbtx_has_scoreboard        = 1'b1;
@@ -170,17 +172,17 @@ class sbtx_top_environment extends uvm_env;
       vseqr.sbrx_sbinit_seqr = sbrx_sbinit_agt.seqr;
 
     // WR_CONTROL_SBTX sub-env
-    if(cfg.active_passive_agents["wr_control"] == UVM_ACTIVE) begin 
+    if(wr_control_env_cfg.active_passive_agents["wr_control_sbtx"] == UVM_ACTIVE) begin 
       vseqr.wr_control_seqr = wr_control_env.agt.seqr;
     end
 
     // Decoder_SBTX sub-env
-    if(cfg.active_passive_agents["uirb"] == UVM_ACTIVE) begin 
+    if(decoder_env_cfg.active_passive_agents["uirb"] == UVM_ACTIVE) begin 
       vseqr.decoder_uirb_seqr = decoder_env.uirb_agt.seqr;
     end
 
     // Priority_Encoder_SBTX sub-env
-    if(cfg.active_passive_agents["PHY"] == UVM_ACTIVE) begin
+    if(pe_env_cfg.active_passive_agents["PHY"] == UVM_ACTIVE) begin
       vseqr.pe_phy_seqr = pe_env.PHY_agt.seqr;
     end 
 
@@ -204,8 +206,17 @@ class sbtx_top_environment extends uvm_env;
     end
 
     // Connect master monitors to slaves scoreboards
-    if (cfg.sbtx_top_has_scoreboard) begin
-      wr_control_env.wr_control_sbtx_env_aport.connect(fifo_env.FIFO_WR_Control_SBTX_aport)
+    if (cfg.enable_ip_envs) begin
+      wr_control_env.wr_control_sbtx_env_aport.connect(fifo_env.FIFO_WR_Control_SBTX_aexport);
+      decoder_env.decoder_fifo_aport.connect(fifo_env.FIFO_Decoder_SBTX_aexport);
+      fifo_env.FIFO_Decoder_SBTX_aport.connect(decoder_env.Decoder_FIFO_SBTX_aexport);
+      decoder_env.decoder_pe_aport.connect(pe_env.PE_Decoder_pe_aexport);
+      decoder_env.decoder_demux_aport.connect(pe_env.PE_Decoder_demux_aexport);
+      pe_env.PE_Decoder_d2d_aport.connect(decoder_env.Decoder_PE_d2d_aexport);
+      if (cfg.sbtx_top_has_sbrx_sbinit_agent)
+        sbrx_sbinit_agt.agt_aport.connect(fsm_env.fsm_sbrx_sbinit_aexport);
+      if (cfg.sbtx_top_has_ctrl_agent)
+        ctrl_agt.agt_aport.connect(decoder_env.Decoder_CTRL_aexport);
     end
   endfunction
 endclass

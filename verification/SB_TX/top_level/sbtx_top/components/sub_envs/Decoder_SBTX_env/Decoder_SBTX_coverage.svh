@@ -3,9 +3,12 @@
 
 // 1. Declare unique suffixes for each analysis imp port OUTSIDE the class
 `uvm_analysis_imp_decl(_control)
+`uvm_analysis_imp_decl(_top_ctrl)
 `uvm_analysis_imp_decl(_fifo)
+`uvm_analysis_imp_decl(_fifo_src)
 `uvm_analysis_imp_decl(_uirb)
 `uvm_analysis_imp_decl(_pe)
+`uvm_analysis_imp_decl(_pe_d2d)
 `uvm_analysis_imp_decl(_demux)
 
 class Decoder_SBTX_coverage extends uvm_component;
@@ -13,23 +16,30 @@ class Decoder_SBTX_coverage extends uvm_component;
 
   // 2. Instantiate one analysis implementation port per connected agent
   uvm_analysis_imp_control#(Decoder_SBTX_control_sequence_item, Decoder_SBTX_coverage) control_imp;
+  uvm_analysis_imp_top_ctrl#(sbtx_top_ctrl_sequence_item, Decoder_SBTX_coverage)       top_ctrl_imp;
   uvm_analysis_imp_fifo#(Decoder_SBTX_fifo_sequence_item, Decoder_SBTX_coverage)       fifo_imp;
+  uvm_analysis_imp_fifo_src#(FIFO_SBTX_sequence_item, Decoder_SBTX_coverage)           fifo_src_imp;
   uvm_analysis_imp_uirb#(Decoder_SBTX_uirb_sequence_item, Decoder_SBTX_coverage)       uirb_imp;
   uvm_analysis_imp_pe#(Decoder_SBTX_pe_sequence_item, Decoder_SBTX_coverage)           pe_imp;
+  uvm_analysis_imp_pe_d2d#(pe_sbtx_D2D_sequence_item, Decoder_SBTX_coverage)           pe_d2d_imp;
   uvm_analysis_imp_demux#(Decoder_SBTX_demux_sequence_item, Decoder_SBTX_coverage)     demux_imp;
 
   // Local handles to hold the latest transactions for sampling
   Decoder_SBTX_control_sequence_item control_item;
   Decoder_SBTX_fifo_sequence_item    fifo_item;
+  FIFO_SBTX_sequence_item            fifo_src_item;
   Decoder_SBTX_uirb_sequence_item    uirb_item;
   Decoder_SBTX_pe_sequence_item      pe_item;
+  pe_sbtx_D2D_sequence_item          pe_d2d_item;
   Decoder_SBTX_demux_sequence_item   demux_item;
 
   // Synchronization flags so sampling occurs once per clock cycle after all monitors write
   bit control_valid;
   bit fifo_valid;
+  bit fifo_src_valid;
   bit uirb_valid;
   bit pe_valid;
+  bit pe_d2d_valid;
   bit demux_valid;
 
   // Skip initial uninitialized cycle (mirrors Decoder_SBTX_scoreboard)
@@ -476,9 +486,12 @@ class Decoder_SBTX_coverage extends uvm_component;
   virtual function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     control_imp  = new("control_imp", this);
+    top_ctrl_imp = new("top_ctrl_imp", this);
     fifo_imp     = new("fifo_imp", this);
+    fifo_src_imp = new("fifo_src_imp", this);
     uirb_imp     = new("uirb_imp", this);
     pe_imp       = new("pe_imp", this);
+    pe_d2d_imp   = new("pe_d2d_imp", this);
     demux_imp    = new("demux_imp", this);
     control_item = Decoder_SBTX_control_sequence_item::type_id::create("control_item");
     fifo_item    = Decoder_SBTX_fifo_sequence_item::type_id::create("fifo_item");
@@ -512,9 +525,23 @@ class Decoder_SBTX_coverage extends uvm_component;
     if (all_valid()) sample_and_advance();
   endfunction
 
+  virtual function void write_top_ctrl(sbtx_top_ctrl_sequence_item t);
+    control_item.rst_n         = t.RST_n;
+    control_item.state         = t.State;
+    control_item.progress_stop = t.Progress_Stop;
+    control_valid              = 1'b1;
+    if (all_valid()) sample_and_advance();
+  endfunction
+
   virtual function void write_fifo(Decoder_SBTX_fifo_sequence_item t);
     fifo_item  = t;
     fifo_valid = 1'b1;
+    if (all_valid()) sample_and_advance();
+  endfunction
+
+  virtual function void write_fifo_src(FIFO_SBTX_sequence_item t);
+    fifo_src_item  = t;
+    fifo_src_valid = 1'b1;
     if (all_valid()) sample_and_advance();
   endfunction
 
@@ -530,6 +557,12 @@ class Decoder_SBTX_coverage extends uvm_component;
     if (all_valid()) sample_and_advance();
   endfunction
 
+  virtual function void write_pe_d2d(pe_sbtx_D2D_sequence_item t);
+    pe_d2d_item  = t;
+    pe_d2d_valid = 1'b1;
+    if (all_valid()) sample_and_advance();
+  endfunction
+
   virtual function void write_demux(Decoder_SBTX_demux_sequence_item t);
     demux_item  = t;
     demux_valid = 1'b1;
@@ -538,22 +571,34 @@ class Decoder_SBTX_coverage extends uvm_component;
 
   // True once every connected monitor has written its item for the current cycle
   virtual function bit all_valid();
-    return control_valid && fifo_valid && uirb_valid && pe_valid && demux_valid;
+    return control_valid && fifo_valid && fifo_src_valid && uirb_valid && pe_valid && pe_d2d_valid && demux_valid;
   endfunction
 
   // Computes external-port beat qualifiers and samples all covergroups
   virtual function void sample_and_advance();
-    control_valid = 1'b0;
-    fifo_valid    = 1'b0;
-    uirb_valid    = 1'b0;
-    pe_valid      = 1'b0;
-    demux_valid   = 1'b0;
+    control_valid  = 1'b0;
+    fifo_valid     = 1'b0;
+    fifo_src_valid = 1'b0;
+    uirb_valid     = 1'b0;
+    pe_valid       = 1'b0;
+    pe_d2d_valid   = 1'b0;
+    demux_valid    = 1'b0;
 
     // Skip the first uninitialized cycle (matches Decoder_SBTX_scoreboard)
     if (!first_cycle_skipped) begin
       first_cycle_skipped = 1'b1;
       return;
     end
+
+    // Overlay FIFO-driven signals from FIFO_SBTX monitor
+    fifo_item.empty_flag              = fifo_src_item.empty;
+    fifo_item.interface_message       = fifo_src_item.data_out;
+    fifo_item.data_marker_out         = fifo_src_item.data_marker_out;
+    fifo_item.reg_acc_marker_out      = fifo_src_item.reg_acc_marker_out;
+    fifo_item.reg_acc_data_marker_out = fifo_src_item.reg_acc_data_marker_out;
+    fifo_item.comp_marker_out         = fifo_src_item.comp_marker_out;
+    fifo_item.rd_ack                  = fifo_src_item.rd_ack;
+    pe_item.d2d_resend_req            = pe_d2d_item.resend_req;
 
     // 1. Decode external port signals
     rx_hdr   = sb_rar_hdr_s'(fifo_item.interface_message);

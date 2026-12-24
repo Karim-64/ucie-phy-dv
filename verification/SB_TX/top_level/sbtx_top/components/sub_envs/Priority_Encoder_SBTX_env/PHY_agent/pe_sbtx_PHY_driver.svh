@@ -28,7 +28,8 @@ class pe_sbtx_PHY_driver extends uvm_driver #(pe_sbtx_PHY_sequence_item);
     forever begin
       seq_item_port.get_next_item(seq_item);
 
-      cfg.pe_sbtx_vif.drv_cb.rst_n       <= seq_item.rst_n;
+      // rst_n is driven solely by sbtx_top_ctrl_driver at top level
+      // cfg.pe_sbtx_vif.drv_cb.rst_n       <= seq_item.rst_n;
       cfg.pe_sbtx_vif.drv_cb.en          <= seq_item.en;
       cfg.pe_sbtx_vif.drv_cb.data_marker <= seq_item.data_marker;
       cfg.pe_sbtx_vif.drv_cb.data        <= seq_item.data;

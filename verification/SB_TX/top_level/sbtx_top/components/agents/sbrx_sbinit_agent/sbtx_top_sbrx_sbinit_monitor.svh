@@ -28,12 +28,14 @@ class sbtx_top_sbrx_sbinit_monitor extends uvm_monitor;
 
   // Called by the sequences (through seqr_aport) with the item currently being driven
   function void write(sbtx_top_sbrx_sbinit_sequence_item t);
-    seqr_item = sbtx_top_sbrx_sbinit_sequence_item::type_id::create("seqr_item");
-    seqr_item.SB_RST_n = t.SB_RST_n;
-    seqr_item.Pattern_Detected = t.Pattern_Detected;
+    sbtx_top_sbrx_sbinit_sequence_item tmp = sbtx_top_sbrx_sbinit_sequence_item::type_id::create("seqr_item");
+    tmp.SB_RST_n = t.SB_RST_n;
+    tmp.Pattern_Detected = t.Pattern_Detected;
+    seqr_item <= tmp;
   endfunction
 
   task run_phase(uvm_phase phase);
+    event nba_done;
     super.run_phase(phase);
     forever begin
       seq_item = sbtx_top_sbrx_sbinit_sequence_item::type_id::create("seq_item");
@@ -48,7 +50,9 @@ class sbtx_top_sbrx_sbinit_monitor extends uvm_monitor;
         seq_item.Pattern_Detected <= cfg.sbtx_top_vif.mon_cb.Pattern_Detected;
       end
       seq_item.Pattern_Done <= cfg.sbtx_top_vif.mon_cb.Pattern_Done;
-      #1step mon_aport.write(seq_item);
+      ->> nba_done;
+      @(nba_done);
+      mon_aport.write(seq_item);
     end
   endtask
 endclass

@@ -17,6 +17,15 @@ class sbtx_top_base_test extends uvm_test;
 
     // Create and configure the environment config object
     env_cfg = sbtx_top_env_cfg_obj::type_id::create("env_cfg");
+    env_cfg.sbtx_top_has_ctrl_agent        = 1'b1;
+    env_cfg.sbtx_top_has_sbrx_sbinit_agent = 1'b1;
+    env_cfg.sbtx_top_has_sb_serial_agent   = 1'b1;
+    env_cfg.sbtx_top_has_scoreboard        = 1'b1;
+    env_cfg.sbtx_top_has_coverage          = 1'b1;
+    env_cfg.active_passive_agents["ctrl"]        = UVM_ACTIVE;
+    env_cfg.active_passive_agents["sbrx_sbinit"] = UVM_ACTIVE;
+    env_cfg.active_passive_agents["sb_serial"]   = UVM_PASSIVE;
+    env_cfg.enable_ip_envs                 = 1'b1;
 
     // Retrieve the virtual interfaces from config_db (set in tb_top)
     if (!uvm_config_db#(virtual sbtx_top_ctrl_if#(NC, FIFO_DEPTH, DATA_WIDTH))::get(this, "", "SBTX_TOP_CTRL_VIF", env_cfg.ctrl_vif))
@@ -37,6 +46,9 @@ class sbtx_top_base_test extends uvm_test;
 
     if (!uvm_config_db#(virtual Decoder_SBTX_fifo_if#(NC))::get(this, "", "DECODER_SBTX_FIFO_VIF", env_cfg.decoder_fifo_vif))
       `uvm_fatal("SBTX_TOP_TEST", "DECODER_SBTX_FIFO_VIF not found in config_db")
+
+    if (!uvm_config_db#(virtual Decoder_SBTX_pe_if#(NC))::get(this, "", "DECODER_SBTX_PE_VIF", env_cfg.decoder_pe_vif))
+      `uvm_fatal("SBTX_TOP_TEST", "DECODER_SBTX_PE_VIF not found in config_db")
 
     if (!uvm_config_db#(virtual Decoder_SBTX_demux_if#(NC))::get(this, "", "DECODER_SBTX_DEMUX_VIF", env_cfg.decoder_demux_vif))
       `uvm_fatal("SBTX_TOP_TEST", "DECODER_SBTX_DEMUX_VIF not found in config_db")

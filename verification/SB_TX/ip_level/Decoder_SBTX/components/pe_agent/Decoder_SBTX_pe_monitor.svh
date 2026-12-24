@@ -30,8 +30,9 @@ class Decoder_SBTX_pe_monitor extends uvm_monitor;
 
   // Called by the sequences (through seqr_aport) with the item currently being driven
   function void write(Decoder_SBTX_pe_sequence_item t);
-    seqr_item = Decoder_SBTX_pe_sequence_item::type_id::create("seqr_item");
-    seqr_item.d2d_resend_req = t.d2d_resend_req;
+    Decoder_SBTX_pe_sequence_item tmp = Decoder_SBTX_pe_sequence_item::type_id::create("seqr_item");
+    tmp.d2d_resend_req = t.d2d_resend_req;
+    seqr_item <= tmp;
   endfunction
 
   task run_phase(uvm_phase phase);

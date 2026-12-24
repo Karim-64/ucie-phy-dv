@@ -4,6 +4,8 @@
 // 1. Declare unique suffixes for each analysis imp port OUTSIDE the class
 `uvm_analysis_imp_decl(_phy)
 `uvm_analysis_imp_decl(_d2d)
+`uvm_analysis_imp_decl(_dec_pe)
+`uvm_analysis_imp_decl(_dec_demux)
 
 class pe_sbtx_coverage extends uvm_component;
   `uvm_component_utils(pe_sbtx_coverage)
@@ -11,14 +13,20 @@ class pe_sbtx_coverage extends uvm_component;
   // 2. Instantiate the two analysis implementation ports
   uvm_analysis_imp_phy#(pe_sbtx_PHY_sequence_item, pe_sbtx_coverage) phy_imp;
   uvm_analysis_imp_d2d#(pe_sbtx_D2D_sequence_item, pe_sbtx_coverage) d2d_imp;
+  uvm_analysis_imp_dec_pe#(Decoder_SBTX_pe_sequence_item, pe_sbtx_coverage) dec_pe_imp;
+  uvm_analysis_imp_dec_demux#(Decoder_SBTX_demux_sequence_item, pe_sbtx_coverage) dec_demux_imp;
   
   // Local handles to hold the latest transactions for sampling
   pe_sbtx_PHY_sequence_item phy_item;
   pe_sbtx_D2D_sequence_item d2d_item;
+  Decoder_SBTX_pe_sequence_item dec_pe_item;
+  Decoder_SBTX_demux_sequence_item dec_demux_item;
   
-  // Synchronization flags so sampling occurs once per clock cycle after both monitors write
+  // Synchronization flags so sampling occurs once per clock cycle after all monitors write
   bit phy_valid;
   bit d2d_valid;
+  bit dec_pe_valid;
+  bit dec_demux_valid;
   
   // Shadow state types matching Priority_Encoder_SBTX.sv
   typedef enum logic[1:0] {
@@ -227,6 +235,8 @@ class pe_sbtx_coverage extends uvm_component;
     super.build_phase(phase);
     phy_imp = new("phy_imp", this);
     d2d_imp = new("d2d_imp", this);
+    dec_pe_imp = new("dec_pe_imp", this);
+    dec_demux_imp = new("dec_demux_imp", this);
     phy_item = pe_sbtx_PHY_sequence_item::type_id::create("phy_item");
     d2d_item = pe_sbtx_D2D_sequence_item::type_id::create("d2d_item");
     
@@ -243,7 +253,7 @@ class pe_sbtx_coverage extends uvm_component;
   virtual function void write_phy(pe_sbtx_PHY_sequence_item t);
     phy_item = t;
     phy_valid = 1'b1;
-    if (d2d_valid) sample_and_advance();
+    if (dec_pe_valid && dec_demux_valid) sample_and_advance();
   endfunction
   
   virtual function void write_d2d(pe_sbtx_D2D_sequence_item t);
@@ -251,11 +261,30 @@ class pe_sbtx_coverage extends uvm_component;
     d2d_valid = 1'b1;
     if (phy_valid) sample_and_advance();
   endfunction
+
+  virtual function void write_dec_pe(Decoder_SBTX_pe_sequence_item t);
+    dec_pe_item = t;
+    dec_pe_valid = 1'b1;
+    if (phy_valid && dec_demux_valid) sample_and_advance();
+  endfunction
+
+  virtual function void write_dec_demux(Decoder_SBTX_demux_sequence_item t);
+    dec_demux_item = t;
+    dec_demux_valid = 1'b1;
+    if (phy_valid && dec_pe_valid) sample_and_advance();
+  endfunction
   
   // Samples all covergroups for the current clock edge, then advances the shadow FSM
   virtual function void sample_and_advance();
     phy_valid = 1'b0;
-    d2d_valid = 1'b0;
+    dec_pe_valid = 1'b0;
+    dec_demux_valid = 1'b0;
+
+    d2d_item.en          = dec_pe_item.d2d_en;
+    d2d_item.data_marker = dec_pe_item.data_marker;
+    d2d_item.comp_marker = dec_pe_item.comp_marker;
+    d2d_item.resend_req  = dec_pe_item.d2d_resend_req;
+    d2d_item.data        = (dec_demux_item.sel == 2'b01) ? dec_demux_item.output_message : '0;
     
     curr_req = req_state_e'({phy_item.en, d2d_item.en});
     

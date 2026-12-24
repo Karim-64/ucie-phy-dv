@@ -17,6 +17,7 @@ class sbtx_top_env_cfg_obj extends uvm_object;
   // Virtual interfaces — output-only passive bound sub-env agents (+ passive Decoder FIFO & PE D2D)
   virtual FIFO_SBTX_if#(FIFO_WIDTH, FIFO_DEPTH) fifo_vif;
   virtual Decoder_SBTX_fifo_if#(NC)             decoder_fifo_vif;
+  virtual Decoder_SBTX_pe_if#(NC)               decoder_pe_vif;
   virtual Decoder_SBTX_demux_if#(NC)            decoder_demux_vif;
   virtual pe_sbtx_in_if#(DATA_WIDTH)            pe_d2d_vif;
   virtual pe_sbtx_out_if#(DATA_WIDTH)           pe_fifo_vif;

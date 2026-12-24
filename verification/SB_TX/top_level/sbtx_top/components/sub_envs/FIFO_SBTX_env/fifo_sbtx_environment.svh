@@ -12,7 +12,9 @@ class FIFO_SBTX_environment extends uvm_env;
   FIFO_SBTX_agt_cfg_obj agt_cfg;
 
   uvm_analysis_port#(FIFO_SBTX_sequence_item) FIFO_SBTX_env_aport;
-  uvm_analysis_port#(FIFO_SBTX_sequence_item) FIFO_WR_Control_SBTX_aport;
+  uvm_analysis_port#(FIFO_SBTX_sequence_item) FIFO_Decoder_SBTX_aport;
+  uvm_analysis_export#(wr_control_sbtx_sequence_item) FIFO_WR_Control_SBTX_aexport;
+  uvm_analysis_export#(Decoder_SBTX_fifo_sequence_item) FIFO_Decoder_SBTX_aexport;
 
   function new(string name = "FIFO_SBTX_environment", uvm_component parent = null);
     super.new(name, parent);
@@ -22,7 +24,9 @@ class FIFO_SBTX_environment extends uvm_env;
     super.build_phase(phase);
 
     FIFO_SBTX_env_aport = new("FIFO_SBTX_env_aport", this);
-    FIFO_WR_Control_SBTX_aport = new("FIFO_WR_Control_SBTX_aport", this);
+    FIFO_Decoder_SBTX_aport = new("FIFO_Decoder_SBTX_aport", this);
+    FIFO_WR_Control_SBTX_aexport = new("FIFO_WR_Control_SBTX_aexport", this);
+    FIFO_Decoder_SBTX_aexport = new("FIFO_Decoder_SBTX_aexport", this);
     if (!uvm_config_db#(FIFO_SBTX_env_cfg_obj)::get(this, "", "cfg", cfg))
       `uvm_fatal("FIFO_SBTX_ENV", "FIFO_SBTX_env_cfg_obj not found in config_db for FIFO_SBTX_environment")
 
@@ -55,6 +59,17 @@ class FIFO_SBTX_environment extends uvm_env;
         agt.agt_aport.connect(sub.analysis_export);
 
       agt.agt_aport.connect(FIFO_SBTX_env_aport);
+      agt.agt_aport.connect(FIFO_Decoder_SBTX_aport);
+    end
+
+    if (cfg.FIFO_SBTX_has_scoreboard) begin
+      FIFO_WR_Control_SBTX_aexport.connect(sb.sb_wr_control_aexport);
+      FIFO_Decoder_SBTX_aexport.connect(sb.sb_decoder_aexport);
+    end
+
+    if (cfg.FIFO_SBTX_has_subscriber) begin
+      FIFO_WR_Control_SBTX_aexport.connect(sub.sub_wr_control_aexport);
+      FIFO_Decoder_SBTX_aexport.connect(sub.sub_decoder_aexport);
     end
   endfunction
 endclass

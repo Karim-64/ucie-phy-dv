@@ -17,13 +17,16 @@ class sbtx_top_ctrl_base_seq extends uvm_sequence#(sbtx_top_ctrl_sequence_item);
     logic _Send_Pattern = Send_Pattern;
     logic _Progress_Stop = Progress_Stop;
 
-    `uvm_do_with(m_item, {
+    m_item = sbtx_top_ctrl_sequence_item::type_id::create("m_item");
+    start_item(m_item);
+    if (!m_item.randomize() with {
       m_item.RST_n == _RST_n;
       m_item.State == _State;
       m_item.Send_Pattern == _Send_Pattern;
       m_item.Progress_Stop == _Progress_Stop;
-    })
+    }) `uvm_fatal("CTRL_BASE_SEQ", "Randomization failed for ctrl m_item")
     p_sequencer.seqr_aport.write(m_item);
+    finish_item(m_item);
   endtask
 
   // Helper task to drive N idle cycles on the ctrl interface

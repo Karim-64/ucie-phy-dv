@@ -16,12 +16,20 @@ class pe_sbtx_environment extends uvm_env;
   pe_sbtx_PHY_agt_cfg_obj   PHY_agt_cfg;
   pe_sbtx_FIFO_agt_cfg_obj  FIFO_agt_cfg;
 
+  uvm_analysis_export#(Decoder_SBTX_pe_sequence_item)    PE_Decoder_pe_aexport;
+  uvm_analysis_export#(Decoder_SBTX_demux_sequence_item) PE_Decoder_demux_aexport;
+  uvm_analysis_port#(pe_sbtx_D2D_sequence_item)          PE_Decoder_d2d_aport;
+
   function new(string name = "pe_sbtx_environment", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
+
+    PE_Decoder_pe_aexport    = new("PE_Decoder_pe_aexport", this);
+    PE_Decoder_demux_aexport = new("PE_Decoder_demux_aexport", this);
+    PE_Decoder_d2d_aport     = new("PE_Decoder_d2d_aport", this);
 
     if (!uvm_config_db#(pe_sbtx_env_cfg_obj)::get(this, "", "cfg", cfg))
       `uvm_fatal("PE_SBTX_ENV", "pe_sbtx_env_cfg_obj not found in config_db for pe_sbtx_environment")
@@ -83,8 +91,8 @@ class pe_sbtx_environment extends uvm_env;
 
     // Connect agents to scoreboard
     if (cfg.pe_sbtx_has_scoreboard) begin
-      if (cfg.pe_sbtx_has_D2D_agent)
-        D2D_agt.agt_aport.connect(sb.sb_d2d_aexport);
+      PE_Decoder_pe_aexport.connect(sb.sb_dec_pe_aexport);
+      PE_Decoder_demux_aexport.connect(sb.sb_dec_demux_aexport);
       if (cfg.pe_sbtx_has_PHY_agent)
         PHY_agt.agt_aport.connect(sb.sb_phy_aexport);
       if (cfg.pe_sbtx_has_FIFO_agent)
@@ -93,11 +101,14 @@ class pe_sbtx_environment extends uvm_env;
 
     // Connect agents to coverage collector
     if (cfg.pe_sbtx_has_subscriber) begin
-      if (cfg.pe_sbtx_has_D2D_agent)
-        D2D_agt.agt_aport.connect(cov.d2d_imp);
+      PE_Decoder_pe_aexport.connect(cov.dec_pe_imp);
+      PE_Decoder_demux_aexport.connect(cov.dec_demux_imp);
       if (cfg.pe_sbtx_has_PHY_agent)
         PHY_agt.agt_aport.connect(cov.phy_imp);
     end
+
+    if (cfg.pe_sbtx_has_D2D_agent)
+      D2D_agt.agt_aport.connect(PE_Decoder_d2d_aport);
   endfunction
 endclass
 

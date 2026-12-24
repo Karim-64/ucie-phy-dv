@@ -4,10 +4,12 @@
 class FIFO_SBTX_scoreboard extends uvm_scoreboard;
   `uvm_component_utils(FIFO_SBTX_scoreboard)
   uvm_analysis_export#(FIFO_SBTX_sequence_item) sb_aexp;
-  uvm_analysis_export#(FIFO_SBTX_sequence_item) sb_wr_control_aexport;
+  uvm_analysis_export#(wr_control_sbtx_sequence_item) sb_wr_control_aexport;
+  uvm_analysis_export#(Decoder_SBTX_fifo_sequence_item) sb_decoder_aexport;
 
   uvm_tlm_analysis_fifo#(FIFO_SBTX_sequence_item) sb_fifo;
-  uvm_tlm_analysis_fifo#(FIFO_SBTX_sequence_item) sb_wr_control_fifo;
+  uvm_tlm_analysis_fifo#(wr_control_sbtx_sequence_item) sb_wr_control_fifo;
+  uvm_tlm_analysis_fifo#(Decoder_SBTX_fifo_sequence_item) sb_decoder_fifo;
 
   FIFO_SBTX_sequence_item prev_item, item;
   int pass_count = 0;
@@ -39,8 +41,10 @@ class FIFO_SBTX_scoreboard extends uvm_scoreboard;
     super.build_phase(phase);
     sb_aexp = new("sb_aexp", this);
     sb_wr_control_aexport = new("sb_wr_control_aexport", this);
+    sb_decoder_aexport = new("sb_decoder_aexport", this);
     sb_fifo = new("sb_fifo", this);
     sb_wr_control_fifo = new("sb_wr_control_fifo", this);
+    sb_decoder_fifo = new("sb_decoder_fifo", this);
     prev_item = null;
   endfunction
 
@@ -48,14 +52,36 @@ class FIFO_SBTX_scoreboard extends uvm_scoreboard;
     super.connect_phase(phase);
     sb_aexp.connect(sb_fifo.analysis_export);
     sb_wr_control_aexport.connect(sb_wr_control_fifo.analysis_export);
+    sb_decoder_aexport.connect(sb_decoder_fifo.analysis_export);
   endfunction
+
+  task get_combined_item(output FIFO_SBTX_sequence_item combined_item);
+    FIFO_SBTX_sequence_item         fifo_item;
+    wr_control_sbtx_sequence_item   wr_ctrl_item;
+    Decoder_SBTX_fifo_sequence_item dec_item;
+
+    sb_fifo.get(fifo_item);
+    sb_wr_control_fifo.get(wr_ctrl_item);
+    sb_decoder_fifo.get(dec_item);
+
+    combined_item = new fifo_item;
+    combined_item.rst_n               = wr_ctrl_item.RST_n;
+    combined_item.wr_en               = wr_ctrl_item.FIFO_WR;
+    combined_item.data_in             = wr_ctrl_item.Interface_Message;
+    combined_item.data_marker         = wr_ctrl_item.Data_Marker;
+    combined_item.reg_acc_marker      = wr_ctrl_item.Reg_Acc_Marker;
+    combined_item.reg_acc_data_marker = wr_ctrl_item.Reg_Acc_Data_Marker;
+    combined_item.comp_marker         = wr_ctrl_item.Comp_Marker;
+    combined_item.req_resp_marker     = wr_ctrl_item.Req_Resp_Marker;
+    combined_item.rd_en               = dec_item.rd_en;
+  endtask
 
   task run_phase(uvm_phase phase);
     super.run_phase(phase);
-    sb_fifo.get(prev_item);
-    sb_fifo.get(prev_item);
+    get_combined_item(prev_item);
+    get_combined_item(prev_item);
     forever begin
-      sb_fifo.get(item);
+      get_combined_item(item);
       if(!item.rst_n) begin
         data_ref = '0;
         data_marker_ref = '0;

@@ -30,9 +30,10 @@ class Decoder_SBTX_uirb_monitor extends uvm_monitor;
 
   // Called by the sequences (through seqr_aport) with the item currently being driven
   function void write(Decoder_SBTX_uirb_sequence_item t);
-    seqr_item = Decoder_SBTX_uirb_sequence_item::type_id::create("seqr_item");
-    seqr_item.uirb_done = t.uirb_done;
-    seqr_item.uirb_resp = t.uirb_resp;
+    Decoder_SBTX_uirb_sequence_item tmp = Decoder_SBTX_uirb_sequence_item::type_id::create("seqr_item");
+    tmp.uirb_done = t.uirb_done;
+    tmp.uirb_resp = t.uirb_resp;
+    seqr_item <= tmp;
   endfunction
 
   task run_phase(uvm_phase phase);

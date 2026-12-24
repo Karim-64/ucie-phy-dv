@@ -37,6 +37,7 @@ class fsm_sbtx_monitor extends uvm_monitor;
   endfunction
 
   task run_phase(uvm_phase phase);
+    event nba_done;
     super.run_phase(phase);
     forever begin
       seq_item = fsm_sbtx_sequence_item::type_id::create("seq_item");
@@ -48,6 +49,13 @@ class fsm_sbtx_monitor extends uvm_monitor;
         seq_item.Send_Pattern   <= seqr_item.Send_Pattern;
         seq_item.fifo_wr        <= seqr_item.fifo_wr;
         seq_item.data_marker_in <= seqr_item.data_marker_in;
+      end
+      else begin
+        // Passive mode: sample DUT inputs directly from mon_cb
+        seq_item.RST_n          <= cfg.fsm_sbtx_vif.mon_cb.RST_n;
+        seq_item.OPCODE         <= cfg.fsm_sbtx_vif.mon_cb.OPCODE;
+        seq_item.Patt_Recev     <= cfg.fsm_sbtx_vif.mon_cb.Patt_Recev;
+        seq_item.Send_Pattern   <= cfg.fsm_sbtx_vif.mon_cb.Send_Pattern;
       end
       // BFM-driven DUT inputs
       seq_item.Empty_Flag      <= cfg.fsm_sbtx_vif.mon_cb.Empty_Flag;
@@ -65,7 +73,9 @@ class fsm_sbtx_monitor extends uvm_monitor;
       seq_item.Patt_Cycle_Done <= cfg.fsm_sbtx_vif.mon_cb.Patt_Cycle_Done;
       seq_item.Out_Reset_Mess  <= cfg.fsm_sbtx_vif.mon_cb.Out_Reset_Mess;
       seq_item.Ser_Done        <= cfg.fsm_sbtx_vif.mon_cb.Ser_Done;
-      #1step mon_aport.write(seq_item);
+      ->> nba_done;
+      @(nba_done);
+      mon_aport.write(seq_item);
     end
   endtask
 endclass

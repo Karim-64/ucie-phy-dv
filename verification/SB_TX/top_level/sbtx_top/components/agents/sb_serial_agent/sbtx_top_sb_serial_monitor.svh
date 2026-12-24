@@ -24,13 +24,16 @@ class sbtx_top_sb_serial_monitor extends uvm_monitor;
   endfunction
 
   task run_phase(uvm_phase phase);
+    event nba_done;
     super.run_phase(phase);
     forever begin
       seq_item = sbtx_top_sb_serial_sequence_item::type_id::create("seq_item");
       @(cfg.sbtx_top_vif.mon_cb);
       seq_item.SBTX_CLK <= cfg.sbtx_top_vif.mon_cb.SBTX_CLK;
       seq_item.SBTX_DATA <= cfg.sbtx_top_vif.mon_cb.SBTX_DATA;
-      #1step mon_aport.write(seq_item);
+      ->> nba_done;
+      @(nba_done);
+      mon_aport.write(seq_item);
     end
   endtask
 endclass

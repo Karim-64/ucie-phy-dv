@@ -30,10 +30,11 @@ class Decoder_SBTX_control_monitor extends uvm_monitor;
 
   // Called by the sequences (through seqr_aport) with the item currently being driven
   function void write(Decoder_SBTX_control_sequence_item t);
-    seqr_item = Decoder_SBTX_control_sequence_item::type_id::create("seqr_item");
-    seqr_item.rst_n = t.rst_n;
-    seqr_item.state = t.state;
-    seqr_item.progress_stop = t.progress_stop;
+    Decoder_SBTX_control_sequence_item tmp = Decoder_SBTX_control_sequence_item::type_id::create("seqr_item");
+    tmp.rst_n = t.rst_n;
+    tmp.state = t.state;
+    tmp.progress_stop = t.progress_stop;
+    seqr_item <= tmp;
   endfunction
 
   task run_phase(uvm_phase phase);

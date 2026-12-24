@@ -7,6 +7,11 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
   // Transaction currently being sampled
   fsm_sbtx_sequence_item cov_tr;
 
+  // TLM port for SB_RST_n & Pattern_Detected from sbrx_sbinit sequencer
+  uvm_analysis_export   #(sbtx_top_sbrx_sbinit_sequence_item) sub_sbrx_aexp;
+  uvm_tlm_analysis_fifo #(sbtx_top_sbrx_sbinit_sequence_item) sub_sbrx_fifo;
+  sbtx_top_sbrx_sbinit_sequence_item latest_sbrx_item;
+
   // -------------------------------------------------------------------------
   // Lightweight Black-Box Protocol Tracker Enums & State
   // -------------------------------------------------------------------------
@@ -369,6 +374,18 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
     cg_outputs_protocol         = new();
   endfunction : new
 
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    sub_sbrx_aexp    = new("sub_sbrx_aexp", this);
+    sub_sbrx_fifo    = new("sub_sbrx_fifo", this);
+    latest_sbrx_item = null;
+  endfunction : build_phase
+
+  function void connect_phase(uvm_phase phase);
+    super.connect_phase(phase);
+    sub_sbrx_aexp.connect(sub_sbrx_fifo.analysis_export);
+  endfunction : connect_phase
+
   // -------------------------------------------------------------------------
   // Reset helper for internal coverage tracker
   // -------------------------------------------------------------------------
@@ -398,9 +415,16 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
   // Analysis write() callback — sample all 5 VPlan covergroups
   // -------------------------------------------------------------------------
   function void write(fsm_sbtx_sequence_item t);
+    sbtx_top_sbrx_sbinit_sequence_item sbrx_tmp;
     if (t == null) begin
       `uvm_error("FSM_SBTX_COV", "Received a null transaction")
       return;
+    end
+
+    while (sub_sbrx_fifo.try_get(sbrx_tmp)) latest_sbrx_item = sbrx_tmp;
+    if (latest_sbrx_item != null) begin
+      t.RST_n      = latest_sbrx_item.SB_RST_n;
+      t.Patt_Recev = latest_sbrx_item.Pattern_Detected;
     end
 
     cov_tr = t;

@@ -5,7 +5,9 @@ class fsm_sbtx_scoreboard extends uvm_scoreboard;
   `uvm_component_utils(fsm_sbtx_scoreboard)
 
   uvm_analysis_export   #(fsm_sbtx_sequence_item) sb_aexp;
+  uvm_analysis_export   #(sbtx_top_sbrx_sbinit_sequence_item) sb_sbrx_aexp;
   uvm_tlm_analysis_fifo #(fsm_sbtx_sequence_item) sb_fifo;
+  uvm_tlm_analysis_fifo #(sbtx_top_sbrx_sbinit_sequence_item) sb_sbrx_fifo;
 
   // counters
   int pass_count;
@@ -41,7 +43,9 @@ class fsm_sbtx_scoreboard extends uvm_scoreboard;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     sb_aexp = new("sb_aexp", this);
+    sb_sbrx_aexp = new("sb_sbrx_aexp", this);
     sb_fifo = new("sb_fifo", this);
+    sb_sbrx_fifo = new("sb_sbrx_fifo", this);
     pass_count         = 0;
     fail_count         = 0;
     total_transactions = 0;
@@ -50,19 +54,28 @@ class fsm_sbtx_scoreboard extends uvm_scoreboard;
   function void connect_phase(uvm_phase phase);
     super.connect_phase(phase);
     sb_aexp.connect(sb_fifo.analysis_export);
+    sb_sbrx_aexp.connect(sb_sbrx_fifo.analysis_export);
   endfunction
 
   task run_phase(uvm_phase phase);
+    sbtx_top_sbrx_sbinit_sequence_item sbrx_item, sbrx_tmp;
     super.run_phase(phase);
 
     reset_model();
     exp_out = create_idle_item();
+    sbrx_item = null;
 
     // Discard first item (sampled before first driver NBA takes effect)
     sb_fifo.get(item);
+    while (sb_sbrx_fifo.try_get(sbrx_tmp)) sbrx_item = sbrx_tmp;
 
     forever begin
       sb_fifo.get(item);
+      while (sb_sbrx_fifo.try_get(sbrx_tmp)) sbrx_item = sbrx_tmp;
+      if (sbrx_item != null) begin
+        item.RST_n      = sbrx_item.SB_RST_n;
+        item.Patt_Recev = sbrx_item.Pattern_Detected;
+      end
 
       // TX_FSM_SBTX is a 0-cycle Mealy FSM:
       // Phase 1 predicts current-cycle outputs from (current state + current inputs),

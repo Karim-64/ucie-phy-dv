@@ -20,12 +20,26 @@ class Decoder_SBTX_environment extends uvm_env;
   Decoder_SBTX_pe_agt_cfg_obj pe_agt_cfg;
   Decoder_SBTX_demux_agt_cfg_obj demux_agt_cfg;
 
+  uvm_analysis_port#(Decoder_SBTX_fifo_sequence_item) decoder_fifo_aport;
+  uvm_analysis_port#(Decoder_SBTX_pe_sequence_item) decoder_pe_aport;
+  uvm_analysis_port#(Decoder_SBTX_demux_sequence_item) decoder_demux_aport;
+  uvm_analysis_export#(FIFO_SBTX_sequence_item) Decoder_FIFO_SBTX_aexport;
+  uvm_analysis_export#(pe_sbtx_D2D_sequence_item) Decoder_PE_d2d_aexport;
+  uvm_analysis_export#(sbtx_top_ctrl_sequence_item) Decoder_CTRL_aexport;
+
   function new(string name = "Decoder_SBTX_environment", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
+
+    decoder_fifo_aport = new("decoder_fifo_aport", this);
+    decoder_pe_aport = new("decoder_pe_aport", this);
+    decoder_demux_aport = new("decoder_demux_aport", this);
+    Decoder_FIFO_SBTX_aexport = new("Decoder_FIFO_SBTX_aexport", this);
+    Decoder_PE_d2d_aexport = new("Decoder_PE_d2d_aexport", this);
+    Decoder_CTRL_aexport = new("Decoder_CTRL_aexport", this);
 
     if (!uvm_config_db#(Decoder_SBTX_env_cfg_obj)::get(this, "", "cfg", cfg))
       `uvm_fatal("DECODER_SBTX_ENV", "Decoder_SBTX_env_cfg_obj not found in config_db for Decoder_SBTX_environment")
@@ -126,6 +140,27 @@ class Decoder_SBTX_environment extends uvm_env;
 
     if (cfg.Decoder_SBTX_has_uirb_agent && cfg.Decoder_SBTX_has_demux_agent && cfg.active_passive_agents["uirb"] == UVM_ACTIVE)
       demux_agt.agt_aport.connect(uirb_agt.demux_agt_aexp);
+
+    if (cfg.Decoder_SBTX_has_fifo_agent)
+      fifo_agt.agt_aport.connect(decoder_fifo_aport);
+
+    if (cfg.Decoder_SBTX_has_pe_agent)
+      pe_agt.agt_aport.connect(decoder_pe_aport);
+
+    if (cfg.Decoder_SBTX_has_demux_agent)
+      demux_agt.agt_aport.connect(decoder_demux_aport);
+
+    if (cfg.Decoder_SBTX_has_scoreboard) begin
+      Decoder_FIFO_SBTX_aexport.connect(sb.sb_fifo_src_aexport);
+      Decoder_PE_d2d_aexport.connect(sb.sb_pe_d2d_aexport);
+      Decoder_CTRL_aexport.connect(sb.sb_top_ctrl_aexport);
+    end
+
+    if (cfg.Decoder_SBTX_has_coverage) begin
+      Decoder_FIFO_SBTX_aexport.connect(cov.fifo_src_imp);
+      Decoder_PE_d2d_aexport.connect(cov.pe_d2d_imp);
+      Decoder_CTRL_aexport.connect(cov.top_ctrl_imp);
+    end
 
     // Connect agents to coverage collector
     if (cfg.Decoder_SBTX_has_coverage) begin

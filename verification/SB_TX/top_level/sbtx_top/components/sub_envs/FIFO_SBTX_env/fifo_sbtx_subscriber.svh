@@ -7,6 +7,14 @@ class FIFO_SBTX_subscriber extends uvm_subscriber #(FIFO_SBTX_sequence_item);
   // Handle to the transaction currently being sampled.
   FIFO_SBTX_sequence_item cov_tr;
 
+  // TLM ports for combined FIFO + WR_Control + Decoder sampling
+  uvm_analysis_export#(wr_control_sbtx_sequence_item) sub_wr_control_aexport;
+  uvm_analysis_export#(Decoder_SBTX_fifo_sequence_item) sub_decoder_aexport;
+
+  uvm_tlm_analysis_fifo#(FIFO_SBTX_sequence_item) sub_fifo;
+  uvm_tlm_analysis_fifo#(wr_control_sbtx_sequence_item) sub_wr_control_fifo;
+  uvm_tlm_analysis_fifo#(Decoder_SBTX_fifo_sequence_item) sub_decoder_fifo;
+
   // ---------------------------------------------------------------------
   // Covergroup 1: Reset Coverage (FIFO_TC01, FIFO_TC05)
   // ---------------------------------------------------------------------
@@ -152,18 +160,57 @@ class FIFO_SBTX_subscriber extends uvm_subscriber #(FIFO_SBTX_sequence_item);
     cg_fifo_pkt_format = new();
   endfunction : new
 
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    sub_wr_control_aexport = new("sub_wr_control_aexport", this);
+    sub_decoder_aexport    = new("sub_decoder_aexport", this);
+    sub_fifo               = new("sub_fifo", this);
+    sub_wr_control_fifo    = new("sub_wr_control_fifo", this);
+    sub_decoder_fifo       = new("sub_decoder_fifo", this);
+  endfunction : build_phase
+
+  function void connect_phase(uvm_phase phase);
+    super.connect_phase(phase);
+    sub_wr_control_aexport.connect(sub_wr_control_fifo.analysis_export);
+    sub_decoder_aexport.connect(sub_decoder_fifo.analysis_export);
+  endfunction : connect_phase
+
   function void write(FIFO_SBTX_sequence_item t);
     if (t == null) begin
       `uvm_error("FIFO_SBTX_COV", "Received a null transaction")
       return;
     end
-
-    cov_tr = t;
-    cg_fifo_reset.sample();
-    cg_fifo_data_path.sample();
-    cg_fifo_control.sample();
-    cg_fifo_pkt_format.sample();
+    sub_fifo.analysis_export.write(t);
   endfunction : write
+
+  task run_phase(uvm_phase phase);
+    FIFO_SBTX_sequence_item         fifo_item;
+    wr_control_sbtx_sequence_item   wr_ctrl_item;
+    Decoder_SBTX_fifo_sequence_item dec_item;
+
+    super.run_phase(phase);
+    forever begin
+      sub_fifo.get(fifo_item);
+      sub_wr_control_fifo.get(wr_ctrl_item);
+      sub_decoder_fifo.get(dec_item);
+
+      cov_tr                     = new fifo_item;
+      cov_tr.rst_n               = wr_ctrl_item.RST_n;
+      cov_tr.wr_en               = wr_ctrl_item.FIFO_WR;
+      cov_tr.data_in             = wr_ctrl_item.Interface_Message;
+      cov_tr.data_marker         = wr_ctrl_item.Data_Marker;
+      cov_tr.reg_acc_marker      = wr_ctrl_item.Reg_Acc_Marker;
+      cov_tr.reg_acc_data_marker = wr_ctrl_item.Reg_Acc_Data_Marker;
+      cov_tr.comp_marker         = wr_ctrl_item.Comp_Marker;
+      cov_tr.req_resp_marker     = wr_ctrl_item.Req_Resp_Marker;
+      cov_tr.rd_en               = dec_item.rd_en;
+
+      cg_fifo_reset.sample();
+      cg_fifo_data_path.sample();
+      cg_fifo_control.sample();
+      cg_fifo_pkt_format.sample();
+    end
+  endtask : run_phase
 
 endclass : FIFO_SBTX_subscriber
 

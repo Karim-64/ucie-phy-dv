@@ -32,11 +32,12 @@ module tb_top();
   // wr_control_sbtx_if and the D2D pe_sbtx_in_if are bound inside the DUT (see binds below)
   wire                lp_cfg_vld_w;
   wire [NC-1:0]       lp_cfg_w;
+  wire                phy_resend_req_w;
   Decoder_SBTX_uirb_if #(.NC(NC))                 decoder_uirb_if   (.clk(LCLK));
-  pe_sbtx_in_if        #(.DATA_WIDTH(DATA_WIDTH)) pe_sbtx_in_phy_if (.clk(LCLK), .rst_n(), .en(), .data_marker(), .comp_marker(), .data(), .resend_req());
+  pe_sbtx_in_if        #(.DATA_WIDTH(DATA_WIDTH)) pe_sbtx_in_phy_if (.clk(LCLK), .rst_n(ctrl_if.RST_n), .en(), .data_marker(), .comp_marker(), .data(), .resend_req(phy_resend_req_w));
 
   // Mirror PE backpressure onto ctrl_if so top_status_out_mon observes it
-  assign ctrl_if.PHY_Resend_Req = pe_sbtx_in_phy_if.resend_req;
+  assign ctrl_if.PHY_Resend_Req = phy_resend_req_w;
 
   // DUT instantiation
   SB_TX_Top #(
@@ -47,7 +48,7 @@ module tb_top();
     .LCLK(LCLK),
     .SBCLK(SBCLK),
     .RST_n(ctrl_if.RST_n),
-    .SB_RST_n(ctrl_if.SB_RST_n),
+    .SB_RST_n(sbrx_if.SB_RST_n),
 
     .lp_cfg_vld(lp_cfg_vld_w),
     .lp_cfg(lp_cfg_w),
@@ -59,7 +60,7 @@ module tb_top();
     .Encoder_Mess_Valid(pe_sbtx_in_phy_if.en),
     .Encoder_Message(pe_sbtx_in_phy_if.data),
     .PHY_Data_Marker(pe_sbtx_in_phy_if.data_marker),
-    .PHY_Resend_Req(pe_sbtx_in_phy_if.resend_req),
+    .PHY_Resend_Req(phy_resend_req_w),
 
     .UIRB_Done(decoder_uirb_if.uirb_done),
     .UIRB_Resp(decoder_uirb_if.uirb_resp),
@@ -71,6 +72,9 @@ module tb_top();
 
     .pl_cfg_crd(ctrl_if.pl_cfg_crd),
     .UIE(ctrl_if.UIE),
+
+    .SBTX_CLK(sb_serial_if.SBTX_CLK),
+    .SBTX_DATA(sb_serial_if.SBTX_DATA),
 
     .Comp_Vld(ctrl_if.Comp_Vld),
     .Completion_Message(ctrl_if.Completion_Message),
@@ -86,7 +90,7 @@ module tb_top();
   // WR_Control_U0 outputs + lp_cfg drive path (explicit names; RST_n left to ctrl agent)
   bind WR_Control_SBTX wr_control_sbtx_if #(.NC(NC)) u_wr_control_if (
     .CLK                (CLK),
-    .RST_n              (),
+    .RST_n              (RST_n),
     .lp_cfg_vld         (lp_cfg_vld),
     .lp_cfg             (lp_cfg),
     .Interface_Message  (Interface_Message),
@@ -154,6 +158,14 @@ module tb_top();
     .rd_ack                 (rd_ack)
   );
 
+  bind Decoder_SBTX Decoder_SBTX_pe_if #(.NC(NC)) u_dec_pe_if (
+    .clk           (CLK),
+    .data_marker   (Data_Marker),
+    .comp_marker   (Comp_Marker),
+    .d2d_en        (D2D_En),
+    .d2d_resend_req(D2D_Resend_Req)
+  );
+
   bind SB_TX_Top Decoder_SBTX_demux_if #(.NC(NC)) u_dec_demux_if (
     .clk           (LCLK),
     .sel           (Sel),
@@ -217,6 +229,8 @@ module tb_top();
         null, "uvm_test_top", "FIFO_SBTX_VIF", dut.FIFO_U0.u_fifo_if);
     uvm_config_db#(virtual Decoder_SBTX_fifo_if#(NC))::set(
         null, "uvm_test_top", "DECODER_SBTX_FIFO_VIF", dut.Decoder_U0.u_dec_fifo_if);
+    uvm_config_db#(virtual Decoder_SBTX_pe_if#(NC))::set(
+        null, "uvm_test_top", "DECODER_SBTX_PE_VIF", dut.Decoder_U0.u_dec_pe_if);
     uvm_config_db#(virtual Decoder_SBTX_demux_if#(NC))::set(
         null, "uvm_test_top", "DECODER_SBTX_DEMUX_VIF", dut.u_dec_demux_if);
     uvm_config_db#(virtual pe_sbtx_out_if#(DATA_WIDTH))::set(

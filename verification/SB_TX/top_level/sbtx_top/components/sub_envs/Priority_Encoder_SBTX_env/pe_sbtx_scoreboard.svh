@@ -5,10 +5,14 @@ class pe_sbtx_scoreboard extends uvm_scoreboard;
   `uvm_component_utils(pe_sbtx_scoreboard)
   
   uvm_analysis_export#(pe_sbtx_D2D_sequence_item) sb_d2d_aexport;
+  uvm_analysis_export#(Decoder_SBTX_pe_sequence_item) sb_dec_pe_aexport;
+  uvm_analysis_export#(Decoder_SBTX_demux_sequence_item) sb_dec_demux_aexport;
   uvm_analysis_export#(pe_sbtx_PHY_sequence_item) sb_phy_aexport;
   uvm_analysis_export#(pe_sbtx_FIFO_sequence_item) sb_fifo_aexport;
   
   uvm_tlm_analysis_fifo#(pe_sbtx_D2D_sequence_item) sb_d2d_fifo;
+  uvm_tlm_analysis_fifo#(Decoder_SBTX_pe_sequence_item) sb_dec_pe_fifo;
+  uvm_tlm_analysis_fifo#(Decoder_SBTX_demux_sequence_item) sb_dec_demux_fifo;
   uvm_tlm_analysis_fifo#(pe_sbtx_PHY_sequence_item) sb_phy_fifo;
   uvm_tlm_analysis_fifo#(pe_sbtx_FIFO_sequence_item) sb_fifo_fifo;
   
@@ -37,10 +41,14 @@ class pe_sbtx_scoreboard extends uvm_scoreboard;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     sb_d2d_aexport = new("sb_d2d_aexport", this);
+    sb_dec_pe_aexport = new("sb_dec_pe_aexport", this);
+    sb_dec_demux_aexport = new("sb_dec_demux_aexport", this);
     sb_phy_aexport = new("sb_phy_aexport", this);
     sb_fifo_aexport = new("sb_fifo_aexport", this);
     
     sb_d2d_fifo = new("sb_d2d_fifo", this);
+    sb_dec_pe_fifo = new("sb_dec_pe_fifo", this);
+    sb_dec_demux_fifo = new("sb_dec_demux_fifo", this);
     sb_phy_fifo = new("sb_phy_fifo", this);
     sb_fifo_fifo = new("sb_fifo_fifo", this);
     
@@ -61,26 +69,39 @@ class pe_sbtx_scoreboard extends uvm_scoreboard;
     super.connect_phase(phase);
     
     sb_d2d_aexport.connect(sb_d2d_fifo.analysis_export);
+    sb_dec_pe_aexport.connect(sb_dec_pe_fifo.analysis_export);
+    sb_dec_demux_aexport.connect(sb_dec_demux_fifo.analysis_export);
     sb_phy_aexport.connect(sb_phy_fifo.analysis_export);
     sb_fifo_aexport.connect(sb_fifo_fifo.analysis_export);
   endfunction
   
   task run_phase(uvm_phase phase);
     pe_sbtx_D2D_sequence_item d2d_item;
+    Decoder_SBTX_pe_sequence_item dec_pe_item;
+    Decoder_SBTX_demux_sequence_item dec_demux_item;
     pe_sbtx_PHY_sequence_item phy_item;
     pe_sbtx_FIFO_sequence_item fifo_item;
     
     super.run_phase(phase);
     
     // Skip the first item, all the modules are initialized to 0, so the first item is not valid
-    sb_d2d_fifo.get(d2d_item);
+    sb_dec_pe_fifo.get(dec_pe_item);
+    sb_dec_demux_fifo.get(dec_demux_item);
     sb_phy_fifo.get(phy_item);
     sb_fifo_fifo.get(fifo_item);
     
     forever begin
-      sb_d2d_fifo.get(d2d_item);
+      sb_dec_pe_fifo.get(dec_pe_item);
+      sb_dec_demux_fifo.get(dec_demux_item);
       sb_phy_fifo.get(phy_item);
       sb_fifo_fifo.get(fifo_item);
+      
+      d2d_item             = pe_sbtx_D2D_sequence_item::type_id::create("d2d_item");
+      d2d_item.en          = dec_pe_item.d2d_en;
+      d2d_item.data_marker = dec_pe_item.data_marker;
+      d2d_item.comp_marker = dec_pe_item.comp_marker;
+      d2d_item.resend_req  = dec_pe_item.d2d_resend_req;
+      d2d_item.data        = (dec_demux_item.sel == 2'b01) ? dec_demux_item.output_message : '0;
       
       ref_model(d2d_item, phy_item);
       check_results(d2d_item, phy_item, fifo_item);
