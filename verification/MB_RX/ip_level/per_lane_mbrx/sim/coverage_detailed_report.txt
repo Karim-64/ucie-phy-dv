@@ -1,0 +1,1440 @@
+Coverage Report by DU with details
+
+=================================================================================
+=== Design Unit: work.Per_Lane_MBRX
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        87        87         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for Design Unit work.Per_Lane_MBRX
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/Per_Lane_MBRX.sv
+------------------------------------IF Branch------------------------------------
+    47                                    186392     Count coming in to IF
+    47              1                          5     
+    51              1                     186387     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    53                                    186387     Count coming in to IF
+    53              1                          2     
+    59              1                         14     
+                                          186371     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    80                                    234614     Count coming in to CASE
+    82              1                      40986     
+    93              1                      36886     
+    104             1                     115752     
+    115             1                      40990     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    128                                   187498     Count coming in to IF
+    128             1                          5     
+    136             1                     187366     
+    328             1                        127     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    138                                   187366     Count coming in to IF
+    138             1                      47103     
+    238             1                     140263     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    140                                    47103     Count coming in to CASE
+    142             1                      10240     
+    153             1                      10240     
+    164             1                      16383     
+                                           10240     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    146                                    81920     Count coming in to IF
+    146             1                       3560     
+                                           78360     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    157                                    81920     Count coming in to IF
+    157             1                       3560     
+                                           78360     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    168                                   262128     Count coming in to IF
+    168             1                      31440     
+                                          230688     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    177                                    47103     Count coming in to IF
+    177             1                       2943     
+                                           44160     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    181                                     2943     Count coming in to IF
+    181             1                         22     
+                                            2921     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    185                                       22     Count coming in to CASE
+    187             1                          5     
+    202             1                          5     
+    215             1                          7     
+    228             1                          5     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    191                                       40     Count coming in to IF
+    191             1                         32     
+    193             1                          8     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    206                                       40     Count coming in to IF
+    206             1                         32     
+    208             1                          8     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    219                                      112     Count coming in to IF
+    219             1                         80     
+    221             1                         32     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    240                                   140263     Count coming in to CASE
+    242             1                      20480     
+    252             1                      16384     
+    262             1                      82919     
+                                           20480     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    246                                   163840     Count coming in to IF
+    246             1                        208     
+                                          163632     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    256                                   131072     Count coming in to IF
+    256             1                        208     
+                                          130864     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    266                                  1326704     Count coming in to IF
+    266             1                     348896     
+                                          977808     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    274                                   140263     Count coming in to IF
+    274             1                         33     
+                                          140230     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    277                                       33     Count coming in to CASE
+    279             1                          5     
+    292             1                          4     
+    305             1                         19     
+    318             1                          5     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    283                                       40     Count coming in to IF
+    283             1                         32     
+    285             1                          8     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    296                                       32     Count coming in to IF
+    296             1                         24     
+    298             1                          8     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    309                                      304     Count coming in to IF
+    309             1                        208     
+    311             1                         96     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    343                                   187498     Count coming in to IF
+    343             1                          5     
+    352             1                     187366     
+    426             1                        127     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    356                                   187366     Count coming in to IF
+    356             1                      47103     
+    418             1                     140263     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    360                                    47103     Count coming in to IF
+    360             1                       2943     
+                                           44160     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    364                                     2943     Count coming in to IF
+    364             1                         22     
+                                            2921     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    367                                     2943     Count coming in to CASE
+    369             1                        640     
+    384             1                        640     
+    399             1                       1023     
+                                             640     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    373                                     5120     Count coming in to IF
+    373             1                       2592     
+                                            2528     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    375                                     2592     Count coming in to IF
+    375             1                       1960     
+    377             1                        632     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    388                                     5120     Count coming in to IF
+    388             1                       2592     
+                                            2528     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    390                                     2592     Count coming in to IF
+    390             1                       1960     
+    392             1                        632     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    403                                    16368     Count coming in to IF
+    403             1                       9520     
+                                            6848     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    405                                     9520     Count coming in to IF
+    405             1                       8000     
+    407             1                       1520     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    421                                   140263     Count coming in to IF
+    421             1                         33     
+                                          140230     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      37        28         9    75.67%
+
+================================Condition Details================================
+
+Condition Coverage for Design Unit work.Per_Lane_MBRX --
+
+  File ../RTL/Per_Lane_MBRX.sv
+----------------Focused Condition View-------------------
+Line       53 Item    1  (LTSM_State == RESET)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       59 Item    1  (Width_Degrade_Update & ~Test_Processing)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       136 Item    1  (Comparison_EN && (LTSM_State != RESET))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       177 Item    1  (Pattern_Counter == (16 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       181 Item    1  (Iteration_Counter_Lane_ID == (128 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       191 Item    1  ((Cons_Counter[s] == 16) || ((Cons_Counter[s] == (16 - 1)) && (Lane_ID_Flag[s] ~| Error_Bits_Lane_ID[s])))
+Condition totals: 2 of 4 input terms covered = 50.00%
+
+                     Input Term   Covered  Reason for no coverage   Hint
+                    -----------  --------  -----------------------  --------------
+        (Cons_Counter[s] == 16)         Y
+  (Cons_Counter[s] == (16 - 1))         Y
+                Lane_ID_Flag[s]         N  '_1' not hit             Hit '_1'
+          Error_Bits_Lane_ID[s]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target                       Non-masking condition(s)      
+ ---------  ---------  --------------------             -------------------------     
+  Row   1:          1  (Cons_Counter[s] == 16)_0        ~((Cons_Counter[s] == (16 - 1)) && (Lane_ID_Flag[s] ~| Error_Bits_Lane_ID[s]))
+  Row   2:          1  (Cons_Counter[s] == 16)_1        -                             
+  Row   3:          1  (Cons_Counter[s] == (16 - 1))_0  ~(Cons_Counter[s] == 16)      
+  Row   4:          1  (Cons_Counter[s] == (16 - 1))_1  (~(Cons_Counter[s] == 16) && (Lane_ID_Flag[s] ~| Error_Bits_Lane_ID[s]))
+  Row   5:          1  Lane_ID_Flag[s]_0                (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Error_Bits_Lane_ID[s])
+  Row   6:    ***0***  Lane_ID_Flag[s]_1                (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Error_Bits_Lane_ID[s])
+  Row   7:          1  Error_Bits_Lane_ID[s]_0          (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Lane_ID_Flag[s])
+  Row   8:    ***0***  Error_Bits_Lane_ID[s]_1          (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Lane_ID_Flag[s])
+
+----------------Focused Condition View-------------------
+Line       206 Item    1  ((Cons_Counter[s] == 16) || ((Cons_Counter[s] == (16 - 1)) && (Lane_ID_Flag[s] ~| Error_Bits_Lane_ID[s])))
+Condition totals: 2 of 4 input terms covered = 50.00%
+
+                     Input Term   Covered  Reason for no coverage   Hint
+                    -----------  --------  -----------------------  --------------
+        (Cons_Counter[s] == 16)         Y
+  (Cons_Counter[s] == (16 - 1))         Y
+                Lane_ID_Flag[s]         N  '_1' not hit             Hit '_1'
+          Error_Bits_Lane_ID[s]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target                       Non-masking condition(s)      
+ ---------  ---------  --------------------             -------------------------     
+  Row   1:          1  (Cons_Counter[s] == 16)_0        ~((Cons_Counter[s] == (16 - 1)) && (Lane_ID_Flag[s] ~| Error_Bits_Lane_ID[s]))
+  Row   2:          1  (Cons_Counter[s] == 16)_1        -                             
+  Row   3:          1  (Cons_Counter[s] == (16 - 1))_0  ~(Cons_Counter[s] == 16)      
+  Row   4:          1  (Cons_Counter[s] == (16 - 1))_1  (~(Cons_Counter[s] == 16) && (Lane_ID_Flag[s] ~| Error_Bits_Lane_ID[s]))
+  Row   5:          1  Lane_ID_Flag[s]_0                (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Error_Bits_Lane_ID[s])
+  Row   6:    ***0***  Lane_ID_Flag[s]_1                (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Error_Bits_Lane_ID[s])
+  Row   7:          1  Error_Bits_Lane_ID[s]_0          (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Lane_ID_Flag[s])
+  Row   8:    ***0***  Error_Bits_Lane_ID[s]_1          (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Lane_ID_Flag[s])
+
+----------------Focused Condition View-------------------
+Line       219 Item    1  ((Cons_Counter[s] == 16) || ((Cons_Counter[s] == (16 - 1)) && (Lane_ID_Flag[s] ~| Error_Bits_Lane_ID[s])))
+Condition totals: 2 of 4 input terms covered = 50.00%
+
+                     Input Term   Covered  Reason for no coverage   Hint
+                    -----------  --------  -----------------------  --------------
+        (Cons_Counter[s] == 16)         Y
+  (Cons_Counter[s] == (16 - 1))         Y
+                Lane_ID_Flag[s]         N  '_1' not hit             Hit '_1'
+          Error_Bits_Lane_ID[s]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target                       Non-masking condition(s)      
+ ---------  ---------  --------------------             -------------------------     
+  Row   1:          1  (Cons_Counter[s] == 16)_0        ~((Cons_Counter[s] == (16 - 1)) && (Lane_ID_Flag[s] ~| Error_Bits_Lane_ID[s]))
+  Row   2:          1  (Cons_Counter[s] == 16)_1        -                             
+  Row   3:          1  (Cons_Counter[s] == (16 - 1))_0  ~(Cons_Counter[s] == 16)      
+  Row   4:          1  (Cons_Counter[s] == (16 - 1))_1  (~(Cons_Counter[s] == 16) && (Lane_ID_Flag[s] ~| Error_Bits_Lane_ID[s]))
+  Row   5:          1  Lane_ID_Flag[s]_0                (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Error_Bits_Lane_ID[s])
+  Row   6:    ***0***  Lane_ID_Flag[s]_1                (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Error_Bits_Lane_ID[s])
+  Row   7:          1  Error_Bits_Lane_ID[s]_0          (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Lane_ID_Flag[s])
+  Row   8:    ***0***  Error_Bits_Lane_ID[s]_1          (~(Cons_Counter[s] == 16) && (Cons_Counter[s] == (16 - 1)) && ~Lane_ID_Flag[s])
+
+----------------Focused Condition View-------------------
+Line       274 Item    1  (Iteration_Counter_LFSR == (4096 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       283 Item    1  ((Error_Bits_LFSR[s] + LFSR_Flag[s]) <= Error_Threshold)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       296 Item    1  ((Error_Bits_LFSR[s] + LFSR_Flag[s]) <= Error_Threshold)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       309 Item    1  ((Error_Bits_LFSR[s] + LFSR_Flag[s]) <= Error_Threshold)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       352 Item    1  (Comparison_EN && (LTSM_State != RESET))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       360 Item    1  (Pattern_Counter == (16 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       364 Item    1  (Iteration_Counter_Lane_ID == (128 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       373 Item    1  (Cons_Counter[s] < 16)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       375 Item    1  (Lane_ID_Flag[s] || Error_Bits_Lane_ID[s])
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+             Input Term   Covered  Reason for no coverage   Hint
+            -----------  --------  -----------------------  --------------
+        Lane_ID_Flag[s]         Y
+  Error_Bits_Lane_ID[s]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target               Non-masking condition(s)      
+ ---------  ---------  --------------------     -------------------------     
+  Row   1:          1  Lane_ID_Flag[s]_0        ~Error_Bits_Lane_ID[s]        
+  Row   2:          1  Lane_ID_Flag[s]_1        -                             
+  Row   3:          1  Error_Bits_Lane_ID[s]_0  ~Lane_ID_Flag[s]              
+  Row   4:    ***0***  Error_Bits_Lane_ID[s]_1  ~Lane_ID_Flag[s]              
+
+----------------Focused Condition View-------------------
+Line       388 Item    1  (Cons_Counter[s] < 16)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       390 Item    1  (Lane_ID_Flag[s] || Error_Bits_Lane_ID[s])
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+             Input Term   Covered  Reason for no coverage   Hint
+            -----------  --------  -----------------------  --------------
+        Lane_ID_Flag[s]         Y
+  Error_Bits_Lane_ID[s]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target               Non-masking condition(s)      
+ ---------  ---------  --------------------     -------------------------     
+  Row   1:          1  Lane_ID_Flag[s]_0        ~Error_Bits_Lane_ID[s]        
+  Row   2:          1  Lane_ID_Flag[s]_1        -                             
+  Row   3:          1  Error_Bits_Lane_ID[s]_0  ~Lane_ID_Flag[s]              
+  Row   4:    ***0***  Error_Bits_Lane_ID[s]_1  ~Lane_ID_Flag[s]              
+
+----------------Focused Condition View-------------------
+Line       403 Item    1  (Cons_Counter[s] < 16)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       405 Item    1  (Lane_ID_Flag[s] || Error_Bits_Lane_ID[s])
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+             Input Term   Covered  Reason for no coverage   Hint
+            -----------  --------  -----------------------  --------------
+        Lane_ID_Flag[s]         Y
+  Error_Bits_Lane_ID[s]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target               Non-masking condition(s)      
+ ---------  ---------  --------------------     -------------------------     
+  Row   1:          1  Lane_ID_Flag[s]_0        ~Error_Bits_Lane_ID[s]        
+  Row   2:          1  Lane_ID_Flag[s]_1        -                             
+  Row   3:          1  Error_Bits_Lane_ID[s]_0  ~Lane_ID_Flag[s]              
+  Row   4:    ***0***  Error_Bits_Lane_ID[s]_1  ~Lane_ID_Flag[s]              
+
+----------------Focused Condition View-------------------
+Line       421 Item    1  (Iteration_Counter_LFSR == (4096 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      6         6         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for Design Unit work.Per_Lane_MBRX --
+
+  File ../RTL/Per_Lane_MBRX.sv
+----------------Focused Expression View-----------------
+Line       86 Item    1  (Compare_ip[j] != Lanes_IDs[j][Pattern_Counter])
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       87 Item    1  (Compare_ip[j] != LFSR_Pattern[j])
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       97 Item    1  (Compare_ip[j] != Lanes_IDs[j][Pattern_Counter])
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       98 Item    1  (Compare_ip[j] != LFSR_Pattern[j])
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       108 Item    1  (Compare_ip[j] != Lanes_IDs[j][Pattern_Counter])
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       109 Item    1  (Compare_ip[j] != LFSR_Pattern[j])
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                     118       118         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for Design Unit work.Per_Lane_MBRX --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../RTL/Per_Lane_MBRX.sv
+    45              1                     186392     
+    49              1                          5     
+    55              1                          2     
+    61              1                         14     
+    74              1                     234614     
+    77              1                     234614     
+    78              1                     234614     
+    84              1                      40986     
+    84              2                     327888     
+    86              1                     327888     
+    87              1                     327888     
+    95              1                      36886     
+    95              2                     295088     
+    97              1                     295088     
+    98              1                     295088     
+    106             1                     115752     
+    106             2                    1852032     
+    108             1                    1852032     
+    109             1                    1852032     
+    117             1                      40990     
+    118             1                      40990     
+    126             1                     187498     
+    130             1                          5     
+    130             2                         80     
+    131             1                         80     
+    132             1                          5     
+    133             1                          5     
+    134             1                          5     
+    144             1                      10240     
+    144             2                      81920     
+    147             1                       3560     
+    155             1                      10240     
+    155             2                      81920     
+    158             1                       3560     
+    166             1                      16383     
+    166             2                     262128     
+    169             1                      31440     
+    179             1                       2943     
+    183             1                         22     
+    189             1                          5     
+    189             2                         40     
+    192             1                         32     
+    194             1                          8     
+    198             1                          5     
+    204             1                          5     
+    204             2                         40     
+    207             1                         32     
+    209             1                          8     
+    212             1                          5     
+    217             1                          7     
+    217             2                        112     
+    220             1                         80     
+    222             1                         32     
+    229             1                          5     
+    244             1                      20480     
+    244             2                     163840     
+    246             1                        208     
+    254             1                      16384     
+    254             2                     131072     
+    256             1                        208     
+    264             1                      82919     
+    264             2                    1326704     
+    266             1                     348896     
+    275             1                         33     
+    281             1                          5     
+    281             2                         40     
+    284             1                         32     
+    286             1                          8     
+    289             1                          5     
+    294             1                          4     
+    294             2                         32     
+    297             1                         24     
+    299             1                          8     
+    302             1                          4     
+    307             1                         19     
+    307             2                        304     
+    310             1                        208     
+    312             1                         96     
+    319             1                          5     
+    330             1                        127     
+    331             1                        127     
+    332             1                        127     
+    333             1                        127     
+    333             2                       2032     
+    334             1                       2032     
+    341             1                     187498     
+    345             1                          5     
+    346             1                          5     
+    347             1                          5     
+    348             1                          5     
+    349             1                          5     
+    349             2                         80     
+    350             1                         80     
+    354             1                     187366     
+    358             1                      47103     
+    362             1                       2943     
+    365             1                         22     
+    371             1                        640     
+    371             2                       5120     
+    376             1                       1960     
+    378             1                        632     
+    386             1                        640     
+    386             2                       5120     
+    391             1                       1960     
+    393             1                        632     
+    401             1                       1023     
+    401             2                      16368     
+    406             1                       8000     
+    408             1                       1520     
+    420             1                     140263     
+    422             1                         33     
+    428             1                        127     
+    429             1                        127     
+    430             1                        127     
+    431             1                        127     
+    432             1                        127     
+    432             2                       2032     
+    433             1                       2032     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        449       328       121    73.05%
+
+================================Toggle Details================================
+
+Toggle Coverage for Design Unit work.Per_Lane_MBRX
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                        LTSM_State               ENUM type       Value       Count 
+                              Width_Degrade_reg[2]           0           1                               50.00 
+                                            j[0-2]           0           0                                0.00 
+                                           j[5-31]           0           0                                0.00 
+                                            s[0-2]           0           0                                0.00 
+                                           s[5-31]           0           0                                0.00 
+
+Total Node Count     =        237 
+Toggled Node Count   =        176 
+Untoggled Node Count =         61 
+
+Toggle Coverage      =      73.05% (328 of 449 bins)
+
+
+Total Coverage By Design Unit (filtered view): 89.74%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /per_lane_mbrx_pkg
+=== Design Unit: work.per_lane_mbrx_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na    93.26%
+        Coverpoints/Crosses         13        na        na        na
+            Covergroup Bins        139       125        14    89.92%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /per_lane_mbrx_pkg/per_lane_mbrx_subscriber/per_lane_mbrx_cg 
+                                                       93.26%        100          -    Uncovered            
+    covered/total bins:                                   125        139          -                      
+    missing/total bins:                                    14        139          -                      
+    % Hit:                                             89.92%        100          -                      
+    Coverpoint cp_RST_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                         3          1          -    Covered              
+        bin auto[1]                                    187491          1          -    Covered              
+    Coverpoint cp_Width_Degrade_Update                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    187479          1          -    Covered              
+        bin auto[1]                                        15          1          -    Covered              
+    Coverpoint cp_Width_Degrade                       100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     22914          1          -    Covered              
+        bin auto[1]                                     22774          1          -    Covered              
+        bin auto[2]                                     26986          1          -    Covered              
+        bin auto[3]                                     22822          1          -    Covered              
+        bin auto[4]                                     23205          1          -    Covered              
+        bin auto[5]                                     22866          1          -    Covered              
+        bin auto[6]                                     22888          1          -    Covered              
+        bin auto[7]                                     23039          1          -    Covered              
+    Coverpoint cp_LTSM_State                          100.00%        100          -    Covered              
+        covered/total bins:                                25         25          -                      
+        missing/total bins:                                 0         25          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[_RESET]                                    2          1          -    Covered              
+        bin auto[_SBINIT]                                7846          1          -    Covered              
+        bin auto[_MBINIT_PARAM]                          7902          1          -    Covered              
+        bin auto[_MBINIT_CAL]                            7664          1          -    Covered              
+        bin auto[_MBINIT_REPAIRCLK]                      7789          1          -    Covered              
+        bin auto[_MBINIT_REPAIRVAL]                      7770          1          -    Covered              
+        bin auto[_MBINIT_REVERSALMB]                     7778          1          -    Covered              
+        bin auto[_MBINIT_REPAIRMB]                       7857          1          -    Covered              
+        bin auto[_MBTRAIN_VALVREF]                       7831          1          -    Covered              
+        bin auto[_MBTRAIN_DATAVREF]                      7673          1          -    Covered              
+        bin auto[_MBTRAIN_SPEEDIDLE]                     7834          1          -    Covered              
+        bin auto[_MBTRAIN_TXSELFCAL]                     7857          1          -    Covered              
+        bin auto[_MBTRAIN_RXCLKCAL]                      7723          1          -    Covered              
+        bin auto[_MBTRAIN_VALTRAINCENTER]                8064          1          -    Covered              
+        bin auto[_MBTRAIN_VALTRAINVREF]                  7766          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINCENTER1]              7955          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINVREF]                 7832          1          -    Covered              
+        bin auto[_MBTRAIN_RXDESKEW]                      7726          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINCENTER2]              7890          1          -    Covered              
+        bin auto[_MBTRAIN_LINKSPEED]                     7802          1          -    Covered              
+        bin auto[_MBTRAIN_REPAIR]                        7875          1          -    Covered              
+        bin auto[_LINKINIT]                              7786          1          -    Covered              
+        bin auto[_ACTIVE]                                7859          1          -    Covered              
+        bin auto[_PHYRETRAIN]                            7719          1          -    Covered              
+        bin auto[_TRAINERROR]                            7695          1          -    Covered              
+    Coverpoint cp_Lanes_IDs_first                     100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                10936          1          -    Covered              
+        bin auto[4096:8191]                             10915          1          -    Covered              
+        bin auto[8192:12287]                            12894          1          -    Covered              
+        bin auto[12288:16383]                            8835          1          -    Covered              
+        bin auto[16384:20479]                           10938          1          -    Covered              
+        bin auto[20480:24575]                           10606          1          -    Covered              
+        bin auto[24576:28671]                           12723          1          -    Covered              
+        bin auto[28672:32767]                            8797          1          -    Covered              
+        bin auto[32768:36863]                           12844          1          -    Covered              
+        bin auto[36864:40959]                            8861          1          -    Covered              
+        bin auto[40960:45055]                           10819          1          -    Covered              
+        bin auto[45056:49151]                           10809          1          -    Covered              
+        bin auto[49152:53247]                           16923          1          -    Covered              
+        bin auto[53248:57343]                            8811          1          -    Covered              
+        bin auto[57344:61439]                           12915          1          -    Covered              
+        bin auto[61440:65535]                           18868          1          -    Covered              
+    Coverpoint cp_Lanes_IDs_last                      100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                10744          1          -    Covered              
+        bin auto[4096:8191]                              8885          1          -    Covered              
+        bin auto[8192:12287]                            14721          1          -    Covered              
+        bin auto[12288:16383]                           10857          1          -    Covered              
+        bin auto[16384:20479]                           13028          1          -    Covered              
+        bin auto[20480:24575]                           10913          1          -    Covered              
+        bin auto[24576:28671]                            8692          1          -    Covered              
+        bin auto[28672:32767]                           10877          1          -    Covered              
+        bin auto[32768:36863]                            8696          1          -    Covered              
+        bin auto[36864:40959]                           14955          1          -    Covered              
+        bin auto[40960:45055]                           18954          1          -    Covered              
+        bin auto[45056:49151]                           11011          1          -    Covered              
+        bin auto[49152:53247]                           12798          1          -    Covered              
+        bin auto[53248:57343]                           12822          1          -    Covered              
+        bin auto[57344:61439]                           10747          1          -    Covered              
+        bin auto[61440:65535]                            8794          1          -    Covered              
+    Coverpoint cp_LFSR_Pattern                        100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                11528          1          -    Covered              
+        bin auto[4096:8191]                             11705          1          -    Covered              
+        bin auto[8192:12287]                            11734          1          -    Covered              
+        bin auto[12288:16383]                           11772          1          -    Covered              
+        bin auto[16384:20479]                           11960          1          -    Covered              
+        bin auto[20480:24575]                           11730          1          -    Covered              
+        bin auto[24576:28671]                           11829          1          -    Covered              
+        bin auto[28672:32767]                           11732          1          -    Covered              
+        bin auto[32768:36863]                           11813          1          -    Covered              
+        bin auto[36864:40959]                           11707          1          -    Covered              
+        bin auto[40960:45055]                           11624          1          -    Covered              
+        bin auto[45056:49151]                           11532          1          -    Covered              
+        bin auto[49152:53247]                           11634          1          -    Covered              
+        bin auto[53248:57343]                           11743          1          -    Covered              
+        bin auto[57344:61439]                           11762          1          -    Covered              
+        bin auto[61440:65535]                           11689          1          -    Covered              
+    Coverpoint cp_Compare_ip                          100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                11788          1          -    Covered              
+        bin auto[4096:8191]                             11523          1          -    Covered              
+        bin auto[8192:12287]                            13056          1          -    Covered              
+        bin auto[12288:16383]                           11545          1          -    Covered              
+        bin auto[16384:20479]                           11446          1          -    Covered              
+        bin auto[20480:24575]                           11995          1          -    Covered              
+        bin auto[24576:28671]                           11600          1          -    Covered              
+        bin auto[28672:32767]                           11522          1          -    Covered              
+        bin auto[32768:36863]                           11215          1          -    Covered              
+        bin auto[36864:40959]                           11573          1          -    Covered              
+        bin auto[40960:45055]                           11714          1          -    Covered              
+        bin auto[45056:49151]                           11753          1          -    Covered              
+        bin auto[49152:53247]                           11919          1          -    Covered              
+        bin auto[53248:57343]                           11652          1          -    Covered              
+        bin auto[57344:61439]                           11627          1          -    Covered              
+        bin auto[61440:65535]                           11566          1          -    Covered              
+    Coverpoint cp_Error_Threshold                     100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                               143213          1          -    Covered              
+        bin auto[4096:8191]                              2977          1          -    Covered              
+        bin auto[8192:12287]                             2947          1          -    Covered              
+        bin auto[12288:16383]                            2997          1          -    Covered              
+        bin auto[16384:20479]                            2974          1          -    Covered              
+        bin auto[20480:24575]                            2940          1          -    Covered              
+        bin auto[24576:28671]                            2904          1          -    Covered              
+        bin auto[28672:32767]                            2935          1          -    Covered              
+        bin auto[32768:36863]                            2889          1          -    Covered              
+        bin auto[36864:40959]                            2909          1          -    Covered              
+        bin auto[40960:45055]                            2950          1          -    Covered              
+        bin auto[45056:49151]                            2986          1          -    Covered              
+        bin auto[49152:53247]                            3014          1          -    Covered              
+        bin auto[53248:57343]                            3013          1          -    Covered              
+        bin auto[57344:61439]                            2934          1          -    Covered              
+        bin auto[61440:65535]                            2912          1          -    Covered              
+    Coverpoint cp_Comparison_Type                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    140327          1          -    Covered              
+        bin auto[1]                                     47167          1          -    Covered              
+    Coverpoint cp_Comparison_EN                       100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       124          1          -    Covered              
+        bin auto[1]                                    187370          1          -    Covered              
+    Coverpoint cp_Comparison_Done                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    187440          1          -    Covered              
+        bin auto[1]                                        54          1          -    Covered              
+    Coverpoint cp_Faulty_Lanes                         12.50%        100          -    Uncovered            
+        covered/total bins:                                 2         16          -                      
+        missing/total bins:                                14         16          -                      
+        % Hit:                                         12.50%        100          -                      
+        bin auto[0:4095]                               187465          1          -    Covered              
+        bin auto[4096:8191]                                 0          1          -    ZERO                 
+        bin auto[8192:12287]                                0          1          -    ZERO                 
+        bin auto[12288:16383]                               0          1          -    ZERO                 
+        bin auto[16384:20479]                               0          1          -    ZERO                 
+        bin auto[20480:24575]                               0          1          -    ZERO                 
+        bin auto[24576:28671]                               0          1          -    ZERO                 
+        bin auto[28672:32767]                               0          1          -    ZERO                 
+        bin auto[32768:36863]                               0          1          -    ZERO                 
+        bin auto[36864:40959]                               0          1          -    ZERO                 
+        bin auto[40960:45055]                               0          1          -    ZERO                 
+        bin auto[45056:49151]                               0          1          -    ZERO                 
+        bin auto[49152:53247]                               0          1          -    ZERO                 
+        bin auto[53248:57343]                               0          1          -    ZERO                 
+        bin auto[57344:61439]                               0          1          -    ZERO                 
+        bin auto[61440:65535]                              29          1          -    Covered              
+ Covergroup instance \/per_lane_mbrx_pkg::per_lane_mbrx_subscriber::per_lane_mbrx_cg  
+                                                       93.26%        100          -    Uncovered            
+    covered/total bins:                                   125        139          -                      
+    missing/total bins:                                    14        139          -                      
+    % Hit:                                             89.92%        100          -                      
+    Coverpoint cp_RST_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                         3          1          -    Covered              
+        bin auto[1]                                    187491          1          -    Covered              
+    Coverpoint cp_Width_Degrade_Update                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    187479          1          -    Covered              
+        bin auto[1]                                        15          1          -    Covered              
+    Coverpoint cp_Width_Degrade                       100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     22914          1          -    Covered              
+        bin auto[1]                                     22774          1          -    Covered              
+        bin auto[2]                                     26986          1          -    Covered              
+        bin auto[3]                                     22822          1          -    Covered              
+        bin auto[4]                                     23205          1          -    Covered              
+        bin auto[5]                                     22866          1          -    Covered              
+        bin auto[6]                                     22888          1          -    Covered              
+        bin auto[7]                                     23039          1          -    Covered              
+    Coverpoint cp_LTSM_State                          100.00%        100          -    Covered              
+        covered/total bins:                                25         25          -                      
+        missing/total bins:                                 0         25          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[_RESET]                                    2          1          -    Covered              
+        bin auto[_SBINIT]                                7846          1          -    Covered              
+        bin auto[_MBINIT_PARAM]                          7902          1          -    Covered              
+        bin auto[_MBINIT_CAL]                            7664          1          -    Covered              
+        bin auto[_MBINIT_REPAIRCLK]                      7789          1          -    Covered              
+        bin auto[_MBINIT_REPAIRVAL]                      7770          1          -    Covered              
+        bin auto[_MBINIT_REVERSALMB]                     7778          1          -    Covered              
+        bin auto[_MBINIT_REPAIRMB]                       7857          1          -    Covered              
+        bin auto[_MBTRAIN_VALVREF]                       7831          1          -    Covered              
+        bin auto[_MBTRAIN_DATAVREF]                      7673          1          -    Covered              
+        bin auto[_MBTRAIN_SPEEDIDLE]                     7834          1          -    Covered              
+        bin auto[_MBTRAIN_TXSELFCAL]                     7857          1          -    Covered              
+        bin auto[_MBTRAIN_RXCLKCAL]                      7723          1          -    Covered              
+        bin auto[_MBTRAIN_VALTRAINCENTER]                8064          1          -    Covered              
+        bin auto[_MBTRAIN_VALTRAINVREF]                  7766          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINCENTER1]              7955          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINVREF]                 7832          1          -    Covered              
+        bin auto[_MBTRAIN_RXDESKEW]                      7726          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINCENTER2]              7890          1          -    Covered              
+        bin auto[_MBTRAIN_LINKSPEED]                     7802          1          -    Covered              
+        bin auto[_MBTRAIN_REPAIR]                        7875          1          -    Covered              
+        bin auto[_LINKINIT]                              7786          1          -    Covered              
+        bin auto[_ACTIVE]                                7859          1          -    Covered              
+        bin auto[_PHYRETRAIN]                            7719          1          -    Covered              
+        bin auto[_TRAINERROR]                            7695          1          -    Covered              
+    Coverpoint cp_Lanes_IDs_first                     100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                10936          1          -    Covered              
+        bin auto[4096:8191]                             10915          1          -    Covered              
+        bin auto[8192:12287]                            12894          1          -    Covered              
+        bin auto[12288:16383]                            8835          1          -    Covered              
+        bin auto[16384:20479]                           10938          1          -    Covered              
+        bin auto[20480:24575]                           10606          1          -    Covered              
+        bin auto[24576:28671]                           12723          1          -    Covered              
+        bin auto[28672:32767]                            8797          1          -    Covered              
+        bin auto[32768:36863]                           12844          1          -    Covered              
+        bin auto[36864:40959]                            8861          1          -    Covered              
+        bin auto[40960:45055]                           10819          1          -    Covered              
+        bin auto[45056:49151]                           10809          1          -    Covered              
+        bin auto[49152:53247]                           16923          1          -    Covered              
+        bin auto[53248:57343]                            8811          1          -    Covered              
+        bin auto[57344:61439]                           12915          1          -    Covered              
+        bin auto[61440:65535]                           18868          1          -    Covered              
+    Coverpoint cp_Lanes_IDs_last                      100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                10744          1          -    Covered              
+        bin auto[4096:8191]                              8885          1          -    Covered              
+        bin auto[8192:12287]                            14721          1          -    Covered              
+        bin auto[12288:16383]                           10857          1          -    Covered              
+        bin auto[16384:20479]                           13028          1          -    Covered              
+        bin auto[20480:24575]                           10913          1          -    Covered              
+        bin auto[24576:28671]                            8692          1          -    Covered              
+        bin auto[28672:32767]                           10877          1          -    Covered              
+        bin auto[32768:36863]                            8696          1          -    Covered              
+        bin auto[36864:40959]                           14955          1          -    Covered              
+        bin auto[40960:45055]                           18954          1          -    Covered              
+        bin auto[45056:49151]                           11011          1          -    Covered              
+        bin auto[49152:53247]                           12798          1          -    Covered              
+        bin auto[53248:57343]                           12822          1          -    Covered              
+        bin auto[57344:61439]                           10747          1          -    Covered              
+        bin auto[61440:65535]                            8794          1          -    Covered              
+    Coverpoint cp_LFSR_Pattern                        100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                11528          1          -    Covered              
+        bin auto[4096:8191]                             11705          1          -    Covered              
+        bin auto[8192:12287]                            11734          1          -    Covered              
+        bin auto[12288:16383]                           11772          1          -    Covered              
+        bin auto[16384:20479]                           11960          1          -    Covered              
+        bin auto[20480:24575]                           11730          1          -    Covered              
+        bin auto[24576:28671]                           11829          1          -    Covered              
+        bin auto[28672:32767]                           11732          1          -    Covered              
+        bin auto[32768:36863]                           11813          1          -    Covered              
+        bin auto[36864:40959]                           11707          1          -    Covered              
+        bin auto[40960:45055]                           11624          1          -    Covered              
+        bin auto[45056:49151]                           11532          1          -    Covered              
+        bin auto[49152:53247]                           11634          1          -    Covered              
+        bin auto[53248:57343]                           11743          1          -    Covered              
+        bin auto[57344:61439]                           11762          1          -    Covered              
+        bin auto[61440:65535]                           11689          1          -    Covered              
+    Coverpoint cp_Compare_ip                          100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                11788          1          -    Covered              
+        bin auto[4096:8191]                             11523          1          -    Covered              
+        bin auto[8192:12287]                            13056          1          -    Covered              
+        bin auto[12288:16383]                           11545          1          -    Covered              
+        bin auto[16384:20479]                           11446          1          -    Covered              
+        bin auto[20480:24575]                           11995          1          -    Covered              
+        bin auto[24576:28671]                           11600          1          -    Covered              
+        bin auto[28672:32767]                           11522          1          -    Covered              
+        bin auto[32768:36863]                           11215          1          -    Covered              
+        bin auto[36864:40959]                           11573          1          -    Covered              
+        bin auto[40960:45055]                           11714          1          -    Covered              
+        bin auto[45056:49151]                           11753          1          -    Covered              
+        bin auto[49152:53247]                           11919          1          -    Covered              
+        bin auto[53248:57343]                           11652          1          -    Covered              
+        bin auto[57344:61439]                           11627          1          -    Covered              
+        bin auto[61440:65535]                           11566          1          -    Covered              
+    Coverpoint cp_Error_Threshold                     100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                               143213          1          -    Covered              
+        bin auto[4096:8191]                              2977          1          -    Covered              
+        bin auto[8192:12287]                             2947          1          -    Covered              
+        bin auto[12288:16383]                            2997          1          -    Covered              
+        bin auto[16384:20479]                            2974          1          -    Covered              
+        bin auto[20480:24575]                            2940          1          -    Covered              
+        bin auto[24576:28671]                            2904          1          -    Covered              
+        bin auto[28672:32767]                            2935          1          -    Covered              
+        bin auto[32768:36863]                            2889          1          -    Covered              
+        bin auto[36864:40959]                            2909          1          -    Covered              
+        bin auto[40960:45055]                            2950          1          -    Covered              
+        bin auto[45056:49151]                            2986          1          -    Covered              
+        bin auto[49152:53247]                            3014          1          -    Covered              
+        bin auto[53248:57343]                            3013          1          -    Covered              
+        bin auto[57344:61439]                            2934          1          -    Covered              
+        bin auto[61440:65535]                            2912          1          -    Covered              
+    Coverpoint cp_Comparison_Type                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    140327          1          -    Covered              
+        bin auto[1]                                     47167          1          -    Covered              
+    Coverpoint cp_Comparison_EN                       100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       124          1          -    Covered              
+        bin auto[1]                                    187370          1          -    Covered              
+    Coverpoint cp_Comparison_Done                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    187440          1          -    Covered              
+        bin auto[1]                                        54          1          -    Covered              
+    Coverpoint cp_Faulty_Lanes                         12.50%        100          -    Uncovered            
+        covered/total bins:                                 2         16          -                      
+        missing/total bins:                                14         16          -                      
+        % Hit:                                         12.50%        100          -                      
+        bin auto[0:4095]                               187465          1          -    Covered              
+        bin auto[4096:8191]                                 0          1          -    ZERO                 
+        bin auto[8192:12287]                                0          1          -    ZERO                 
+        bin auto[12288:16383]                               0          1          -    ZERO                 
+        bin auto[16384:20479]                               0          1          -    ZERO                 
+        bin auto[20480:24575]                               0          1          -    ZERO                 
+        bin auto[24576:28671]                               0          1          -    ZERO                 
+        bin auto[28672:32767]                               0          1          -    ZERO                 
+        bin auto[32768:36863]                               0          1          -    ZERO                 
+        bin auto[36864:40959]                               0          1          -    ZERO                 
+        bin auto[40960:45055]                               0          1          -    ZERO                 
+        bin auto[45056:49151]                               0          1          -    ZERO                 
+        bin auto[49152:53247]                               0          1          -    ZERO                 
+        bin auto[53248:57343]                               0          1          -    ZERO                 
+        bin auto[57344:61439]                               0          1          -    ZERO                 
+        bin auto[61440:65535]                              29          1          -    Covered              
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /per_lane_mbrx_pkg/per_lane_mbrx_subscriber/per_lane_mbrx_cg 
+                                                       93.26%        100          -    Uncovered            
+    covered/total bins:                                   125        139          -                      
+    missing/total bins:                                    14        139          -                      
+    % Hit:                                             89.92%        100          -                      
+    Coverpoint cp_RST_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                         3          1          -    Covered              
+        bin auto[1]                                    187491          1          -    Covered              
+    Coverpoint cp_Width_Degrade_Update                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    187479          1          -    Covered              
+        bin auto[1]                                        15          1          -    Covered              
+    Coverpoint cp_Width_Degrade                       100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     22914          1          -    Covered              
+        bin auto[1]                                     22774          1          -    Covered              
+        bin auto[2]                                     26986          1          -    Covered              
+        bin auto[3]                                     22822          1          -    Covered              
+        bin auto[4]                                     23205          1          -    Covered              
+        bin auto[5]                                     22866          1          -    Covered              
+        bin auto[6]                                     22888          1          -    Covered              
+        bin auto[7]                                     23039          1          -    Covered              
+    Coverpoint cp_LTSM_State                          100.00%        100          -    Covered              
+        covered/total bins:                                25         25          -                      
+        missing/total bins:                                 0         25          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[_RESET]                                    2          1          -    Covered              
+        bin auto[_SBINIT]                                7846          1          -    Covered              
+        bin auto[_MBINIT_PARAM]                          7902          1          -    Covered              
+        bin auto[_MBINIT_CAL]                            7664          1          -    Covered              
+        bin auto[_MBINIT_REPAIRCLK]                      7789          1          -    Covered              
+        bin auto[_MBINIT_REPAIRVAL]                      7770          1          -    Covered              
+        bin auto[_MBINIT_REVERSALMB]                     7778          1          -    Covered              
+        bin auto[_MBINIT_REPAIRMB]                       7857          1          -    Covered              
+        bin auto[_MBTRAIN_VALVREF]                       7831          1          -    Covered              
+        bin auto[_MBTRAIN_DATAVREF]                      7673          1          -    Covered              
+        bin auto[_MBTRAIN_SPEEDIDLE]                     7834          1          -    Covered              
+        bin auto[_MBTRAIN_TXSELFCAL]                     7857          1          -    Covered              
+        bin auto[_MBTRAIN_RXCLKCAL]                      7723          1          -    Covered              
+        bin auto[_MBTRAIN_VALTRAINCENTER]                8064          1          -    Covered              
+        bin auto[_MBTRAIN_VALTRAINVREF]                  7766          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINCENTER1]              7955          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINVREF]                 7832          1          -    Covered              
+        bin auto[_MBTRAIN_RXDESKEW]                      7726          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINCENTER2]              7890          1          -    Covered              
+        bin auto[_MBTRAIN_LINKSPEED]                     7802          1          -    Covered              
+        bin auto[_MBTRAIN_REPAIR]                        7875          1          -    Covered              
+        bin auto[_LINKINIT]                              7786          1          -    Covered              
+        bin auto[_ACTIVE]                                7859          1          -    Covered              
+        bin auto[_PHYRETRAIN]                            7719          1          -    Covered              
+        bin auto[_TRAINERROR]                            7695          1          -    Covered              
+    Coverpoint cp_Lanes_IDs_first                     100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                10936          1          -    Covered              
+        bin auto[4096:8191]                             10915          1          -    Covered              
+        bin auto[8192:12287]                            12894          1          -    Covered              
+        bin auto[12288:16383]                            8835          1          -    Covered              
+        bin auto[16384:20479]                           10938          1          -    Covered              
+        bin auto[20480:24575]                           10606          1          -    Covered              
+        bin auto[24576:28671]                           12723          1          -    Covered              
+        bin auto[28672:32767]                            8797          1          -    Covered              
+        bin auto[32768:36863]                           12844          1          -    Covered              
+        bin auto[36864:40959]                            8861          1          -    Covered              
+        bin auto[40960:45055]                           10819          1          -    Covered              
+        bin auto[45056:49151]                           10809          1          -    Covered              
+        bin auto[49152:53247]                           16923          1          -    Covered              
+        bin auto[53248:57343]                            8811          1          -    Covered              
+        bin auto[57344:61439]                           12915          1          -    Covered              
+        bin auto[61440:65535]                           18868          1          -    Covered              
+    Coverpoint cp_Lanes_IDs_last                      100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                10744          1          -    Covered              
+        bin auto[4096:8191]                              8885          1          -    Covered              
+        bin auto[8192:12287]                            14721          1          -    Covered              
+        bin auto[12288:16383]                           10857          1          -    Covered              
+        bin auto[16384:20479]                           13028          1          -    Covered              
+        bin auto[20480:24575]                           10913          1          -    Covered              
+        bin auto[24576:28671]                            8692          1          -    Covered              
+        bin auto[28672:32767]                           10877          1          -    Covered              
+        bin auto[32768:36863]                            8696          1          -    Covered              
+        bin auto[36864:40959]                           14955          1          -    Covered              
+        bin auto[40960:45055]                           18954          1          -    Covered              
+        bin auto[45056:49151]                           11011          1          -    Covered              
+        bin auto[49152:53247]                           12798          1          -    Covered              
+        bin auto[53248:57343]                           12822          1          -    Covered              
+        bin auto[57344:61439]                           10747          1          -    Covered              
+        bin auto[61440:65535]                            8794          1          -    Covered              
+    Coverpoint cp_LFSR_Pattern                        100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                11528          1          -    Covered              
+        bin auto[4096:8191]                             11705          1          -    Covered              
+        bin auto[8192:12287]                            11734          1          -    Covered              
+        bin auto[12288:16383]                           11772          1          -    Covered              
+        bin auto[16384:20479]                           11960          1          -    Covered              
+        bin auto[20480:24575]                           11730          1          -    Covered              
+        bin auto[24576:28671]                           11829          1          -    Covered              
+        bin auto[28672:32767]                           11732          1          -    Covered              
+        bin auto[32768:36863]                           11813          1          -    Covered              
+        bin auto[36864:40959]                           11707          1          -    Covered              
+        bin auto[40960:45055]                           11624          1          -    Covered              
+        bin auto[45056:49151]                           11532          1          -    Covered              
+        bin auto[49152:53247]                           11634          1          -    Covered              
+        bin auto[53248:57343]                           11743          1          -    Covered              
+        bin auto[57344:61439]                           11762          1          -    Covered              
+        bin auto[61440:65535]                           11689          1          -    Covered              
+    Coverpoint cp_Compare_ip                          100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                11788          1          -    Covered              
+        bin auto[4096:8191]                             11523          1          -    Covered              
+        bin auto[8192:12287]                            13056          1          -    Covered              
+        bin auto[12288:16383]                           11545          1          -    Covered              
+        bin auto[16384:20479]                           11446          1          -    Covered              
+        bin auto[20480:24575]                           11995          1          -    Covered              
+        bin auto[24576:28671]                           11600          1          -    Covered              
+        bin auto[28672:32767]                           11522          1          -    Covered              
+        bin auto[32768:36863]                           11215          1          -    Covered              
+        bin auto[36864:40959]                           11573          1          -    Covered              
+        bin auto[40960:45055]                           11714          1          -    Covered              
+        bin auto[45056:49151]                           11753          1          -    Covered              
+        bin auto[49152:53247]                           11919          1          -    Covered              
+        bin auto[53248:57343]                           11652          1          -    Covered              
+        bin auto[57344:61439]                           11627          1          -    Covered              
+        bin auto[61440:65535]                           11566          1          -    Covered              
+    Coverpoint cp_Error_Threshold                     100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                               143213          1          -    Covered              
+        bin auto[4096:8191]                              2977          1          -    Covered              
+        bin auto[8192:12287]                             2947          1          -    Covered              
+        bin auto[12288:16383]                            2997          1          -    Covered              
+        bin auto[16384:20479]                            2974          1          -    Covered              
+        bin auto[20480:24575]                            2940          1          -    Covered              
+        bin auto[24576:28671]                            2904          1          -    Covered              
+        bin auto[28672:32767]                            2935          1          -    Covered              
+        bin auto[32768:36863]                            2889          1          -    Covered              
+        bin auto[36864:40959]                            2909          1          -    Covered              
+        bin auto[40960:45055]                            2950          1          -    Covered              
+        bin auto[45056:49151]                            2986          1          -    Covered              
+        bin auto[49152:53247]                            3014          1          -    Covered              
+        bin auto[53248:57343]                            3013          1          -    Covered              
+        bin auto[57344:61439]                            2934          1          -    Covered              
+        bin auto[61440:65535]                            2912          1          -    Covered              
+    Coverpoint cp_Comparison_Type                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    140327          1          -    Covered              
+        bin auto[1]                                     47167          1          -    Covered              
+    Coverpoint cp_Comparison_EN                       100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       124          1          -    Covered              
+        bin auto[1]                                    187370          1          -    Covered              
+    Coverpoint cp_Comparison_Done                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    187440          1          -    Covered              
+        bin auto[1]                                        54          1          -    Covered              
+    Coverpoint cp_Faulty_Lanes                         12.50%        100          -    Uncovered            
+        covered/total bins:                                 2         16          -                      
+        missing/total bins:                                14         16          -                      
+        % Hit:                                         12.50%        100          -                      
+        bin auto[0:4095]                               187465          1          -    Covered              
+        bin auto[4096:8191]                                 0          1          -    ZERO                 
+        bin auto[8192:12287]                                0          1          -    ZERO                 
+        bin auto[12288:16383]                               0          1          -    ZERO                 
+        bin auto[16384:20479]                               0          1          -    ZERO                 
+        bin auto[20480:24575]                               0          1          -    ZERO                 
+        bin auto[24576:28671]                               0          1          -    ZERO                 
+        bin auto[28672:32767]                               0          1          -    ZERO                 
+        bin auto[32768:36863]                               0          1          -    ZERO                 
+        bin auto[36864:40959]                               0          1          -    ZERO                 
+        bin auto[40960:45055]                               0          1          -    ZERO                 
+        bin auto[45056:49151]                               0          1          -    ZERO                 
+        bin auto[49152:53247]                               0          1          -    ZERO                 
+        bin auto[53248:57343]                               0          1          -    ZERO                 
+        bin auto[57344:61439]                               0          1          -    ZERO                 
+        bin auto[61440:65535]                              29          1          -    Covered              
+ Covergroup instance \/per_lane_mbrx_pkg::per_lane_mbrx_subscriber::per_lane_mbrx_cg  
+                                                       93.26%        100          -    Uncovered            
+    covered/total bins:                                   125        139          -                      
+    missing/total bins:                                    14        139          -                      
+    % Hit:                                             89.92%        100          -                      
+    Coverpoint cp_RST_n                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                         3          1          -    Covered              
+        bin auto[1]                                    187491          1          -    Covered              
+    Coverpoint cp_Width_Degrade_Update                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    187479          1          -    Covered              
+        bin auto[1]                                        15          1          -    Covered              
+    Coverpoint cp_Width_Degrade                       100.00%        100          -    Covered              
+        covered/total bins:                                 8          8          -                      
+        missing/total bins:                                 0          8          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                     22914          1          -    Covered              
+        bin auto[1]                                     22774          1          -    Covered              
+        bin auto[2]                                     26986          1          -    Covered              
+        bin auto[3]                                     22822          1          -    Covered              
+        bin auto[4]                                     23205          1          -    Covered              
+        bin auto[5]                                     22866          1          -    Covered              
+        bin auto[6]                                     22888          1          -    Covered              
+        bin auto[7]                                     23039          1          -    Covered              
+    Coverpoint cp_LTSM_State                          100.00%        100          -    Covered              
+        covered/total bins:                                25         25          -                      
+        missing/total bins:                                 0         25          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[_RESET]                                    2          1          -    Covered              
+        bin auto[_SBINIT]                                7846          1          -    Covered              
+        bin auto[_MBINIT_PARAM]                          7902          1          -    Covered              
+        bin auto[_MBINIT_CAL]                            7664          1          -    Covered              
+        bin auto[_MBINIT_REPAIRCLK]                      7789          1          -    Covered              
+        bin auto[_MBINIT_REPAIRVAL]                      7770          1          -    Covered              
+        bin auto[_MBINIT_REVERSALMB]                     7778          1          -    Covered              
+        bin auto[_MBINIT_REPAIRMB]                       7857          1          -    Covered              
+        bin auto[_MBTRAIN_VALVREF]                       7831          1          -    Covered              
+        bin auto[_MBTRAIN_DATAVREF]                      7673          1          -    Covered              
+        bin auto[_MBTRAIN_SPEEDIDLE]                     7834          1          -    Covered              
+        bin auto[_MBTRAIN_TXSELFCAL]                     7857          1          -    Covered              
+        bin auto[_MBTRAIN_RXCLKCAL]                      7723          1          -    Covered              
+        bin auto[_MBTRAIN_VALTRAINCENTER]                8064          1          -    Covered              
+        bin auto[_MBTRAIN_VALTRAINVREF]                  7766          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINCENTER1]              7955          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINVREF]                 7832          1          -    Covered              
+        bin auto[_MBTRAIN_RXDESKEW]                      7726          1          -    Covered              
+        bin auto[_MBTRAIN_DATATRAINCENTER2]              7890          1          -    Covered              
+        bin auto[_MBTRAIN_LINKSPEED]                     7802          1          -    Covered              
+        bin auto[_MBTRAIN_REPAIR]                        7875          1          -    Covered              
+        bin auto[_LINKINIT]                              7786          1          -    Covered              
+        bin auto[_ACTIVE]                                7859          1          -    Covered              
+        bin auto[_PHYRETRAIN]                            7719          1          -    Covered              
+        bin auto[_TRAINERROR]                            7695          1          -    Covered              
+    Coverpoint cp_Lanes_IDs_first                     100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                10936          1          -    Covered              
+        bin auto[4096:8191]                             10915          1          -    Covered              
+        bin auto[8192:12287]                            12894          1          -    Covered              
+        bin auto[12288:16383]                            8835          1          -    Covered              
+        bin auto[16384:20479]                           10938          1          -    Covered              
+        bin auto[20480:24575]                           10606          1          -    Covered              
+        bin auto[24576:28671]                           12723          1          -    Covered              
+        bin auto[28672:32767]                            8797          1          -    Covered              
+        bin auto[32768:36863]                           12844          1          -    Covered              
+        bin auto[36864:40959]                            8861          1          -    Covered              
+        bin auto[40960:45055]                           10819          1          -    Covered              
+        bin auto[45056:49151]                           10809          1          -    Covered              
+        bin auto[49152:53247]                           16923          1          -    Covered              
+        bin auto[53248:57343]                            8811          1          -    Covered              
+        bin auto[57344:61439]                           12915          1          -    Covered              
+        bin auto[61440:65535]                           18868          1          -    Covered              
+    Coverpoint cp_Lanes_IDs_last                      100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                10744          1          -    Covered              
+        bin auto[4096:8191]                              8885          1          -    Covered              
+        bin auto[8192:12287]                            14721          1          -    Covered              
+        bin auto[12288:16383]                           10857          1          -    Covered              
+        bin auto[16384:20479]                           13028          1          -    Covered              
+        bin auto[20480:24575]                           10913          1          -    Covered              
+        bin auto[24576:28671]                            8692          1          -    Covered              
+        bin auto[28672:32767]                           10877          1          -    Covered              
+        bin auto[32768:36863]                            8696          1          -    Covered              
+        bin auto[36864:40959]                           14955          1          -    Covered              
+        bin auto[40960:45055]                           18954          1          -    Covered              
+        bin auto[45056:49151]                           11011          1          -    Covered              
+        bin auto[49152:53247]                           12798          1          -    Covered              
+        bin auto[53248:57343]                           12822          1          -    Covered              
+        bin auto[57344:61439]                           10747          1          -    Covered              
+        bin auto[61440:65535]                            8794          1          -    Covered              
+    Coverpoint cp_LFSR_Pattern                        100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                11528          1          -    Covered              
+        bin auto[4096:8191]                             11705          1          -    Covered              
+        bin auto[8192:12287]                            11734          1          -    Covered              
+        bin auto[12288:16383]                           11772          1          -    Covered              
+        bin auto[16384:20479]                           11960          1          -    Covered              
+        bin auto[20480:24575]                           11730          1          -    Covered              
+        bin auto[24576:28671]                           11829          1          -    Covered              
+        bin auto[28672:32767]                           11732          1          -    Covered              
+        bin auto[32768:36863]                           11813          1          -    Covered              
+        bin auto[36864:40959]                           11707          1          -    Covered              
+        bin auto[40960:45055]                           11624          1          -    Covered              
+        bin auto[45056:49151]                           11532          1          -    Covered              
+        bin auto[49152:53247]                           11634          1          -    Covered              
+        bin auto[53248:57343]                           11743          1          -    Covered              
+        bin auto[57344:61439]                           11762          1          -    Covered              
+        bin auto[61440:65535]                           11689          1          -    Covered              
+    Coverpoint cp_Compare_ip                          100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                                11788          1          -    Covered              
+        bin auto[4096:8191]                             11523          1          -    Covered              
+        bin auto[8192:12287]                            13056          1          -    Covered              
+        bin auto[12288:16383]                           11545          1          -    Covered              
+        bin auto[16384:20479]                           11446          1          -    Covered              
+        bin auto[20480:24575]                           11995          1          -    Covered              
+        bin auto[24576:28671]                           11600          1          -    Covered              
+        bin auto[28672:32767]                           11522          1          -    Covered              
+        bin auto[32768:36863]                           11215          1          -    Covered              
+        bin auto[36864:40959]                           11573          1          -    Covered              
+        bin auto[40960:45055]                           11714          1          -    Covered              
+        bin auto[45056:49151]                           11753          1          -    Covered              
+        bin auto[49152:53247]                           11919          1          -    Covered              
+        bin auto[53248:57343]                           11652          1          -    Covered              
+        bin auto[57344:61439]                           11627          1          -    Covered              
+        bin auto[61440:65535]                           11566          1          -    Covered              
+    Coverpoint cp_Error_Threshold                     100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0:4095]                               143213          1          -    Covered              
+        bin auto[4096:8191]                              2977          1          -    Covered              
+        bin auto[8192:12287]                             2947          1          -    Covered              
+        bin auto[12288:16383]                            2997          1          -    Covered              
+        bin auto[16384:20479]                            2974          1          -    Covered              
+        bin auto[20480:24575]                            2940          1          -    Covered              
+        bin auto[24576:28671]                            2904          1          -    Covered              
+        bin auto[28672:32767]                            2935          1          -    Covered              
+        bin auto[32768:36863]                            2889          1          -    Covered              
+        bin auto[36864:40959]                            2909          1          -    Covered              
+        bin auto[40960:45055]                            2950          1          -    Covered              
+        bin auto[45056:49151]                            2986          1          -    Covered              
+        bin auto[49152:53247]                            3014          1          -    Covered              
+        bin auto[53248:57343]                            3013          1          -    Covered              
+        bin auto[57344:61439]                            2934          1          -    Covered              
+        bin auto[61440:65535]                            2912          1          -    Covered              
+    Coverpoint cp_Comparison_Type                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    140327          1          -    Covered              
+        bin auto[1]                                     47167          1          -    Covered              
+    Coverpoint cp_Comparison_EN                       100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       124          1          -    Covered              
+        bin auto[1]                                    187370          1          -    Covered              
+    Coverpoint cp_Comparison_Done                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                    187440          1          -    Covered              
+        bin auto[1]                                        54          1          -    Covered              
+    Coverpoint cp_Faulty_Lanes                         12.50%        100          -    Uncovered            
+        covered/total bins:                                 2         16          -                      
+        missing/total bins:                                14         16          -                      
+        % Hit:                                         12.50%        100          -                      
+        bin auto[0:4095]                               187465          1          -    Covered              
+        bin auto[4096:8191]                                 0          1          -    ZERO                 
+        bin auto[8192:12287]                                0          1          -    ZERO                 
+        bin auto[12288:16383]                               0          1          -    ZERO                 
+        bin auto[16384:20479]                               0          1          -    ZERO                 
+        bin auto[20480:24575]                               0          1          -    ZERO                 
+        bin auto[24576:28671]                               0          1          -    ZERO                 
+        bin auto[28672:32767]                               0          1          -    ZERO                 
+        bin auto[32768:36863]                               0          1          -    ZERO                 
+        bin auto[36864:40959]                               0          1          -    ZERO                 
+        bin auto[40960:45055]                               0          1          -    ZERO                 
+        bin auto[45056:49151]                               0          1          -    ZERO                 
+        bin auto[49152:53247]                               0          1          -    ZERO                 
+        bin auto[53248:57343]                               0          1          -    ZERO                 
+        bin auto[57344:61439]                               0          1          -    ZERO                 
+        bin auto[61440:65535]                              29          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 93.26%  COVERGROUP TYPES: 1
+
+Total Coverage By Instance (filtered view): 93.26%
+
