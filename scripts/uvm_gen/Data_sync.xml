@@ -1,0 +1,30 @@
+<uvm_env name="data_sync_ra_mbrx">
+    <parameters>
+        <parameter name="WIDTH" value="2"/>
+    </parameters>
+        <clock name="fast_clk"/>
+        <signals>
+        <signal name="slow_clk" width="1" direction="drv"/>
+        <signal name="fast_reset" width="1" direction="drv"/>
+        <signal name="slow_reset" width="1" direction="drv"/>
+        <signal name="Req_Src" width="1" direction="drv"/>
+        <signal name="fast_data" width="WIDTH" direction="drv"/>
+        <signal name="Req_Syn" width="1" direction="mon"/>
+        <signal name="slow_data" width="WIDTH" direction="mon"/>
+    </signals>
+    <dut>
+        <module_name>Data_Sync_RA_MBRX</module_name>
+        <instance_name>dut</instance_name>
+        <port dut_port="fast_clk" signal="fast_clk"/>
+        <port dut_port="slow_clk" signal="slow_clk"/>
+        <port dut_port="fast_reset" signal="fast_reset"/>
+        <port dut_port="slow_reset" signal="slow_reset"/>
+        <port dut_port="Req_Src" signal="Req_Src"/>
+        <port dut_port="Req_Syn" signal="Req_Syn"/>
+        <port dut_port="fast_data" signal="fast_data"/>
+        <port dut_port="slow_data" signal="slow_data"/>
+    </dut>
+    <env>
+        <has_scoreboard>true</has_scoreboard>
+    </env>
+</uvm_env>

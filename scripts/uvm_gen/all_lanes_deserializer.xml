@@ -1,0 +1,28 @@
+<uvm_env name="all_lanes_deserializers_mbrx">
+    <parameters>
+        <parameter name="FRAME_LENGTH" value="8"/>
+        <parameter name="NUM_LANES" value="16"/>
+        <parameter name="W_D_SIZE" value="128"/>
+    </parameters>
+        <clock name="CLK"/>
+        <signals>
+        <signal name="RST_n" width="1" direction="drv"/>
+        <signal name="Deserializer_EN1" width="1" direction="drv"/>
+        <signal name="Deserializer_EN2" width="1" direction="drv"/>
+        <signal name="Data_Lanes" width="NUM_LANES" direction="drv"/>
+        <signal name="All_Lanes" width="W_D_SIZE" direction="mon"/>
+    </signals>
+    <dut>
+        <module_name>All_Lanes_Deserializers_MBRX</module_name>
+        <instance_name>dut</instance_name>
+        <port dut_port="CLK" signal="CLK"/>
+        <port dut_port="RST_n" signal="RST_n"/>
+        <port dut_port="Deserializer_EN1" signal="Deserializer_EN1"/>
+        <port dut_port="Deserializer_EN2" signal="Deserializer_EN2"/>
+        <port dut_port="Data_Lanes" signal="Data_Lanes"/>
+        <port dut_port="All_Lanes" signal="All_Lanes"/>
+    </dut>
+    <env>
+        <has_scoreboard>true</has_scoreboard>
+    </env>
+</uvm_env>

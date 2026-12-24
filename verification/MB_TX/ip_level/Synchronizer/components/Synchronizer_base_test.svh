@@ -6,7 +6,7 @@ class Synchronizer_base_test extends uvm_test;
 
   Synchronizer_environment env;
   Synchronizer_env_cfg_obj env_cfg;
-    Synchronizer_base_sequence seq;
+  Synchronizer_base_sequence seq;
 
   function new(string name = "Synchronizer_base_test", uvm_component parent = null);
     super.new(name, parent);
