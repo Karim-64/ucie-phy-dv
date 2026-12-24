@@ -195,6 +195,15 @@ class sbtx_top_environment extends uvm_env;
       if (cfg.sbtx_top_has_sb_serial_agent)
         sb_serial_agt.agt_aport.connect(sb.sb_sb_serial_aexport);
       wr_control_env.wr_control_sbtx_pkt_aport.connect(sb.sb_wr_control_pkt_aexport);
+      decoder_env.decoder_uirb_aport.connect(sb.sb_dec_uirb_aexport);
+
+      // Connect master sequencers directly to top scoreboard
+      if (cfg.sbtx_top_has_ctrl_agent && cfg.active_passive_agents["ctrl"] == UVM_ACTIVE)
+        ctrl_agt.agt_seqr_aport.connect(sb.sb_ctrl_seqr_aexport);
+      if (cfg.sbtx_top_has_sbrx_sbinit_agent && cfg.active_passive_agents["sbrx_sbinit"] == UVM_ACTIVE)
+        sbrx_sbinit_agt.agt_seqr_aport.connect(sb.sb_sbrx_sbinit_seqr_aexport);
+      decoder_env.decoder_uirb_seqr_aport.connect(sb.sb_dec_uirb_seqr_aexport);
+      pe_env.pe_phy_seqr_aport.connect(sb.sb_pe_phy_seqr_aexport);
     end
 
     // Connect agents to coverage collector

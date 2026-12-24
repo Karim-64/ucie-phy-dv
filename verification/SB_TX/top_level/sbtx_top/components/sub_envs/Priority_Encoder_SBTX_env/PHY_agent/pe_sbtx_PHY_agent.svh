@@ -11,6 +11,7 @@ class pe_sbtx_PHY_agent extends uvm_agent;
   pe_sbtx_PHY_agt_cfg_obj cfg;
   pe_sbtx_PHY_drv_mon_cfg_obj drv_mon_cfg;
   uvm_analysis_port#(pe_sbtx_PHY_sequence_item) agt_aport;
+  uvm_analysis_port#(pe_sbtx_PHY_sequence_item) agt_seqr_aport;
 
   function new(string name = "pe_sbtx_PHY_agent", uvm_component parent = null);
     super.new(name, parent);
@@ -34,6 +35,7 @@ class pe_sbtx_PHY_agent extends uvm_agent;
 
     mon = pe_sbtx_PHY_monitor::type_id::create("mon", this);
     agt_aport = new("agt_aport", this);
+    agt_seqr_aport = new("agt_seqr_aport", this);
   endfunction
 
   function void connect_phase(uvm_phase phase);
@@ -41,6 +43,7 @@ class pe_sbtx_PHY_agent extends uvm_agent;
     if (cfg.is_active == UVM_ACTIVE) begin
       drv.seq_item_port.connect(seqr.seq_item_export);
       seqr.seqr_aport.connect(mon.mon_aimp);
+      seqr.seqr_aport.connect(agt_seqr_aport);
       mon.mon_aport.connect(seqr.seqr_aexport);
     end
     mon.mon_aport.connect(agt_aport);

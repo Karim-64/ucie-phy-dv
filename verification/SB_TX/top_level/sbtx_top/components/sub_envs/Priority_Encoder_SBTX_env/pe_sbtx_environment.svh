@@ -19,6 +19,7 @@ class pe_sbtx_environment extends uvm_env;
   uvm_analysis_export#(Decoder_SBTX_pe_sequence_item)    PE_Decoder_pe_aexport;
   uvm_analysis_export#(Decoder_SBTX_demux_sequence_item) PE_Decoder_demux_aexport;
   uvm_analysis_port#(pe_sbtx_D2D_sequence_item)          PE_Decoder_d2d_aport;
+  uvm_analysis_port#(pe_sbtx_PHY_sequence_item)          pe_phy_seqr_aport;
 
   function new(string name = "pe_sbtx_environment", uvm_component parent = null);
     super.new(name, parent);
@@ -30,6 +31,7 @@ class pe_sbtx_environment extends uvm_env;
     PE_Decoder_pe_aexport    = new("PE_Decoder_pe_aexport", this);
     PE_Decoder_demux_aexport = new("PE_Decoder_demux_aexport", this);
     PE_Decoder_d2d_aport     = new("PE_Decoder_d2d_aport", this);
+    pe_phy_seqr_aport        = new("pe_phy_seqr_aport", this);
 
     if (!uvm_config_db#(pe_sbtx_env_cfg_obj)::get(this, "", "cfg", cfg))
       `uvm_fatal("PE_SBTX_ENV", "pe_sbtx_env_cfg_obj not found in config_db for pe_sbtx_environment")
@@ -109,6 +111,9 @@ class pe_sbtx_environment extends uvm_env;
 
     if (cfg.pe_sbtx_has_D2D_agent)
       D2D_agt.agt_aport.connect(PE_Decoder_d2d_aport);
+
+    if (cfg.pe_sbtx_has_PHY_agent)
+      PHY_agt.agt_seqr_aport.connect(pe_phy_seqr_aport);
   endfunction
 endclass
 

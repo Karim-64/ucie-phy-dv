@@ -23,6 +23,8 @@ class Decoder_SBTX_environment extends uvm_env;
   uvm_analysis_port#(Decoder_SBTX_fifo_sequence_item) decoder_fifo_aport;
   uvm_analysis_port#(Decoder_SBTX_pe_sequence_item) decoder_pe_aport;
   uvm_analysis_port#(Decoder_SBTX_demux_sequence_item) decoder_demux_aport;
+  uvm_analysis_port#(Decoder_SBTX_uirb_sequence_item) decoder_uirb_aport;
+  uvm_analysis_port#(Decoder_SBTX_uirb_sequence_item) decoder_uirb_seqr_aport;
   uvm_analysis_export#(FIFO_SBTX_sequence_item) Decoder_FIFO_SBTX_aexport;
   uvm_analysis_export#(pe_sbtx_D2D_sequence_item) Decoder_PE_d2d_aexport;
   uvm_analysis_export#(sbtx_top_ctrl_sequence_item) Decoder_CTRL_aexport;
@@ -37,6 +39,8 @@ class Decoder_SBTX_environment extends uvm_env;
     decoder_fifo_aport = new("decoder_fifo_aport", this);
     decoder_pe_aport = new("decoder_pe_aport", this);
     decoder_demux_aport = new("decoder_demux_aport", this);
+    decoder_uirb_aport = new("decoder_uirb_aport", this);
+    decoder_uirb_seqr_aport = new("decoder_uirb_seqr_aport", this);
     Decoder_FIFO_SBTX_aexport = new("Decoder_FIFO_SBTX_aexport", this);
     Decoder_PE_d2d_aexport = new("Decoder_PE_d2d_aexport", this);
     Decoder_CTRL_aexport = new("Decoder_CTRL_aexport", this);
@@ -149,6 +153,11 @@ class Decoder_SBTX_environment extends uvm_env;
 
     if (cfg.Decoder_SBTX_has_demux_agent)
       demux_agt.agt_aport.connect(decoder_demux_aport);
+
+    if (cfg.Decoder_SBTX_has_uirb_agent) begin
+      uirb_agt.agt_aport.connect(decoder_uirb_aport);
+      uirb_agt.agt_seqr_aport.connect(decoder_uirb_seqr_aport);
+    end
 
     if (cfg.Decoder_SBTX_has_scoreboard) begin
       Decoder_FIFO_SBTX_aexport.connect(sb.sb_fifo_src_aexport);

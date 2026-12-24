@@ -11,6 +11,7 @@ class Decoder_SBTX_uirb_agent extends uvm_agent;
   Decoder_SBTX_uirb_agt_cfg_obj cfg;
   Decoder_SBTX_uirb_drv_mon_cfg_obj drv_mon_cfg;
   uvm_analysis_port#(Decoder_SBTX_uirb_sequence_item) agt_aport;
+  uvm_analysis_port#(Decoder_SBTX_uirb_sequence_item) agt_seqr_aport;
 
   uvm_analysis_export#(Decoder_SBTX_demux_sequence_item) demux_agt_aexp;
 
@@ -38,6 +39,7 @@ class Decoder_SBTX_uirb_agent extends uvm_agent;
 
     mon = Decoder_SBTX_uirb_monitor::type_id::create("mon", this);
     agt_aport = new("agt_aport", this);
+    agt_seqr_aport = new("agt_seqr_aport", this);
   endfunction
 
   function void connect_phase(uvm_phase phase);
@@ -45,6 +47,7 @@ class Decoder_SBTX_uirb_agent extends uvm_agent;
     if (cfg.is_active == UVM_ACTIVE) begin
       drv.seq_item_port.connect(seqr.seq_item_export);
       seqr.seqr_aport.connect(mon.mon_aimp);
+      seqr.seqr_aport.connect(agt_seqr_aport);
       mon.mon_aport.connect(seqr.seqr_aexport);
 
       demux_agt_aexp.connect(seqr.demux_seqr_aexp);

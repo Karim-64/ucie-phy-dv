@@ -11,6 +11,7 @@ class sbtx_top_ctrl_agent extends uvm_agent;
   sbtx_top_ctrl_agt_cfg_obj cfg;
   sbtx_top_ctrl_drv_mon_cfg_obj drv_mon_cfg;
   uvm_analysis_port#(sbtx_top_ctrl_sequence_item) agt_aport;
+  uvm_analysis_port#(sbtx_top_ctrl_sequence_item) agt_seqr_aport;
 
   function new(string name = "sbtx_top_ctrl_agent", uvm_component parent = null);
     super.new(name, parent);
@@ -34,6 +35,7 @@ class sbtx_top_ctrl_agent extends uvm_agent;
 
     mon = sbtx_top_ctrl_monitor::type_id::create("mon", this);
     agt_aport = new("agt_aport", this);
+    agt_seqr_aport = new("agt_seqr_aport", this);
   endfunction
 
   function void connect_phase(uvm_phase phase);
@@ -41,6 +43,7 @@ class sbtx_top_ctrl_agent extends uvm_agent;
     if (cfg.is_active == UVM_ACTIVE) begin
       drv.seq_item_port.connect(seqr.seq_item_export);
       seqr.seqr_aport.connect(mon.mon_aimp);
+      seqr.seqr_aport.connect(agt_seqr_aport);
       mon.mon_aport.connect(seqr.seqr_aexport);
     end
     mon.mon_aport.connect(agt_aport);
