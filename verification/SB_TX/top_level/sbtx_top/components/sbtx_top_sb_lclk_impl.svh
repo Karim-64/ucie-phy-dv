@@ -22,10 +22,31 @@
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::ctrl_mon_loop();
   sbtx_top_ctrl_sequence_item item;
+  bit any_increment = 1'b0;
+
   forever begin
-    sb_ctrl_mon_fifo.get(item);
-    // TODO [Step B1]
-  end
+		sb_ctrl_mon_fifo.get(item);
+		any_increment = 1'b0;
+		if (item.pl_cfg_crd === 1'b1) begin
+			act_rdi_crd_cnt++;
+			any_increment = 1'b1;
+		end
+		if (item.Pattern_Done_Synch === 1'b1) begin
+			act_pat_done_synch_cnt++;
+			any_increment = 1'b1;
+		end
+		if (item.UIE === 1'b1) begin
+			act_uie_cnt++;
+			any_increment = 1'b1;
+		end
+		if (item.Ser_Done === 1'b1) begin
+			ser_done_cnt++;
+			any_increment = 1'b1;
+		end
+
+		if (any_increment)
+			-> drain_ev;
+	end
 endtask
 
 // -----------------------------------------------------------------------------
@@ -38,9 +59,18 @@ endtask
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::sbrx_comp_mon_loop();
   sbtx_top_sbrx_comp_sequence_item item;
-  forever begin
+
+  // 0. Skip leading unknown Comp_Vld cycles (e.g. X at t=0) outside main loop
+  do begin
     sb_sbrx_comp_mon_fifo.get(item);
-    // TODO [Step B2]
+  end while ($isunknown(item.Comp_Vld));
+
+  forever begin
+    if (item.Comp_Vld === 1'b1) begin
+      act_comp_q.push_back(item.Completion_Message);
+      try_match_comp();
+    end
+    sb_sbrx_comp_mon_fifo.get(item);
   end
 endtask
 
@@ -53,7 +83,23 @@ endtask
 //       on mismatch: error_count++, `uvm_error with exp vs act hex
 // -----------------------------------------------------------------------------
 function void sbtx_top_scoreboard::try_match_comp();
-  // TODO [Step B2]
+  logic [DATA_WIDTH-1:0] exp_word;
+  logic [DATA_WIDTH-1:0] act_word;
+
+  while (exp_comp_q.size() > 0 && act_comp_q.size() > 0) begin
+    exp_word = exp_comp_q.pop_front();
+    act_word = act_comp_q.pop_front();
+
+    if (act_word === exp_word) begin
+      pass_count++;
+    end
+    else begin
+      error_count++;
+      `uvm_error("SBTX_SB", $sformatf(
+        "Completion mismatch: exp=0x%016h act=0x%016h", exp_word, act_word))
+    end
+    -> drain_ev;
+  end
 endfunction
 
 // -----------------------------------------------------------------------------
@@ -79,9 +125,151 @@ endfunction
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::d2d_input_loop();
   wr_control_sbtx_sequence_item item;
-  forever begin
+  logic [DATA_WIDTH-1:0] hdr;
+  bit first_item = 1'b1;
+
+  // 0. Skip leading unknown cycles (e.g. X at t=0) outside main loop
+  do begin
     sb_wr_control_pkt_fifo.get(item);
-    // TODO [Step B3]
+  end while ($isunknown(item.FIFO_WR) || $isunknown(item.UIE));
+
+  forever begin
+    if (first_item)
+      first_item = 1'b0;
+    else
+      sb_wr_control_pkt_fifo.get(item);
+
+    if(item.UIE === 1'b1) begin
+			exp_uie_cnt++;
+			-> drain_ev;
+			continue;
+		end
+		if(item.FIFO_WR !== 1'b1)
+			continue;
+
+		if(cur_state != ACTIVE) begin
+			// Remote D2D packets are only valid in ACTIVE state
+			// Completions don't return credits
+			if(item.Comp_Marker) begin
+				if(item.Data_Marker)
+					sb_wr_control_pkt_fifo.get(item); // ignored payload, no push
+				continue;
+			end
+			// UR completion for remote RARs
+			else if(item.Reg_Acc_Marker && item.Interface_Message[58]) begin
+				exp_comp_q.push_back(format_ur_comp(item.Interface_Message));
+				exp_comp_q.push_back(item.Interface_Message);
+				if(item.Data_Marker)
+					sb_wr_control_pkt_fifo.get(item); // ignored payload, no push
+				exp_rdi_crd_cnt++;
+				try_match_comp();
+			end
+			// Discarded remote non-RAR requests still consume payload & return credit
+			else if(item.Interface_Message[58]) begin
+				if(item.Data_Marker)
+					sb_wr_control_pkt_fifo.get(item); // ignored payload, no push
+				exp_rdi_crd_cnt++;
+				-> drain_ev;
+			end
+		end
+		else begin // ACTIVE state
+			// Remote D2D packets (Req / Compl / Remote RAR)
+			if(item.Interface_Message[58]) begin
+				if(item.Comp_Marker) begin
+					if(item.Data_Marker) begin
+						hdr = item.Interface_Message;
+						sb_wr_control_pkt_fifo.get(item);
+						exp_d2d_compl_q.push_back('{
+							header   : hdr,
+							data     : item.Interface_Message,
+							has_data : 1'b1,
+							emit_time: $realtime,
+							src_tag  : D2D_COMPL_PKT
+						});
+					end
+					else begin
+						exp_d2d_compl_q.push_back('{
+							header   : item.Interface_Message,
+							data     : '0,
+							has_data : 1'b0,
+							emit_time: $realtime,
+							src_tag  : D2D_COMPL_PKT
+						});
+					end
+					// no credit increment
+					try_match_sb();
+				end
+				else if(item.Req_Resp_Marker) begin
+					if(item.Data_Marker) begin
+						hdr = item.Interface_Message;
+						sb_wr_control_pkt_fifo.get(item);
+						exp_d2d_req_q.push_back('{
+							header   : hdr,
+							data     : item.Interface_Message,
+							has_data : 1'b1,
+							emit_time: $realtime,
+							src_tag  : D2D_REQ_PKT
+						});
+					end
+					else begin
+						exp_d2d_req_q.push_back('{
+							header   : item.Interface_Message,
+							data     : '0,
+							has_data : 1'b0,
+							emit_time: $realtime,
+							src_tag  : D2D_REQ_PKT
+						});
+					end
+					exp_rdi_crd_cnt++;
+					try_match_sb();
+				end
+				else if(item.Reg_Acc_Marker) begin
+					if(item.Data_Marker) begin
+						hdr = item.Interface_Message;
+						sb_wr_control_pkt_fifo.get(item);
+						exp_d2d_rar_q.push_back('{
+							header   : hdr,
+							data     : item.Interface_Message,
+							has_data : 1'b1,
+							emit_time: $realtime,
+							src_tag  : D2D_RAR_PKT
+						});
+					end
+					else begin
+						exp_d2d_rar_q.push_back('{
+							header   : item.Interface_Message,
+							data     : '0,
+							has_data : 1'b0,
+							emit_time: $realtime,
+							src_tag  : D2D_RAR_PKT
+						});
+					end
+					exp_rdi_crd_cnt++;
+					try_match_sb();
+				end
+			end
+		end
+
+		// Local UIRB RARs served in ACTIVE/non-ACTIVE states
+		if(item.Reg_Acc_Marker && !item.Interface_Message[58]) begin
+			uirb_req_t uirb_req;
+			uirb_req.is_rd     = (item.Interface_Message[4:0] inside {rar_reads});
+			uirb_req.is_wr     = (item.Interface_Message[4:0] inside {rar_writes});
+			uirb_req.addr      = item.Interface_Message[55:32];
+			uirb_req.be        = item.Interface_Message[21:14];
+			uirb_req.orig_hdr  = item.Interface_Message;
+			uirb_req.emit_time = $realtime;
+			if(uirb_req.is_wr && item.Data_Marker) begin
+				sb_wr_control_pkt_fifo.get(item);
+				uirb_req.data = item.Interface_Message;
+			end
+			else begin
+				uirb_req.data = '0;
+			end
+			exp_uirb_req_q.push_back(uirb_req);
+			pending_rar_q.push_back(uirb_req);
+			try_match_uirb();
+		end
   end
 endtask
 
@@ -93,8 +281,28 @@ endtask
 //     preserve tag, recompute cp/dp parity bits per Decoder_SBTX.sv
 // -----------------------------------------------------------------------------
 function logic [DATA_WIDTH-1:0] sbtx_top_scoreboard::format_ur_comp(logic [DATA_WIDTH-1:0] req_hdr);
-  // TODO [Step B3]
-  return '0;
+  sb_rar_hdr_s  input_value;
+  sb_cmpl_hdr_s cmpl_hdr;
+  logic ep, cr, dp;
+
+  input_value = sb_rar_hdr_s'(req_hdr);
+  cmpl_hdr    = '0;
+  ep          = 1'b0;
+  cr          = 1'b1;
+  dp          = ^input_value;
+
+  cmpl_hdr.opcode = SB_CMPL_WITH_64B_DATA;
+  cmpl_hdr.rsvd0  = {8'b0, ep};
+  cmpl_hdr.be     = input_value.be;
+  cmpl_hdr.tag    = input_value.tag;
+  cmpl_hdr.status = UR;
+  cmpl_hdr.rsvd2  = {cr, 2'b0};
+  cmpl_hdr.cp     = ^{cmpl_hdr.status,
+                      cmpl_hdr.tag, cmpl_hdr.be,
+                      cmpl_hdr.opcode, ep, cr};
+  cmpl_hdr.dp     = dp;
+
+  return cmpl_hdr;
 endfunction
 
 // -----------------------------------------------------------------------------
@@ -107,9 +315,30 @@ endfunction
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::uirb_mon_loop();
   Decoder_SBTX_uirb_sequence_item item;
+  uirb_req_t act_req;
+
+	// // Drop first cycle unknowns (e.g. X at t=0)
+	// sb_uirb_mon_fifo.get(item);
+	// if ($isunknown(item.uirb_rd_en) || $isunknown(item.uirb_wr_en))
+	// 	continue;
+	
   forever begin
     sb_uirb_mon_fifo.get(item);
-    // TODO [Step B4]
+		// Undriven yet
+    if ($isunknown(item.uirb_rd_en) || $isunknown(item.uirb_wr_en)) 
+      continue;
+
+    if (item.uirb_rd_en === 1'b1 || item.uirb_wr_en === 1'b1) begin
+      act_req.is_rd     = (item.uirb_rd_en === 1'b1);
+      act_req.is_wr     = (item.uirb_wr_en === 1'b1);
+      act_req.addr      = item.uirb_addr;
+      act_req.be        = item.uirb_be;
+      act_req.data      = act_req.is_wr ? item.uirb_data : '0;
+      act_req.orig_hdr  = '0;
+      act_req.emit_time = $realtime;
+      act_uirb_req_q.push_back(act_req);
+      try_match_uirb();
+    end
   end
 endtask
 
@@ -125,9 +354,55 @@ endtask
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::uirb_seqr_loop();
   Decoder_SBTX_uirb_sequence_item item;
+  uirb_req_t    req;
+  sb_rar_hdr_s  input_value;
+  sb_cmpl_hdr_s cmpl_hdr;
+  sb_opcode_e   comp_op;
+  logic         ep, cr, dp;
+
   forever begin
     sb_dec_uirb_seqr_fifo.get(item);
-    // TODO [Step B4]
+    if (item.uirb_done === 1'b1) begin
+      if (pending_rar_q.size() == 0) begin
+        error_count++;
+        `uvm_error("SBTX_SB", "Observed uirb_done with empty pending_rar_q")
+        continue;
+      end
+
+      req         = pending_rar_q.pop_front();
+      input_value = sb_rar_hdr_s'(req.orig_hdr);
+      cmpl_hdr    = '0;
+      ep          = 1'b0;
+      cr          = 1'b0;
+
+      if (req.is_wr) begin
+        comp_op = SB_CMPL_NO_DATA;
+        dp      = 1'b0;
+      end
+      else begin
+        comp_op = req.orig_hdr[3] ? SB_CMPL_WITH_64B_DATA : SB_CMPL_WITH_32B_DATA;
+        dp      = ^item.uirb_resp;
+      end
+
+      cmpl_hdr.opcode = comp_op;
+      cmpl_hdr.rsvd0  = {8'b0, ep};
+      cmpl_hdr.be     = input_value.be;
+      cmpl_hdr.tag    = input_value.tag;
+      cmpl_hdr.status = SC;
+      cmpl_hdr.rsvd2  = {cr, 2'b0};
+      cmpl_hdr.cp     = ^{cmpl_hdr.status,
+                          cmpl_hdr.tag, cmpl_hdr.be,
+                          cmpl_hdr.opcode, ep, cr};
+      cmpl_hdr.dp     = dp;
+
+      exp_comp_q.push_back(cmpl_hdr);
+      if (req.is_rd)
+        exp_comp_q.push_back(item.uirb_resp);
+
+      exp_rdi_crd_cnt++;
+      -> drain_ev;
+      try_match_comp();
+    end
   end
 endtask
 
@@ -140,7 +415,32 @@ endtask
 //       on mismatch: error_count++, `uvm_error with exp vs act fields
 // -----------------------------------------------------------------------------
 function void sbtx_top_scoreboard::try_match_uirb();
-  // TODO [Step B4]
+  uirb_req_t exp_req;
+  uirb_req_t act_req;
+  bit        match;
+
+  while (exp_uirb_req_q.size() > 0 && act_uirb_req_q.size() > 0) begin
+    exp_req = exp_uirb_req_q.pop_front();
+    act_req = act_uirb_req_q.pop_front();
+
+    match = (act_req.is_rd === exp_req.is_rd) &&
+            (act_req.is_wr === exp_req.is_wr) &&
+            (act_req.addr  === exp_req.addr)  &&
+            (act_req.be    === exp_req.be)    &&
+            (!exp_req.is_wr || (act_req.data === exp_req.data));
+
+    if (match) begin
+      pass_count++;
+    end
+    else begin
+      error_count++;
+      `uvm_error("SBTX_SB", $sformatf(
+        "UIRB mismatch: exp(rd=%0b wr=%0b addr=0x%06h be=0x%02h data=0x%016h) act(rd=%0b wr=%0b addr=0x%06h be=0x%02h data=0x%016h)",
+        exp_req.is_rd, exp_req.is_wr, exp_req.addr, exp_req.be, exp_req.data,
+        act_req.is_rd, act_req.is_wr, act_req.addr, act_req.be, act_req.data))
+    end
+    -> drain_ev;
+  end
 endfunction
 
 `endif // SBTX_TOP_SB_LCLK_IMPL_SVH
