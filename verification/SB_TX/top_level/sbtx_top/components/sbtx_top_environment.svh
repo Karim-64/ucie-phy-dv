@@ -7,6 +7,7 @@ class sbtx_top_environment extends uvm_env;
   // main_env agents 
   sbtx_top_ctrl_agent ctrl_agt;
   sbtx_top_sbrx_sbinit_agent sbrx_sbinit_agt;
+  sbtx_top_sbrx_comp_agent sbrx_comp_agt;
   sbtx_top_sb_serial_agent sb_serial_agt;
 
   // main_env components
@@ -25,6 +26,7 @@ class sbtx_top_environment extends uvm_env;
   sbtx_top_env_cfg_obj cfg;
   sbtx_top_ctrl_agt_cfg_obj ctrl_agt_cfg;
   sbtx_top_sbrx_sbinit_agt_cfg_obj sbrx_sbinit_agt_cfg;
+  sbtx_top_sbrx_comp_agt_cfg_obj sbrx_comp_agt_cfg;
   sbtx_top_sb_serial_agt_cfg_obj sb_serial_agt_cfg;
 
   // sub_env cfg_objects
@@ -64,6 +66,17 @@ class sbtx_top_environment extends uvm_env;
 
       uvm_config_db#(sbtx_top_sbrx_sbinit_agt_cfg_obj)::set(this, "sbrx_sbinit_agt", "cfg", sbrx_sbinit_agt_cfg);
       sbrx_sbinit_agt = sbtx_top_sbrx_sbinit_agent::type_id::create("sbrx_sbinit_agt", this);
+    end
+
+    // ---- sbrx_comp Agent ----
+    if (cfg.sbtx_top_has_sbrx_comp_agent) begin
+      sbrx_comp_agt_cfg = sbtx_top_sbrx_comp_agt_cfg_obj::type_id::create("sbrx_comp_agt_cfg");
+      sbrx_comp_agt_cfg.sbtx_top_vif = cfg.sbrx_comp_vif;
+      sbrx_comp_agt_cfg.is_active = cfg.active_passive_agents["sbrx_comp"];
+      sbrx_comp_agt_cfg.sbtx_top_sbrx_comp_has_monitor = 1;
+
+      uvm_config_db#(sbtx_top_sbrx_comp_agt_cfg_obj)::set(this, "sbrx_comp_agt", "cfg", sbrx_comp_agt_cfg);
+      sbrx_comp_agt = sbtx_top_sbrx_comp_agent::type_id::create("sbrx_comp_agt", this);
     end
 
     // ---- sb_serial Agent ----
@@ -189,13 +202,15 @@ class sbtx_top_environment extends uvm_env;
     // Connect agents to scoreboard
     if (cfg.sbtx_top_has_scoreboard) begin
       if (cfg.sbtx_top_has_ctrl_agent)
-        ctrl_agt.agt_aport.connect(sb.sb_ctrl_aexport);
+        ctrl_agt.agt_aport.connect(sb.sb_ctrl_mon_aexport);
       if (cfg.sbtx_top_has_sbrx_sbinit_agent)
-        sbrx_sbinit_agt.agt_aport.connect(sb.sb_sbrx_sbinit_aexport);
+        sbrx_sbinit_agt.agt_aport.connect(sb.sb_sbrx_mon_aexport);
+      if (cfg.sbtx_top_has_sbrx_comp_agent)
+        sbrx_comp_agt.agt_aport.connect(sb.sb_sbrx_comp_mon_aexport);
       if (cfg.sbtx_top_has_sb_serial_agent)
-        sb_serial_agt.agt_aport.connect(sb.sb_sb_serial_aexport);
+        sb_serial_agt.agt_aport.connect(sb.sb_sb_serial_mon_aexport);
       wr_control_env.wr_control_sbtx_pkt_aport.connect(sb.sb_wr_control_pkt_aexport);
-      decoder_env.decoder_uirb_aport.connect(sb.sb_dec_uirb_aexport);
+      decoder_env.decoder_uirb_aport.connect(sb.sb_uirb_mon_aexport);
 
       // Connect master sequencers directly to top scoreboard
       if (cfg.sbtx_top_has_ctrl_agent && cfg.active_passive_agents["ctrl"] == UVM_ACTIVE)
@@ -212,6 +227,8 @@ class sbtx_top_environment extends uvm_env;
         ctrl_agt.agt_aport.connect(cov.ctrl_imp);
       if (cfg.sbtx_top_has_sbrx_sbinit_agent)
         sbrx_sbinit_agt.agt_aport.connect(cov.sbrx_sbinit_imp);
+      if (cfg.sbtx_top_has_sbrx_comp_agent)
+        sbrx_comp_agt.agt_aport.connect(cov.sbrx_comp_imp);
     end
 
     // Connect master monitors to slaves scoreboards

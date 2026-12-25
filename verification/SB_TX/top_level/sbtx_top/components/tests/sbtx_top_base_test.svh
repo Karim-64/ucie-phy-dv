@@ -19,11 +19,13 @@ class sbtx_top_base_test extends uvm_test;
     env_cfg = sbtx_top_env_cfg_obj::type_id::create("env_cfg");
     env_cfg.sbtx_top_has_ctrl_agent        = 1'b1;
     env_cfg.sbtx_top_has_sbrx_sbinit_agent = 1'b1;
+    env_cfg.sbtx_top_has_sbrx_comp_agent   = 1'b1;
     env_cfg.sbtx_top_has_sb_serial_agent   = 1'b1;
     env_cfg.sbtx_top_has_scoreboard        = 1'b1;
     env_cfg.sbtx_top_has_coverage          = 1'b1;
     env_cfg.active_passive_agents["ctrl"]        = UVM_ACTIVE;
     env_cfg.active_passive_agents["sbrx_sbinit"] = UVM_ACTIVE;
+    env_cfg.active_passive_agents["sbrx_comp"]   = UVM_PASSIVE;
     env_cfg.active_passive_agents["sb_serial"]   = UVM_PASSIVE;
     env_cfg.enable_ip_envs                 = 1'b1;
 
@@ -33,6 +35,9 @@ class sbtx_top_base_test extends uvm_test;
 
     if (!uvm_config_db#(virtual sbtx_top_sbrx_if#(NC, FIFO_DEPTH, DATA_WIDTH))::get(this, "", "SBTX_TOP_SBRX_SBINIT_VIF", env_cfg.sbrx_sbinit_vif))
       `uvm_fatal("SBTX_TOP_TEST", "SBTX_TOP_SBRX_SBINIT_VIF not found in config_db")
+
+    if (!uvm_config_db#(virtual sbtx_top_sbrx_comp_if#(NC, FIFO_DEPTH, DATA_WIDTH))::get(this, "", "SBTX_TOP_SBRX_COMP_VIF", env_cfg.sbrx_comp_vif))
+      `uvm_fatal("SBTX_TOP_TEST", "SBTX_TOP_SBRX_COMP_VIF not found in config_db")
 
     if (!uvm_config_db#(virtual sbtx_top_sb_serial_if#(NC, FIFO_DEPTH, DATA_WIDTH))::get(this, "", "SBTX_TOP_SB_SERIAL_VIF", env_cfg.sb_serial_vif))
       `uvm_fatal("SBTX_TOP_TEST", "SBTX_TOP_SB_SERIAL_VIF not found in config_db")

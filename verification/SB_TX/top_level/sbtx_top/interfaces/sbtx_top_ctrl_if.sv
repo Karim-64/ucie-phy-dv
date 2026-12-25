@@ -14,8 +14,6 @@ interface sbtx_top_ctrl_if #(
   wire logic PHY_Resend_Req;
   wire logic Pattern_Done_Synch;
   wire logic Ser_Done;
-  wire logic Comp_Vld;
-  wire logic [DATA_WIDTH-1:0] Completion_Message;
 
   clocking drv_cb @(posedge LCLK);
     // signals driven by the driver
@@ -36,7 +34,5 @@ interface sbtx_top_ctrl_if #(
     input  PHY_Resend_Req;
     input  Pattern_Done_Synch;
     input  Ser_Done;
-    input  Comp_Vld;
-    input  Completion_Message;
   endclocking
 endinterface : sbtx_top_ctrl_if

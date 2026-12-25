@@ -26,6 +26,7 @@ module tb_top();
   // Interface instantiations for agents 
   sbtx_top_ctrl_if      #(.NC(NC), .FIFO_DEPTH(FIFO_DEPTH), .DATA_WIDTH(DATA_WIDTH)) ctrl_if (.LCLK(LCLK));
   sbtx_top_sbrx_if      #(.NC(NC), .FIFO_DEPTH(FIFO_DEPTH), .DATA_WIDTH(DATA_WIDTH)) sbrx_if (.SBCLK(SBCLK));
+  sbtx_top_sbrx_comp_if #(.NC(NC), .FIFO_DEPTH(FIFO_DEPTH), .DATA_WIDTH(DATA_WIDTH)) sbrx_comp_if (.LCLK(LCLK));
   sbtx_top_sb_serial_if #(.NC(NC), .FIFO_DEPTH(FIFO_DEPTH), .DATA_WIDTH(DATA_WIDTH)) sb_serial_if (.SBCLK(SBCLK));
 
   // Interface instantiations for active/reactive sub_envs (boundary)
@@ -76,8 +77,8 @@ module tb_top();
     .SBTX_CLK(sb_serial_if.SBTX_CLK),
     .SBTX_DATA(sb_serial_if.SBTX_DATA),
 
-    .Comp_Vld(ctrl_if.Comp_Vld),
-    .Completion_Message(ctrl_if.Completion_Message),
+    .Comp_Vld(sbrx_comp_if.Comp_Vld),
+    .Completion_Message(sbrx_comp_if.Completion_Message),
 
     .Pattern_Done_Synch(ctrl_if.Pattern_Done_Synch),
     .Ser_Done(ctrl_if.Ser_Done),
@@ -211,6 +212,8 @@ module tb_top();
         null, "uvm_test_top", "SBTX_TOP_CTRL_VIF", ctrl_if);
     uvm_config_db#(virtual sbtx_top_sbrx_if#(NC, FIFO_DEPTH, DATA_WIDTH))::set(
         null, "uvm_test_top", "SBTX_TOP_SBRX_SBINIT_VIF", sbrx_if);
+    uvm_config_db#(virtual sbtx_top_sbrx_comp_if#(NC, FIFO_DEPTH, DATA_WIDTH))::set(
+        null, "uvm_test_top", "SBTX_TOP_SBRX_COMP_VIF", sbrx_comp_if);
     uvm_config_db#(virtual sbtx_top_sb_serial_if#(NC, FIFO_DEPTH, DATA_WIDTH))::set(
         null, "uvm_test_top", "SBTX_TOP_SB_SERIAL_VIF", sb_serial_if);
 

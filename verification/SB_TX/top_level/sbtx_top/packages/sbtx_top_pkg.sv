@@ -42,9 +42,11 @@ package sbtx_top_pkg;
   // Top-level new agents
   `include "cfg_obj/sbtx_top_ctrl_drv_mon_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_sbrx_sbinit_drv_mon_cfg_obj.svh"
+  `include "cfg_obj/sbtx_top_sbrx_comp_drv_mon_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_sb_serial_drv_mon_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_ctrl_agt_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_sbrx_sbinit_agt_cfg_obj.svh"
+  `include "cfg_obj/sbtx_top_sbrx_comp_agt_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_sb_serial_agt_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_env_cfg_obj.svh"
 
@@ -93,6 +95,7 @@ package sbtx_top_pkg;
   // ---------------------------------------------------------------------------
   `include "sequences/sequence_items/sbtx_top_ctrl_sequence_item.svh"
   `include "sequences/sequence_items/sbtx_top_sbrx_sbinit_sequence_item.svh"
+  `include "sequences/sequence_items/sbtx_top_sbrx_comp_sequence_item.svh"
   `include "sequences/sequence_items/sbtx_top_sb_serial_sequence_item.svh"
 
   `include "sequences/sequence_items/wr_control_sbtx_sequence_item.svh"
@@ -142,6 +145,7 @@ package sbtx_top_pkg;
   `include "components/agents/ctrl_agent/sbtx_top_ctrl_monitor.svh"
   `include "components/agents/sbrx_sbinit_agent/sbtx_top_sbrx_sbinit_driver.svh"
   `include "components/agents/sbrx_sbinit_agent/sbtx_top_sbrx_sbinit_monitor.svh"
+  `include "components/agents/sbrx_comp_agent/sbtx_top_sbrx_comp_monitor.svh"
   `include "components/agents/sb_serial_agent/sbtx_top_sb_serial_monitor.svh"
 
   // Sub-env drivers & monitors
@@ -176,6 +180,7 @@ package sbtx_top_pkg;
   // Top-level new agents
   `include "components/agents/ctrl_agent/sbtx_top_ctrl_agent.svh"
   `include "components/agents/sbrx_sbinit_agent/sbtx_top_sbrx_sbinit_agent.svh"
+  `include "components/agents/sbrx_comp_agent/sbtx_top_sbrx_comp_agent.svh"
   `include "components/agents/sb_serial_agent/sbtx_top_sb_serial_agent.svh"
 
   // Sub-env agents

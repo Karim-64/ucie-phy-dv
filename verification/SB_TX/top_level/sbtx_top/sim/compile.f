@@ -35,6 +35,7 @@
 # 2. Interfaces
 ../interfaces/sbtx_top_ctrl_if.sv
 ../interfaces/sbtx_top_sbrx_if.sv
+../interfaces/sbtx_top_sbrx_comp_if.sv
 ../interfaces/sbtx_top_sb_serial_if.sv
 ../interfaces/wr_control_sbtx_if.sv
 ../interfaces/fifo_sbtx_if.sv

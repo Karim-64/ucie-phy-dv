@@ -60,8 +60,6 @@ class sbtx_top_ctrl_monitor extends uvm_monitor;
       seq_item.PHY_Resend_Req <= cfg.sbtx_top_vif.mon_cb.PHY_Resend_Req;
       seq_item.Pattern_Done_Synch <= cfg.sbtx_top_vif.mon_cb.Pattern_Done_Synch;
       seq_item.Ser_Done <= cfg.sbtx_top_vif.mon_cb.Ser_Done;
-      seq_item.Comp_Vld <= cfg.sbtx_top_vif.mon_cb.Comp_Vld;
-      seq_item.Completion_Message <= cfg.sbtx_top_vif.mon_cb.Completion_Message;
       ->> nba_done;
       @(nba_done);
       mon_aport.write(seq_item);
