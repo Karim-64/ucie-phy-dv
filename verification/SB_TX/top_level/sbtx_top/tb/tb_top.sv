@@ -35,7 +35,15 @@ module tb_top();
   wire [NC-1:0]       lp_cfg_w;
   wire                phy_resend_req_w;
   Decoder_SBTX_uirb_if #(.NC(NC))                 decoder_uirb_if   (.clk(LCLK));
-  pe_sbtx_in_if        #(.DATA_WIDTH(DATA_WIDTH)) pe_sbtx_in_phy_if (.clk(LCLK), .rst_n(ctrl_if.RST_n), .en(), .data_marker(), .comp_marker(), .data(), .resend_req(phy_resend_req_w));
+  pe_sbtx_in_if #(.DATA_WIDTH(DATA_WIDTH)) pe_sbtx_in_phy_if (
+    .clk(LCLK),
+    .rst_n(ctrl_if.RST_n), 
+    .en(), 
+    .data_marker(), 
+    .comp_marker(), 
+    .data(), 
+    .resend_req(phy_resend_req_w)
+  );
 
   // Mirror PE backpressure onto ctrl_if so top_status_out_mon observes it
   assign ctrl_if.PHY_Resend_Req = phy_resend_req_w;

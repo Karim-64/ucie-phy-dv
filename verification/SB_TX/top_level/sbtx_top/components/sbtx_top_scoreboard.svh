@@ -30,7 +30,9 @@ class sbtx_top_scoreboard extends uvm_scoreboard;
 
   // Atomic 1-word (64b) or 2-word (128b) packet wrapper for SBTX_DATA
   typedef struct {
-    logic [DATA_WIDTH-1:0] words[$];  // 1 word (64b) or 2 words (128b)
+    logic [DATA_WIDTH-1:0] header;  
+    logic [DATA_WIDTH-1:0] data;
+    bit                    has_data;  
     realtime               emit_time; // arrival time at scoreboard (for debug)
     packet_type_e          src_tag;   // PHY_PKT / D2D_COMPL_PKT / D2D_REQ_PKT / D2D_RAR_PKT
   } sb_pkt_t;
@@ -84,6 +86,9 @@ class sbtx_top_scoreboard extends uvm_scoreboard;
   LTSM_state_e cur_state;
   bit          cur_send_pattern;
   bit          cur_progress_stop;
+  bit          in_reset;           // maintained by ctrl_seqr_loop (sole RST_n driver)
+  realtime     reset_enter_time;   // timestamp when cur_state entered RESET (guards in-flight serial frames)
+  bit          allow_inflight_oor; // allows an in-flight SBINIT_OUT_OF_RST_WORD after leaving SBINIT
 
   // SBINIT bring-up state (Track A)
   bit          pat_detected_seen;
@@ -116,7 +121,7 @@ class sbtx_top_scoreboard extends uvm_scoreboard;
 
   // --- Per-Signal Status Counters ---
   int exp_pat_done_cnt,  act_pat_done_cnt;   // Track A (SBCLK: Pattern_Done)
-  int exp_pat_synch_cnt, act_pat_synch_cnt;  // Track A exp / Track B act (LCLK: Pattern_Done_Synch)
+  int exp_pat_done_synch_cnt, act_pat_done_synch_cnt;  // Track A exp / Track B act (LCLK: Pattern_Done_Synch)
   int exp_rdi_crd_cnt,   act_rdi_crd_cnt;    // Track B (LCLK: pl_cfg_crd)
   int exp_uie_cnt,       act_uie_cnt;        // Track B (LCLK: UIE)
   int ser_done_cnt;                          // Track B (LCLK: Ser_Done pulses observed)

@@ -41,8 +41,8 @@ class sbtx_top_sb_serial_monitor extends uvm_monitor;
       if (bit_cnt == DATA_WIDTH) begin
         seq_item = sbtx_top_sb_serial_sequence_item::type_id::create("seq_item");
         seq_item.data      <= shift_reg;
-        seq_item.SBTX_CLK  <= 1'b1;
-        seq_item.SBTX_DATA <= cfg.sbtx_top_vif.SBTX_DATA;
+        // seq_item.SBTX_CLK  <= 1'b1;
+        // seq_item.SBTX_DATA <= cfg.sbtx_top_vif.SBTX_DATA;
         ->> nba_done;
         @(nba_done);
         mon_aport.write(seq_item);

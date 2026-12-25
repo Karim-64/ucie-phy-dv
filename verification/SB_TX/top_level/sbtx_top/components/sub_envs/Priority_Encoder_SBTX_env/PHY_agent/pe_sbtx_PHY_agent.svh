@@ -43,8 +43,9 @@ class pe_sbtx_PHY_agent extends uvm_agent;
     if (cfg.is_active == UVM_ACTIVE) begin
       drv.seq_item_port.connect(seqr.seq_item_export);
       seqr.seqr_aport.connect(mon.mon_aimp);
-      seqr.seqr_aport.connect(agt_seqr_aport);
+      seqr.seqr_sb_aport.connect(agt_seqr_aport);
       mon.mon_aport.connect(seqr.seqr_aexport);
+      mon.mon_aport.connect(seqr.mon_resp_imp);
     end
     mon.mon_aport.connect(agt_aport);
   endfunction
