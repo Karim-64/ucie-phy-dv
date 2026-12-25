@@ -25,15 +25,30 @@ class sbtx_top_sb_serial_monitor extends uvm_monitor;
 
   task run_phase(uvm_phase phase);
     event nba_done;
+    logic [DATA_WIDTH-1:0] shift_reg;
+    int unsigned           bit_cnt;
+
     super.run_phase(phase);
+    shift_reg = '0;
+    bit_cnt   = 0;
+
     forever begin
-      seq_item = sbtx_top_sb_serial_sequence_item::type_id::create("seq_item");
-      @(cfg.sbtx_top_vif.mon_cb);
-      seq_item.SBTX_CLK <= cfg.sbtx_top_vif.mon_cb.SBTX_CLK;
-      seq_item.SBTX_DATA <= cfg.sbtx_top_vif.mon_cb.SBTX_DATA;
-      ->> nba_done;
-      @(nba_done);
-      mon_aport.write(seq_item);
+      @(posedge cfg.sbtx_top_vif.SBTX_CLK);
+      // Sample LSB-first on each active SBTX_CLK pulse
+      shift_reg[bit_cnt] = cfg.sbtx_top_vif.SBTX_DATA;
+      bit_cnt++;
+
+      if (bit_cnt == DATA_WIDTH) begin
+        seq_item = sbtx_top_sb_serial_sequence_item::type_id::create("seq_item");
+        seq_item.data      <= shift_reg;
+        seq_item.SBTX_CLK  <= 1'b1;
+        seq_item.SBTX_DATA <= cfg.sbtx_top_vif.SBTX_DATA;
+        ->> nba_done;
+        @(nba_done);
+        mon_aport.write(seq_item);
+        shift_reg = '0;
+        bit_cnt   = 0;
+      end
     end
   endtask
 endclass
