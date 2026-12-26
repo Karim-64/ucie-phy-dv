@@ -200,14 +200,19 @@ package sbtx_top_pkg;
   // Sequences
   // ---------------------------------------------------------------------------
   `include "sequences/ctrl_seqs/sbtx_top_ctrl_base_seq.svh"
+  `include "sequences/ctrl_seqs/sbtx_top_ctrl_seq_lib.svh"
   `include "sequences/ctrl_seqs/sbtx_top_ctrl_cfg_seq.svh"
   `include "sequences/sbrx_sbinit_seqs/sbtx_top_sbrx_sbinit_base_seq.svh"
+  `include "sequences/sbrx_sbinit_seqs/sbtx_top_sbrx_seq_lib.svh"
   `include "sequences/sbrx_sbinit_seqs/sbtx_top_sbrx_cfg_seq.svh"
   `include "sequences/wr_control_seqs/wr_control_sbtx_base_sequence.svh"
+  `include "sequences/wr_control_seqs/sbtx_top_d2d_seq_lib.svh"
   `include "sequences/wr_control_seqs/sbtx_top_d2d_cfg_seq.svh"
   `include "sequences/uirb_seqs/Decoder_SBTX_uirb_base_seq.svh"
+  `include "sequences/uirb_seqs/sbtx_top_uirb_seq_lib.svh"
   `include "sequences/uirb_seqs/sbtx_top_uirb_reactive_seq.svh"
   `include "sequences/phy_seqs/pe_sbtx_PHY_base_seq.svh"
+  `include "sequences/phy_seqs/sbtx_top_phy_seq_lib.svh"
   `include "sequences/phy_seqs/sbtx_top_phy_cfg_seq.svh"
   `include "sequences/sbtx_top_vseq.svh"
   `include "sequences/sbtx_top_sanity_vseq.svh"
@@ -248,5 +253,6 @@ package sbtx_top_pkg;
   `include "components/tests/sbtx_top_base_test.svh"
   `include "components/tests/sbtx_top_sanity_test.svh"
   `include "components/tests/sbtx_top_rdi_all_opcodes_cr_test.svh"
+  `include "components/tests/sbtx_sbinit_full_flow_test.svh"
 
 endpackage : sbtx_top_pkg
