@@ -12,7 +12,7 @@
 // =============================================================================
 
 // -----------------------------------------------------------------------------
-// Tracks RST_n, cur_state, cur_send_pattern, cur_progress_stop
+// ctrl_seqr_loop: tracks RST_n, LTSM state, Send_Pattern, and Progress_Stop.
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::ctrl_seqr_loop();
   sbtx_top_ctrl_sequence_item item;
@@ -54,7 +54,7 @@ task sbtx_top_scoreboard::ctrl_seqr_loop();
 endtask
 
 // -----------------------------------------------------------------------------
-// [Step A2] SBRX SBINIT Sequencer Predictor (SBCLK)
+// sbrx_seqr_loop: tracks SB_RST_n and arms expected Pattern_Done/Synch counts.
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::sbrx_seqr_loop();
   sbtx_top_sbrx_sbinit_sequence_item item;
@@ -84,7 +84,7 @@ task sbtx_top_scoreboard::sbrx_seqr_loop();
 endtask
 
 // -----------------------------------------------------------------------------
-// [Step A2] SBRX SBINIT Monitor Checker (SBCLK)
+// sbrx_mon_loop: counts observed SBCLK Pattern_Done pulses and checks bounds.
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::sbrx_mon_loop();
   sbtx_top_sbrx_sbinit_sequence_item item;
@@ -109,7 +109,7 @@ task sbtx_top_scoreboard::sbrx_mon_loop();
 endtask
 
 // -----------------------------------------------------------------------------
-// [Step A3] SB Serial Bus Monitor Checker (SBCLK)
+// sb_serial_mon_loop: validates SBINIT pattern/OOR words and routes frames to act_sb_q.
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::sb_serial_mon_loop();
   sbtx_top_sb_serial_sequence_item item;
@@ -161,7 +161,7 @@ task sbtx_top_scoreboard::sb_serial_mon_loop();
 endtask
 
 // -----------------------------------------------------------------------------
-// [Step A4] PHY Message Predictor (LCLK)
+// phy_input_loop: packs accepted PHY beats (1- or 2-word) into exp_phy_q.
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::phy_input_loop();
   pe_sbtx_PHY_sequence_item item;
@@ -192,7 +192,7 @@ task sbtx_top_scoreboard::phy_input_loop();
 endtask
 
 // -----------------------------------------------------------------------------
-// [Step A5] Multi-Head Out-of-Order Matcher on SBTX_DATA
+// try_match_sb: multi-head out-of-order matcher for SBTX_DATA across all 4 sources.
 // -----------------------------------------------------------------------------
 function void sbtx_top_scoreboard::try_match_sb();
   logic [DATA_WIDTH-1:0] act_hdr;
@@ -320,7 +320,7 @@ function void sbtx_top_scoreboard::try_match_sb();
 endfunction
 
 // -----------------------------------------------------------------------------
-// [Step A1] Reset Flush
+// flush_on_reset: clears all shadow state, queues, and counters on active-low reset.
 // -----------------------------------------------------------------------------
 function void sbtx_top_scoreboard::flush_on_reset();
   cur_state          = RESET;
@@ -355,12 +355,13 @@ function void sbtx_top_scoreboard::flush_on_reset();
   exp_pat_done_synch_cnt = 0;  act_pat_done_synch_cnt = 0;
   exp_rdi_crd_cnt = 0;   act_rdi_crd_cnt = 0;   
   exp_uie_cnt = 0;       act_uie_cnt = 0;       
+  ser_done_cnt = 0;
 
   -> drain_ev;
 endfunction
 
 // -----------------------------------------------------------------------------
-// [Step A3] Drain Predicate & Waiter
+// is_drained: returns 1 when all queues are empty and all counter pairs match.
 // -----------------------------------------------------------------------------
 function bit sbtx_top_scoreboard::is_drained();
   if(
@@ -418,7 +419,7 @@ function void sbtx_top_scoreboard::check_queue_empty(string q_name, int q_size);
 endfunction
 
 // -----------------------------------------------------------------------------
-// [Step A3] End-of-Test Audit & Summary Report
+// check_phase: audits all queues and counter pairs at end of test.
 // -----------------------------------------------------------------------------
 function void sbtx_top_scoreboard::check_phase(uvm_phase phase);
   super.check_phase(phase);

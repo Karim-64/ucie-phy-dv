@@ -19,22 +19,18 @@ package sbtx_top_pkg;
 
   // Shared constants from Decoder_SBTX_pkg / fsm_sbtx_pkg
   typedef enum logic [2:0] {
-    RESET      = 3'b000, SBINIT     = 3'b001,
-    MBINIT     = 3'b010, MBTRAIN    = 3'b011,
-    LINKINIT   = 3'b100, ACTIVE     = 3'b101,
-    PHYRETRAIN = 3'b110, TRAINERROR = 3'b111
+    RESET      = 3'b000, 
+    SBINIT     = 3'b001,
+    MBINIT     = 3'b010,
+    MBTRAIN    = 3'b011,
+    LINKINIT   = 3'b100,
+    ACTIVE     = 3'b101,
+    PHYRETRAIN = 3'b110,
+    TRAINERROR = 3'b111
   } LTSM_state_e;
 
   localparam int unsigned PATTERN_CYCLES    = 4;
   localparam int unsigned TIMER_CYCLES      = 8;
-  localparam logic [2:0]  OPCODE_RESET      = 3'b000;
-  localparam logic [2:0]  OPCODE_SBINIT     = 3'b001;
-  localparam logic [2:0]  OPCODE_MBINIT     = 3'b010;
-  localparam logic [2:0]  OPCODE_MBTRAIN    = 3'b011;
-  localparam logic [2:0]  OPCODE_LINKINIT   = 3'b100;
-  localparam logic [2:0]  OPCODE_ACTIVE     = 3'b101;
-  localparam logic [2:0]  OPCODE_PHYRETRAIN = 3'b110;
-  localparam logic [2:0]  OPCODE_TRAINERROR = 3'b111;
 
   // ---------------------------------------------------------------------------
   // Configuration Objects (cfg_obj/) — bottom-up: drv_mon -> agt -> env
@@ -49,6 +45,7 @@ package sbtx_top_pkg;
   `include "cfg_obj/sbtx_top_sbrx_comp_agt_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_sb_serial_agt_cfg_obj.svh"
   `include "cfg_obj/sbtx_top_env_cfg_obj.svh"
+  `include "cfg_obj/sbtx_top_vseq_cfg.svh"
 
   // WR_Control_SBTX
   `include "components/sub_envs/WR_Control_SBTX_env/cfg/wr_control_sbtx_drv_mon_cfg_obj.svh"
@@ -203,11 +200,17 @@ package sbtx_top_pkg;
   // Sequences
   // ---------------------------------------------------------------------------
   `include "sequences/ctrl_seqs/sbtx_top_ctrl_base_seq.svh"
+  `include "sequences/ctrl_seqs/sbtx_top_ctrl_cfg_seq.svh"
   `include "sequences/sbrx_sbinit_seqs/sbtx_top_sbrx_sbinit_base_seq.svh"
+  `include "sequences/sbrx_sbinit_seqs/sbtx_top_sbrx_cfg_seq.svh"
   `include "sequences/wr_control_seqs/wr_control_sbtx_base_sequence.svh"
+  `include "sequences/wr_control_seqs/sbtx_top_d2d_cfg_seq.svh"
   `include "sequences/uirb_seqs/Decoder_SBTX_uirb_base_seq.svh"
+  `include "sequences/uirb_seqs/sbtx_top_uirb_reactive_seq.svh"
   `include "sequences/phy_seqs/pe_sbtx_PHY_base_seq.svh"
+  `include "sequences/phy_seqs/sbtx_top_phy_cfg_seq.svh"
   `include "sequences/sbtx_top_vseq.svh"
+  `include "sequences/sbtx_top_sanity_vseq.svh"
 
   // ---------------------------------------------------------------------------
   // Sub-Environment Scoreboards, Coverage / Subscribers & Environments
@@ -243,5 +246,7 @@ package sbtx_top_pkg;
   // Tests
   // ---------------------------------------------------------------------------
   `include "components/tests/sbtx_top_base_test.svh"
+  `include "components/tests/sbtx_top_sanity_test.svh"
+  `include "components/tests/sbtx_top_rdi_all_opcodes_cr_test.svh"
 
 endpackage : sbtx_top_pkg

@@ -11,14 +11,7 @@
 // =============================================================================
 
 // -----------------------------------------------------------------------------
-// [Step B1] Control Monitor Checker (LCLK)
-// Monitors: Pattern_Done_Synch, pl_cfg_crd, UIE, Ser_Done, PHY_Resend_Req
-// TODO:
-//   - Track rising edges / pulses on item.Pattern_Done_Synch -> act_pat_synch_cnt++
-//   - Track pulses on item.pl_cfg_crd                        -> act_rdi_crd_cnt++
-//   - Track pulses on item.UIE                               -> act_uie_cnt++
-//   - Track pulses on item.Ser_Done                          -> ser_done_cnt++
-//   - Trigger -> drain_ev whenever a counter advances
+// ctrl_mon_loop: tracks LCLK status pulses (credits, UIE, Pattern_Done_Synch, Ser_Done).
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::ctrl_mon_loop();
   sbtx_top_ctrl_sequence_item item;
@@ -50,12 +43,7 @@ task sbtx_top_scoreboard::ctrl_mon_loop();
 endtask
 
 // -----------------------------------------------------------------------------
-// [Step B2] SBRX Completion Monitor Loop (LCLK)
-// Monitors: Comp_Vld, Completion_Message[63:0] (from sbtx_top_sbrx_comp_agent)
-// TODO:
-//   - When item.Comp_Vld === 1'b1:
-//       push item.Completion_Message onto act_comp_q
-//       call try_match_comp()
+// sbrx_comp_mon_loop: captures valid LCLK completion words into act_comp_q.
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::sbrx_comp_mon_loop();
   sbtx_top_sbrx_comp_sequence_item item;
@@ -75,12 +63,7 @@ task sbtx_top_scoreboard::sbrx_comp_mon_loop();
 endtask
 
 // -----------------------------------------------------------------------------
-// [Step B2] In-Order Completion Matcher (exp_comp_q vs act_comp_q)
-// TODO:
-//   - While exp_comp_q.size() > 0 && act_comp_q.size() > 0:
-//       pop both heads, compare 64b words
-//       on match: pass_count++, -> drain_ev
-//       on mismatch: error_count++, `uvm_error with exp vs act hex
+// try_match_comp: in-order comparison of exp_comp_q against act_comp_q.
 // -----------------------------------------------------------------------------
 function void sbtx_top_scoreboard::try_match_comp();
   logic [DATA_WIDTH-1:0] exp_word;
@@ -103,182 +86,151 @@ function void sbtx_top_scoreboard::try_match_comp();
 endfunction
 
 // -----------------------------------------------------------------------------
-// [Step B3] D2D Packet Classifier & Predictor (LCLK)
-// Reads assembled packets from wr_control_sbtx_agent (sb_wr_control_pkt_fifo)
-// TODO:
-//   1. If item.UIE == 1'b1 (illegal opcode / parity error):
-//        exp_uie_cnt++ and continue (no FIFO_WR, no SBTX_DATA)
-//   2. If item.FIFO_WR == 1'b0: continue
-//   3. Classify packet using markers + cur_state (mirroring Decoder_SBTX.sv):
-//      a) Non-ACTIVE (cur_state != ACTIVE):
-//         - If !item.Comp_Marker: exp_rdi_crd_cnt++
-//         - If Remote RAR: push format_ur_comp(hdr) + echoed data word to exp_comp_q
-//           and call try_match_comp()
-//      b) ACTIVE — Remote D2D (Req / Compl / Remote RAR):
-//         - Assemble 1-word or 2-word sb_pkt_t
-//         - Push into exp_d2d_req_q / exp_d2d_compl_q / exp_d2d_rar_q
-//         - Increment exp_rdi_crd_cnt (for non-completion)
-//         - Call try_match_sb()   <-- Handoff to Track A matcher
-//      c) ACTIVE — Local UIRB RAR:
-//         - Build uirb_req_t, push to exp_uirb_req_q and pending_rar_q
-//         - Call try_match_uirb()
+// d2d_input_loop: decodes assembled WR_Control packets and predicts expected
+// UIRB accesses, completions, credit returns, UIE errors, and SBTX_DATA frames.
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::d2d_input_loop();
   wr_control_sbtx_sequence_item item;
   logic [DATA_WIDTH-1:0] hdr;
-  bit first_item = 1'b1;
-
-  // 0. Skip leading unknown cycles (e.g. X at t=0) outside main loop
-  do begin
-    sb_wr_control_pkt_fifo.get(item);
-  end while ($isunknown(item.FIFO_WR) || $isunknown(item.UIE));
+  logic [DATA_WIDTH-1:0] payload;
+  bit                    has_data;
+  sb_opcode_e            opcode;
+  req_resp_msgcode_e     req_resp_code;
+  non_req_resp_msgcode_e non_req_resp_code;
+  bit                    is_rar;
+  bit                    is_comp;
+  bit                    is_msg;
+  bit                    is_req_resp;
+  bit                    opcode_err;
+  bit                    cp_err;
+  bit                    dp_err;
+  bit                    is_uie;
 
   forever begin
-    if (first_item)
-      first_item = 1'b0;
-    else
-      sb_wr_control_pkt_fifo.get(item);
+    // One assembled packet per item from wr_control_sbtx_sequencer::assemble_packet()
+    sb_wr_control_pkt_fifo.get(item);
 
-    if(item.UIE === 1'b1) begin
-			exp_uie_cnt++;
-			-> drain_ev;
-			continue;
-		end
-		if(item.FIFO_WR !== 1'b1)
-			continue;
+    if (in_reset || item.RST_n === 1'b0 || $isunknown(item.full_header))
+      continue;
 
-		if(cur_state != ACTIVE) begin
-			// Remote D2D packets are only valid in ACTIVE state
-			// Completions don't return credits
-			if(item.Comp_Marker) begin
-				if(item.Data_Marker)
-					sb_wr_control_pkt_fifo.get(item); // ignored payload, no push
-				continue;
-			end
-			// UR completion for remote RARs
-			else if(item.Reg_Acc_Marker && item.Interface_Message[58]) begin
-				exp_comp_q.push_back(format_ur_comp(item.Interface_Message));
-				exp_comp_q.push_back(item.Interface_Message);
-				if(item.Data_Marker)
-					sb_wr_control_pkt_fifo.get(item); // ignored payload, no push
-				exp_rdi_crd_cnt++;
-				try_match_comp();
-			end
-			// Discarded remote non-RAR requests still consume payload & return credit
-			else if(item.Interface_Message[58]) begin
-				if(item.Data_Marker)
-					sb_wr_control_pkt_fifo.get(item); // ignored payload, no push
-				exp_rdi_crd_cnt++;
-				-> drain_ev;
-			end
-		end
-		else begin // ACTIVE state
-			// Remote D2D packets (Req / Compl / Remote RAR)
-			if(item.Interface_Message[58]) begin
-				if(item.Comp_Marker) begin
-					if(item.Data_Marker) begin
-						hdr = item.Interface_Message;
-						sb_wr_control_pkt_fifo.get(item);
-						exp_d2d_compl_q.push_back('{
-							header   : hdr,
-							data     : item.Interface_Message,
-							has_data : 1'b1,
-							emit_time: $realtime,
-							src_tag  : D2D_COMPL_PKT
-						});
-					end
-					else begin
-						exp_d2d_compl_q.push_back('{
-							header   : item.Interface_Message,
-							data     : '0,
-							has_data : 1'b0,
-							emit_time: $realtime,
-							src_tag  : D2D_COMPL_PKT
-						});
-					end
-					// no credit increment
-					try_match_sb();
-				end
-				else if(item.Req_Resp_Marker) begin
-					if(item.Data_Marker) begin
-						hdr = item.Interface_Message;
-						sb_wr_control_pkt_fifo.get(item);
-						exp_d2d_req_q.push_back('{
-							header   : hdr,
-							data     : item.Interface_Message,
-							has_data : 1'b1,
-							emit_time: $realtime,
-							src_tag  : D2D_REQ_PKT
-						});
-					end
-					else begin
-						exp_d2d_req_q.push_back('{
-							header   : item.Interface_Message,
-							data     : '0,
-							has_data : 1'b0,
-							emit_time: $realtime,
-							src_tag  : D2D_REQ_PKT
-						});
-					end
-					exp_rdi_crd_cnt++;
-					try_match_sb();
-				end
-				else if(item.Reg_Acc_Marker) begin
-					if(item.Data_Marker) begin
-						hdr = item.Interface_Message;
-						sb_wr_control_pkt_fifo.get(item);
-						exp_d2d_rar_q.push_back('{
-							header   : hdr,
-							data     : item.Interface_Message,
-							has_data : 1'b1,
-							emit_time: $realtime,
-							src_tag  : D2D_RAR_PKT
-						});
-					end
-					else begin
-						exp_d2d_rar_q.push_back('{
-							header   : item.Interface_Message,
-							data     : '0,
-							has_data : 1'b0,
-							emit_time: $realtime,
-							src_tag  : D2D_RAR_PKT
-						});
-					end
-					exp_rdi_crd_cnt++;
-					try_match_sb();
-				end
-			end
-		end
+    hdr      = item.full_header;
+    payload  = item.data_payload;
+    has_data = item.has_data;
+    opcode   = sb_opcode_e'(hdr[4:0]);
 
-		// Local UIRB RARs served in ACTIVE/non-ACTIVE states
-		if(item.Reg_Acc_Marker && !item.Interface_Message[58]) begin
-			uirb_req_t uirb_req;
-			uirb_req.is_rd     = (item.Interface_Message[4:0] inside {rar_reads});
-			uirb_req.is_wr     = (item.Interface_Message[4:0] inside {rar_writes});
-			uirb_req.addr      = item.Interface_Message[55:32];
-			uirb_req.be        = item.Interface_Message[21:14];
-			uirb_req.orig_hdr  = item.Interface_Message;
-			uirb_req.emit_time = $realtime;
-			if(uirb_req.is_wr && item.Data_Marker) begin
-				sb_wr_control_pkt_fifo.get(item);
-				uirb_req.data = item.Interface_Message;
-			end
-			else begin
-				uirb_req.data = '0;
-			end
-			exp_uirb_req_q.push_back(uirb_req);
-			pending_rar_q.push_back(uirb_req);
-			try_match_uirb();
-		end
+    is_rar      = (opcode inside {rar_packets});
+    is_comp     = (opcode inside {comp_packets});
+    is_msg      = (opcode inside {msg_packets});
+    is_req_resp = 1'b0;
+    opcode_err  = 1'b0;
+
+    if (is_msg) begin
+      if (opcode == SB_MSG_NO_DATA) begin
+        if ($cast(req_resp_code, hdr[21:14]))
+          is_req_resp = 1'b1;
+        else if ($cast(non_req_resp_code, hdr[21:14]))
+          is_req_resp = 1'b0;
+        else
+          opcode_err = 1'b1;
+      end
+    end
+    else if (!(is_rar || is_comp)) begin
+      opcode_err = 1'b1;
+    end
+
+    // Parity checks matching WR_Control_SBTX.sv
+    cp_err = (hdr[62] !== ^hdr[61:0]);
+    dp_err = has_data ? (hdr[63] !== ^payload) : (hdr[63] !== 1'b0);
+    is_uie = opcode_err || cp_err || dp_err;
+
+    // 1. Data-integrity / illegal-opcode rejection (UIE)
+    //    Non-completion rejected packets still return 1 credit via Error_Handler -> Credits_Handler_SBTX
+    if (is_uie) begin
+      exp_uie_cnt++;
+      if (!is_comp)
+        exp_rdi_crd_cnt++;
+      -> drain_ev;
+      continue;
+    end
+
+    // 2. Local UIRB RARs (dstid[2] == 0): served in BOTH ACTIVE and non-ACTIVE states per UCIe spec.
+    //    (Intentionally flags the known RTL bug where Decoder_SBTX.sv discards local RARs in non-ACTIVE.)
+    if (is_rar && !hdr[58]) begin
+      uirb_req_t uirb_req;
+      uirb_req.is_rd     = (opcode inside {rar_reads});
+      uirb_req.is_wr     = (opcode inside {rar_writes});
+      uirb_req.addr      = hdr[55:32];
+      uirb_req.be        = hdr[21:14];
+      uirb_req.orig_hdr  = hdr;
+      uirb_req.emit_time = $realtime;
+      uirb_req.data      = (uirb_req.is_wr && has_data) ? payload : '0;
+      exp_uirb_req_q.push_back(uirb_req);
+      pending_rar_q.push_back(uirb_req);
+      try_match_uirb();
+      continue;
+    end
+
+    // 3. Remaining packets in non-ACTIVE states (Completions, Messages, Remote RARs)
+    if (cur_state != ACTIVE) begin
+      if (is_comp) begin
+        // Discarded silently; completions do not return credits
+        continue;
+      end
+      else if (is_rar && hdr[58]) begin
+        // Remote RAR -> UR completion header + echoed original header
+        exp_comp_q.push_back(format_ur_comp(hdr));
+        exp_comp_q.push_back(hdr);
+        exp_rdi_crd_cnt++;
+        try_match_comp();
+      end
+      else begin
+        // All other non-completion messages discarded, returning 1 credit
+        exp_rdi_crd_cnt++;
+        -> drain_ev;
+      end
+    end
+    // 4. ACTIVE state: forward ALL Completions, Messages (regardless of dstid[2]), and Remote RARs
+    else begin
+      if (is_comp) begin
+        exp_d2d_compl_q.push_back('{
+          header   : hdr,
+          data     : has_data ? payload : '0,
+          has_data : has_data,
+          emit_time: $realtime,
+          src_tag  : D2D_COMPL_PKT
+        });
+        // Completions do not return credits
+        try_match_sb();
+      end
+      else if (is_req_resp) begin
+        exp_d2d_req_q.push_back('{
+          header   : hdr,
+          data     : has_data ? payload : '0,
+          has_data : has_data,
+          emit_time: $realtime,
+          src_tag  : D2D_REQ_PKT
+        });
+        exp_rdi_crd_cnt++;
+        try_match_sb();
+      end
+      else begin
+        // Remote RARs, SB_MSG_WITH_64B_DATA, and non-req/resp SB_MSG_NO_DATA
+        exp_d2d_rar_q.push_back('{
+          header   : hdr,
+          data     : has_data ? payload : '0,
+          has_data : has_data,
+          emit_time: $realtime,
+          src_tag  : D2D_RAR_PKT
+        });
+        exp_rdi_crd_cnt++;
+        try_match_sb();
+      end
+    end
   end
 endtask
 
 // -----------------------------------------------------------------------------
-// [Step B3] Unsupported Request (UR) Completion Formatter
-// Replicates Decoder_SBTX.sv Format_Comp(..., Completion_With_64b_Data, 1'b1)
-// TODO:
-//   - Swap srcid/dstid, set UR status, opcode = Completion_With_64b_Data,
-//     preserve tag, recompute cp/dp parity bits per Decoder_SBTX.sv
+// format_ur_comp: formats a 64-bit UR completion header for a remote RAR.
 // -----------------------------------------------------------------------------
 function logic [DATA_WIDTH-1:0] sbtx_top_scoreboard::format_ur_comp(logic [DATA_WIDTH-1:0] req_hdr);
   sb_rar_hdr_s  input_value;
@@ -306,12 +258,7 @@ function logic [DATA_WIDTH-1:0] sbtx_top_scoreboard::format_ur_comp(logic [DATA_
 endfunction
 
 // -----------------------------------------------------------------------------
-// [Step B4] UIRB Output Monitor Loop (LCLK)
-// Monitors: UIRB_RD_EN, UIRB_WR_EN, UIRB_Addr[23:0], UIRB_BE[7:0], UIRB_Data[63:0]
-// TODO:
-//   - When item.uirb_rd_en === 1'b1 || item.uirb_wr_en === 1'b1:
-//       pack uirb_req_t and push onto act_uirb_req_q
-//       call try_match_uirb()
+// uirb_mon_loop: captures observed UIRB read/write requests into act_uirb_req_q.
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::uirb_mon_loop();
   Decoder_SBTX_uirb_sequence_item item;
@@ -343,14 +290,8 @@ task sbtx_top_scoreboard::uirb_mon_loop();
 endtask
 
 // -----------------------------------------------------------------------------
-// [Step B4] Reactive UIRB Sequencer Predictor (LCLK)
-// Monitors driven UIRB_Done + UIRB_Resp[63:0]
-// TODO:
-//   - When item.uirb_done === 1'b1:
-//       pop oldest entry from pending_rar_q
-//       build SC completion header (and 64b item.uirb_resp beat for reads)
-//       push completion word(s) onto exp_comp_q, exp_rdi_crd_cnt++
-//       call try_match_comp()
+// uirb_seqr_loop: pairs reactive UIRB_Done/Resp with pending_rar_q to predict
+// SC completion messages and credit returns.
 // -----------------------------------------------------------------------------
 task sbtx_top_scoreboard::uirb_seqr_loop();
   Decoder_SBTX_uirb_sequence_item item;
@@ -407,12 +348,7 @@ task sbtx_top_scoreboard::uirb_seqr_loop();
 endtask
 
 // -----------------------------------------------------------------------------
-// [Step B4] In-Order UIRB Request Matcher (exp_uirb_req_q vs act_uirb_req_q)
-// TODO:
-//   - While exp_uirb_req_q.size() > 0 && act_uirb_req_q.size() > 0:
-//       pop both heads, compare is_rd, is_wr, addr, be (and data for writes)
-//       on match: pass_count++, -> drain_ev
-//       on mismatch: error_count++, `uvm_error with exp vs act fields
+// try_match_uirb: in-order comparison of exp_uirb_req_q against act_uirb_req_q.
 // -----------------------------------------------------------------------------
 function void sbtx_top_scoreboard::try_match_uirb();
   uirb_req_t exp_req;

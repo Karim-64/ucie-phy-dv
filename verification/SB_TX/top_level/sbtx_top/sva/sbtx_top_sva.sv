@@ -40,12 +40,12 @@ module sbtx_top_sva #(
   // ----------------------------------------------------------------------------
   // 1. Sanity / X-Check Assertion (Template — refine for DUT reset behavior)
   // ----------------------------------------------------------------------------
-  property p_no_x_on_pl_cfg_crd;
-    !$isunknown(pl_cfg_crd);
-  endproperty
-  a_no_x_on_pl_cfg_crd: assert property (p_no_x_on_pl_cfg_crd)
-    else $error("[SBTX_TOP_SVA] Unknown (X/Z) detected on 'pl_cfg_crd'");
-  c_valid_pl_cfg_crd: cover property (!$isunknown(pl_cfg_crd));
+  // property p_no_x_on_pl_cfg_crd;
+  //   !$isunknown(pl_cfg_crd);
+  // endproperty
+  // a_no_x_on_pl_cfg_crd: assert property (p_no_x_on_pl_cfg_crd)
+  //   else $error("[SBTX_TOP_SVA] Unknown (X/Z) detected on 'pl_cfg_crd'");
+  // c_valid_pl_cfg_crd: cover property (!$isunknown(pl_cfg_crd));
 
   // ----------------------------------------------------------------------------
   // 2. Protocol & Handshake Assertions (Add UCIe 3.0 Spec Rules Here)

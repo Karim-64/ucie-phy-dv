@@ -1,0 +1,43 @@
+{
+  "total": 2,
+  "passed": 1,
+  "failed": 1,
+  "results": [
+    {
+      "job": {
+        "test_name": "sbtx_top_sanity_test",
+        "seed": 101,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_MEDIUM"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "PASS",
+      "duration_sec": 96.15818149998086,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\top_level\\sbtx_top\\sim\\sim_runs\\sbtx_top_sanity_test_seed101\\sim.log",
+      "ucdb_path": null,
+      "reason": "OK",
+      "failure_signature": "",
+      "repro_cmd": "",
+      "repro_visualizer_cmd": ""
+    },
+    {
+      "job": {
+        "test_name": "sbtx_top_rdi_all_opcodes_cr_test",
+        "seed": 101,
+        "plusargs": [
+          "+UVM_VERBOSITY=UVM_MEDIUM"
+        ],
+        "timeout_sec": 300
+      },
+      "status": "FAIL",
+      "duration_sec": 110.60198099998524,
+      "log_path": "D:\\University\\Digital_Verification\\UCIe_GP\\git\\ucie-phy-dv\\verification\\SB_TX\\top_level\\sbtx_top\\sim\\sim_runs\\sbtx_top_rdi_all_opcodes_cr_test_seed101\\sim.log",
+      "ucdb_path": null,
+      "reason": "UVM_ERROR=7, UVM_FATAL=0",
+      "failure_signature": "Unknown failure signature (inspect sim.log)",
+      "repro_cmd": "vsim -gui -lib sim_runs/work tb_top_opt +UVM_TESTNAME=sbtx_top_rdi_all_opcodes_cr_test -sv_seed 101 -onfinish stop -qwavedb=+signal+wavefile=waveform.qdb +UVM_VERBOSITY=UVM_MEDIUM -do 'log -r /*; run -all'",
+      "repro_visualizer_cmd": "visualizer -designfile sim_runs/design.bin -wavefile sim_runs/sbtx_top_rdi_all_opcodes_cr_test_seed101/waveform.qdb -do dump.do"
+    }
+  ]
+}

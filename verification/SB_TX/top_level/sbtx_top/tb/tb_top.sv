@@ -187,6 +187,16 @@ module tb_top();
 
   bind TX_FSM_SBTX fsm_sbtx_if u_fsm_if (.*);
 
+  // Unused IP-level interfaces (static clock 1'b0, unconnected) solely to satisfy
+  // QuestaSim's static virtual-interface resolution (vsim-8451) for disabled/passive agents
+  Decoder_SBTX_control_if #(.NC(NC)) u_unused_dec_ctrl_if (
+    .clk          (1'b0),
+    .rst_n        (),
+    .state        (),
+    .progress_stop()
+  );
+  fifo_bfm_if u_unused_fifo_bfm_if (.CLK(1'b0));
+
   // SVA bind 
   bind SB_TX_Top sbtx_top_sva #(
     .NC(NC),

@@ -28,14 +28,16 @@ class wr_control_sbtx_driver extends uvm_driver #(wr_control_sbtx_sequence_item)
 
   task run_phase(uvm_phase phase);
     super.run_phase(phase);
+    @(cfg.wr_control_sbtx_vif.drv_cb);
     forever begin
       seq_item_port.get_next_item(seq_item);
 
-      @(cfg.wr_control_sbtx_vif.drv_cb);
       // RST_n is driven solely by sbtx_top_ctrl_driver at top level
       // cfg.wr_control_sbtx_vif.drv_cb.RST_n <= seq_item.RST_n;
       cfg.wr_control_sbtx_vif.drv_cb.lp_cfg_vld <= seq_item.lp_cfg_vld;
       cfg.wr_control_sbtx_vif.drv_cb.lp_cfg <= seq_item.lp_cfg;
+
+      @(cfg.wr_control_sbtx_vif.drv_cb);
       seq_item_port.item_done();
     end
   endtask

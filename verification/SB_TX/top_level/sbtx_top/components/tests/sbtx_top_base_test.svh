@@ -6,10 +6,16 @@ class sbtx_top_base_test extends uvm_test;
 
   sbtx_top_environment env;
   sbtx_top_env_cfg_obj env_cfg;
-  sbtx_top_vseq vseq;
+  sbtx_top_vseq_cfg    vseq_cfg;
+  sbtx_top_vseq        vseq;
 
   function new(string name = "sbtx_top_base_test", uvm_component parent = null);
     super.new(name, parent);
+  endfunction
+
+  // Override in child tests to customize the scenario knobs — no new sequence needed!
+  virtual function void configure_vseq(sbtx_top_vseq_cfg cfg);
+    // Default base test: reset + fast SBINIT -> ACTIVE (no traffic)
   endfunction
 
   function void build_phase(uvm_phase phase);
@@ -76,6 +82,11 @@ class sbtx_top_base_test extends uvm_test;
 
     uvm_config_db#(sbtx_top_env_cfg_obj)::set(this, "env", "cfg", env_cfg);
     env = sbtx_top_environment::type_id::create("env", this);
+
+    // Create scenario config, let child test customize knobs, and publish via uvm_config_db
+    vseq_cfg = sbtx_top_vseq_cfg::type_id::create("vseq_cfg");
+    configure_vseq(vseq_cfg);
+    uvm_config_db#(sbtx_top_vseq_cfg)::set(this, "env*", "vseq_cfg", vseq_cfg);
   endfunction
 
   function void connect_phase(uvm_phase phase);
@@ -83,12 +94,23 @@ class sbtx_top_base_test extends uvm_test;
   endfunction
 
   task run_phase(uvm_phase phase);
+    sbtx_top_uirb_reactive_seq uirb_seq;
     super.run_phase(phase);
     vseq = sbtx_top_vseq::type_id::create("vseq");
 
     phase.raise_objection(this);
+
+    // Run reactive UIRB slave responder in background so it stays alive during traffic & drain
+    if (vseq_cfg.uirb_enable && env.vseqr.decoder_uirb_seqr != null) begin
+      uirb_seq = sbtx_top_uirb_reactive_seq::type_id::create("uirb_seq");
+      fork
+        uirb_seq.start(env.vseqr.decoder_uirb_seqr);
+      join_none
+    end
+
     vseq.start(env.vseqr);
-    #4ns; // let the monitors capture the DUT response to the last stimulus
+    env.sb.wait_for_drain(vseq_cfg.drain_timeout);
+    #100ns; // allow trailing status pulses to settle
     phase.drop_objection(this);
   endtask
 endclass

@@ -15,7 +15,17 @@
   ],
   "tests": [
     {
-      "name": "sbtx_top_base_test",
+      "name": "sbtx_top_sanity_test",
+      "seeds": [
+        101
+      ],
+      "num_random_seeds": 0,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_MEDIUM"
+      ]
+    },
+    {
+      "name": "sbtx_top_rdi_all_opcodes_cr_test",
       "seeds": [
         101
       ],

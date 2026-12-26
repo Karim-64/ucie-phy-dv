@@ -33,8 +33,8 @@ class sbtx_top_sb_serial_monitor extends uvm_monitor;
     bit_cnt   = 0;
 
     forever begin
-      @(posedge cfg.sbtx_top_vif.SBTX_CLK);
-      // Sample LSB-first on each active SBTX_CLK pulse
+      @(negedge cfg.sbtx_top_vif.SBTX_CLK);
+      // Sample LSB-first on negedge SBTX_CLK (center of data eye after posedge SBCLK NBA settles)
       shift_reg[bit_cnt] = cfg.sbtx_top_vif.SBTX_DATA;
       bit_cnt++;
 
