@@ -7,12 +7,13 @@
 class mbrx_top_toggle_sync_slow_sc_monitor extends toggle_synchronizer_slow_monitor;
   `uvm_component_utils(mbrx_top_toggle_sync_slow_sc_monitor)
 
+  event nba_done;
+
   function new(string name = "mbrx_top_toggle_sync_slow_sc_monitor", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
   virtual task run_phase(uvm_phase phase);
-    event nba_done;
     forever begin
       seq_item = toggle_synchronizer_slow_sequence_item::type_id::create("seq_item");
       @(cfg.toggle_synchronizer_slow_vif.mon_cb);

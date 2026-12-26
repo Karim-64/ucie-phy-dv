@@ -7,6 +7,9 @@ class mbrx_top_err_thresh_monitor extends uvm_monitor;
   mbrx_top_err_thresh_drv_mon_cfg_obj cfg;
   mbrx_top_err_thresh_seq_item        seq_item;
   mbrx_top_err_thresh_seq_item        seqr_item;
+  mbrx_top_err_thresh_seq_item        pending_seqr_item;
+  event                               seqr_upd_ev;
+  event                               nba_done;
 
   uvm_analysis_imp  #(mbrx_top_err_thresh_seq_item, mbrx_top_err_thresh_monitor) mon_aimp;
   uvm_analysis_port #(mbrx_top_err_thresh_seq_item)                              mon_aport;
@@ -23,17 +26,24 @@ class mbrx_top_err_thresh_monitor extends uvm_monitor;
     mon_aport = new("mon_aport", this);
   endfunction
 
-  // Same-Cycle Reactive UVM Pattern: NBA handle update prevents Active-region race with @(mon_cb)
+  // Same-Cycle Reactive UVM Pattern: stage handle & commit in NBA region via ->> seqr_upd_ev
+  // (prevents Active-region race with @(mon_cb) and avoids QuestaSim 2021.1 SIGSEGV on handle NBA <=)
   virtual function void write(mbrx_top_err_thresh_seq_item t);
     mbrx_top_err_thresh_seq_item tmp = mbrx_top_err_thresh_seq_item::type_id::create("seqr_item");
     tmp.Error_Threshold = t.Error_Threshold;
-    seqr_item <= tmp;
+    pending_seqr_item = tmp;
+    ->> seqr_upd_ev;
   endfunction
 
   // Same-Cycle Reactive UVM Pattern: ->> nba_done / @(nba_done) broadcasts in Post-NBA of edge k (before Re-NBA)
   virtual task run_phase(uvm_phase phase);
-    event nba_done;
     super.run_phase(phase);
+    fork
+      forever begin
+        @(seqr_upd_ev);
+        seqr_item = pending_seqr_item;
+      end
+    join_none
     forever begin
       seq_item = mbrx_top_err_thresh_seq_item::type_id::create("seq_item");
       @(cfg.err_thresh_vif.mon_cb);

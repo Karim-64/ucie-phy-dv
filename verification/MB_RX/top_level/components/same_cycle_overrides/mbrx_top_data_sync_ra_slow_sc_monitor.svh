@@ -8,12 +8,13 @@
 class mbrx_top_data_sync_ra_slow_sc_monitor extends data_sync_ra_mbrx_slow_monitor;
   `uvm_component_utils(mbrx_top_data_sync_ra_slow_sc_monitor)
 
+  event nba_done;
+
   function new(string name = "mbrx_top_data_sync_ra_slow_sc_monitor", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
   virtual task run_phase(uvm_phase phase);
-    event nba_done;
     forever begin
       seq_item = data_sync_ra_mbrx_sequence_item::type_id::create("seq_item");
       @(cfg.data_sync_ra_mbrx_vif.slow_mon_cb);

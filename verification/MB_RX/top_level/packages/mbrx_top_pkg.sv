@@ -94,6 +94,7 @@ package mbrx_top_pkg;
   `include "cfg_obj/mbrx_top_err_thresh_drv_mon_cfg_obj.svh"
   `include "cfg_obj/mbrx_top_err_thresh_agt_cfg_obj.svh"
   `include "cfg_obj/mbrx_top_env_cfg_obj.svh"
+  `include "cfg_obj/mbrx_top_vseq_cfg.svh"
 
   // 2. Top-level Sequence Items
   `include "sequences/sequence_items/mbrx_top_err_thresh_seq_item.svh"
@@ -150,5 +151,12 @@ package mbrx_top_pkg;
   `include "components/mbrx_top_coverage.svh"
   `include "components/mbrx_top_environment.svh"
   `include "components/mbrx_top_base_test.svh"
+
+  // 7. Section 4.1 Per-Lane ID Tests (TC_PLID_01 .. TC_PLID_05)
+  `include "components/tests/mbrx_top_plid_01_diverse_test.svh"
+  `include "components/tests/mbrx_top_plid_02_shifted_test.svh"
+  `include "components/tests/mbrx_top_plid_03_width_sweep_test.svh"
+  `include "components/tests/mbrx_top_plid_04_mid_width_upd_test.svh"
+  `include "components/tests/mbrx_top_plid_05_width_no_upd_test.svh"
 
 endpackage : mbrx_top_pkg

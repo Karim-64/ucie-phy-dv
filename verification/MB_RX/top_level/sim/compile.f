@@ -5,7 +5,6 @@
 
 # Include search directories (top_level + reused IP-level roots)
 +incdir+..
-+incdir+../RTL
 +incdir+../../ip_level/Enable_Generator_MBRX
 +incdir+../../ip_level/per_lane_mbrx
 +incdir+../../ip_level/Valid_Checker_MBRX
@@ -15,29 +14,27 @@
 +incdir+../../ip_level/data_sync_ra_mbrx
 
 # ==============================================================================
-# 1. Shared RTL Package & MB_RX RTL Files (using standalone MB_RX_ports.sv)
+# 1. Shared RTL Package & Fixed MB_RX RTL Files (from ip_level/*/RTL/)
 # ==============================================================================
 ../../../../rtl/pkg/Universal_pkg.sv
-../../../../rtl/mb/rx/BIT_SYNC_MBRX.sv
-../../../../rtl/mb/rx/Pulse_Synch_MBRX.sv
-../../../../rtl/mb/rx/Data_Sync_RA_MBRX.sv
+../../ip_level/Demapper_MBRX/RTL/BIT_SYNC_MBRX.sv
+../../ip_level/Demapper_MBRX/RTL/Pulse_Synch_MBRX.sv
+../../ip_level/data_sync_ra_mbrx/RTL/Data_Sync_RA_MBRX.sv
 ../../../../rtl/mb/rx/MUX_MBRX.sv
-../../../../rtl/mb/rx/Timer_MBRX.sv
-../../../../rtl/mb/rx/fifo_mem_MBRX.sv
-../../../../rtl/mb/rx/fifo_RD_MBRX.sv
-../../../../rtl/mb/rx/fifo_WR_MBRX.sv
-../../../../rtl/mb/rx/Async_FIFO_MBRX.sv
-../../../../rtl/mb/rx/WR_Control_MBRX.sv
-../../../../rtl/mb/rx/Demapper_MBRX.sv
-../../../../rtl/mb/rx/Deserializer_MBRX.sv
-../../../../rtl/mb/rx/All_Lanes_Deserializers_MBRX.sv
-../../../../rtl/mb/rx/LFSR_Module_MBRX.sv
-../../../../rtl/mb/rx/LFSR_PerLane_MBRX.sv
-../../../../rtl/mb/rx/All_Lanes_LFSR_MBRX.sv
+../../ip_level/Demapper_MBRX/RTL/Timer_MBRX.sv
+../../ip_level/Demapper_MBRX/RTL/fifo_mem_MBRX.sv
+../../ip_level/Demapper_MBRX/RTL/fifo_RD_MBRX.sv
+../../ip_level/Demapper_MBRX/RTL/fifo_WR_MBRX.sv
+../../ip_level/Demapper_MBRX/RTL/Async_FIFO_MBRX.sv
+../../ip_level/Demapper_MBRX/RTL/WR_Control_MBRX.sv
+../../ip_level/Demapper_MBRX/RTL/Demapper_MBRX.sv
+../../ip_level/all_lanes_deserializers_mbrx/RTL/Deserializer_MBRX.sv
+../../ip_level/all_lanes_deserializers_mbrx/RTL/All_Lanes_Deserializers_MBRX.sv
+../../ip_level/All_Lanes_LFSR_MBRX/RTL/All_Lanes_LFSR_MBRX.sv
 ../../../../rtl/mb/rx/Per_Lane_ID_MBRX.sv
-../../../../rtl/mb/rx/Per_Lane_MBRX.sv
-../../../../rtl/mb/rx/Valid_Checker_MBRX.sv
-../../../../rtl/mb/rx/Enable_Generator_MBRX.sv
+../../ip_level/per_lane_mbrx/RTL/Per_Lane_MBRX.sv
+../../ip_level/Valid_Checker_MBRX/RTL/Valid_Checker_MBRX.sv
+../../ip_level/Enable_Generator_MBRX/RTL/Enable_Generator_MBRX.sv
 ../RTL/MB_RX_ports.sv
 
 # ==============================================================================

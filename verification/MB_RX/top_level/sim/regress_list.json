@@ -23,6 +23,56 @@
       "plusargs": [
         "+UVM_VERBOSITY=UVM_MEDIUM"
       ]
+    },
+    {
+      "name": "mbrx_top_plid_01_diverse_test",
+      "seeds": [
+        101
+      ],
+      "num_random_seeds": 0,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_MEDIUM"
+      ]
+    },
+    {
+      "name": "mbrx_top_plid_02_shifted_test",
+      "seeds": [
+        101
+      ],
+      "num_random_seeds": 0,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_MEDIUM"
+      ]
+    },
+    {
+      "name": "mbrx_top_plid_03_width_sweep_test",
+      "seeds": [
+        101
+      ],
+      "num_random_seeds": 0,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_MEDIUM"
+      ]
+    },
+    {
+      "name": "mbrx_top_plid_04_mid_width_upd_test",
+      "seeds": [
+        101
+      ],
+      "num_random_seeds": 0,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_MEDIUM"
+      ]
+    },
+    {
+      "name": "mbrx_top_plid_05_width_no_upd_test",
+      "seeds": [
+        101
+      ],
+      "num_random_seeds": 0,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_MEDIUM"
+      ]
     }
   ]
 }

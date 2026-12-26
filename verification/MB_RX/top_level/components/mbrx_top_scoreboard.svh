@@ -355,6 +355,26 @@ class mbrx_top_scoreboard extends uvm_scoreboard;
   endtask
 
   // ===========================================================================
+  // Drain Helper: Wait Until All Expected Outputs Have Been Matched (with Timeout)
+  // ===========================================================================
+  virtual task wait_for_drain(input time timeout = 10us);
+    fork
+      begin
+        wait (exp_out_q.size() == 0);
+      end
+      begin
+        #(timeout);
+        if (exp_out_q.size() > 0) begin
+          `uvm_error(get_type_name(),
+            $sformatf("wait_for_drain timed out after %0t with %0d pending expected outputs",
+                      timeout, exp_out_q.size()))
+        end
+      end
+    join_any
+    disable fork;
+  endtask
+
+  // ===========================================================================
   // Check Phase: Ensure No Expected Outputs Were Dropped / Missing
   // ===========================================================================
   virtual function void check_phase(uvm_phase phase);

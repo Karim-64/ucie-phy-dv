@@ -11,6 +11,9 @@ class mbrx_top_per_lane_sc_monitor extends per_lane_mbrx_monitor;
   `uvm_component_utils(mbrx_top_per_lane_sc_monitor)
 
   per_lane_mbrx_sequence_item sc_seqr_item;
+  per_lane_mbrx_sequence_item pending_seqr_item;
+  event                       seqr_upd_ev;
+  event                       nba_done;
   uvm_analysis_imp_pl_sc_mon #(per_lane_mbrx_sequence_item, mbrx_top_per_lane_sc_monitor) sc_mon_aimp;
 
   function new(string name = "mbrx_top_per_lane_sc_monitor", uvm_component parent = null);
@@ -34,11 +37,18 @@ class mbrx_top_per_lane_sc_monitor extends per_lane_mbrx_monitor;
     tmp.Error_Threshold      = t.Error_Threshold;
     tmp.Comparison_Type      = t.Comparison_Type;
     tmp.Comparison_EN        = t.Comparison_EN;
-    sc_seqr_item <= tmp;
+    // Stage handle & commit in NBA region via ->> seqr_upd_ev (avoids QuestaSim 2021.1 SIGSEGV on handle NBA <=)
+    pending_seqr_item = tmp;
+    ->> seqr_upd_ev;
   endfunction
 
   virtual task run_phase(uvm_phase phase);
-    event nba_done;
+    fork
+      forever begin
+        @(seqr_upd_ev);
+        sc_seqr_item = pending_seqr_item;
+      end
+    join_none
     forever begin
       seq_item = per_lane_mbrx_sequence_item::type_id::create("seq_item");
       @(cfg.per_lane_mbrx_vif.mon_cb);

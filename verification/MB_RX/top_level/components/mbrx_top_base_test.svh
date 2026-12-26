@@ -6,15 +6,22 @@ class mbrx_top_base_test extends uvm_test;
 
   mbrx_top_environment env;
   mbrx_top_env_cfg_obj env_cfg;
+  mbrx_top_vseq_cfg    vseq_cfg;
   mbrx_top_vseq        vseq;
 
   function new(string name = "mbrx_top_base_test", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
+  // Child tests override this hook to turn scenario knobs with zero new sequences
+  virtual function void configure_vseq(mbrx_top_vseq_cfg cfg);
+  endfunction
+
   virtual function void build_phase(uvm_phase phase);
     super.build_phase(phase);
-    env_cfg = mbrx_top_env_cfg_obj::type_id::create("env_cfg");
+    env_cfg  = mbrx_top_env_cfg_obj::type_id::create("env_cfg");
+    vseq_cfg = mbrx_top_vseq_cfg::type_id::create("vseq_cfg");
+    configure_vseq(vseq_cfg);
 
     if (!uvm_config_db#(virtual Enable_Generator_MBRX_if#(16, 8))::get(this, "", "EN_GEN_VIF", env_cfg.en_gen_vif))
       `uvm_fatal(get_type_name(), "EN_GEN_VIF not found in config_db")
@@ -38,6 +45,7 @@ class mbrx_top_base_test extends uvm_test;
       `uvm_fatal(get_type_name(), "ERR_THRESH_VIF not found in config_db")
 
     uvm_config_db#(mbrx_top_env_cfg_obj)::set(this, "env", "cfg", env_cfg);
+    uvm_config_db#(mbrx_top_vseq_cfg)::set(this, "env*", "vseq_cfg", vseq_cfg);
     env = mbrx_top_environment::type_id::create("env", this);
   endfunction
 
@@ -51,6 +59,9 @@ class mbrx_top_base_test extends uvm_test;
     phase.raise_objection(this);
     vseq = mbrx_top_vseq::type_id::create("vseq");
     vseq.start(env.vseqr);
+    if (env.top_sb != null) begin
+      env.top_sb.wait_for_drain(vseq_cfg.drain_timeout);
+    end
     phase.drop_objection(this);
   endtask
 endclass

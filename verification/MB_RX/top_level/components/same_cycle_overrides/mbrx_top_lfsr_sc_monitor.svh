@@ -7,12 +7,13 @@
 class mbrx_top_lfsr_sc_monitor extends All_Lanes_LFSR_MBRX_monitor;
   `uvm_component_utils(mbrx_top_lfsr_sc_monitor)
 
+  event nba_done;
+
   function new(string name = "mbrx_top_lfsr_sc_monitor", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
   virtual task run_phase(uvm_phase phase);
-    event nba_done;
     forever begin
       seq_item = All_Lanes_LFSR_MBRX_sequence_item::type_id::create("seq_item");
       @(cfg.All_Lanes_LFSR_MBRX_vif.mon_cb);

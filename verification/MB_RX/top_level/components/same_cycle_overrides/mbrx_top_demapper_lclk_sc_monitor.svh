@@ -8,12 +8,13 @@
 class mbrx_top_demapper_lclk_sc_monitor extends Demapper_MBRX_LCLK_monitor;
   `uvm_component_utils(mbrx_top_demapper_lclk_sc_monitor)
 
+  event nba_done;
+
   function new(string name = "mbrx_top_demapper_lclk_sc_monitor", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
   virtual task run_phase(uvm_phase phase);
-    event nba_done;
     forever begin
       seq_item = Demapper_MBRX_LCLK_sequence_item::type_id::create("seq_item");
       @(cfg.Demapper_MBRX_vif.mon_cb);

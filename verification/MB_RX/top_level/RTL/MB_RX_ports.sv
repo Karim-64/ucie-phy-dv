@@ -213,49 +213,50 @@ module MB_RX_ports #(
   );
 
   Enable_Generator_MBRX #(.NUM_LANES(NUM_LANES), .FRAME_LENGTH(FRAME_LENGTH)) Enable_Generator_U0 (
-    .CLK               (CLK),
-    .RST_n             (RST_n),
-    .LTSM_State        (LTSM_State),
-    .Width_Degrade     (Width_Degrade_reg),
-    .Valid             (Valid_Lane),
-    .Comparison_Done   (Comparison_Done_mb),
-    .Test_Resp         (Test_Resp),
-    .Vchk_EN           (Vchk_EN),
-    .Descr_EN          (Descr_EN),
-    .Valid_Frame_Error (valid_frame_error_mb | Chunk_Errored),
-    .Detec_succ        (detec_succ_mb | Chunk_Error_Free),
-    .Valid_Detected    (Valid_Detected),
-    .Deserializer_EN1  (Deserializer_EN1),
-    .Deserializer_EN2  (Deserializer_EN2),
-    .Data_Comparator_EN(Data_Comparator_EN),
-    .Comparison_Type   (Comparison_Type),
-    .LFSR_SEL          (LFSR_SEL)
+    .CLK                 (CLK),
+    .RST_n               (RST_n),
+    .LTSM_State          (LTSM_State),
+    .Width_Degrade       (Width_Degrade_reg),
+    .Width_Degrade_Update(Width_Degrade_Update),
+    .Valid               (Valid_Lane),
+    .Comparison_Done     (Comparison_Done_mb),
+    .Test_Resp           (Test_Resp),
+    .Vchk_EN             (Vchk_EN),
+    .Descr_EN            (Descr_EN),
+    .Valid_Frame_Error   (valid_frame_error_mb | Chunk_Errored),
+    .Detec_succ          (detec_succ_mb | Chunk_Error_Free),
+    .Valid_Detected      (Valid_Detected),
+    .Deserializer_EN1    (Deserializer_EN1),
+    .Deserializer_EN2    (Deserializer_EN2),
+    .Data_Comparator_EN  (Data_Comparator_EN),
+    .Comparison_Type     (Comparison_Type),
+    .LFSR_SEL            (LFSR_SEL)
   );
 
   Demapper_MBRX #(.W_D_SIZE(W_D_SIZE), .R_D_SIZE_Bytes(R_D_SIZE_Bytes)) Demapper_U0 (
-    .CLK              (CLK),
-    .LCLK             (LCLK),
-    .R_RST_n          (RST_n),
-    .L_RST_n          (LRST_n),
-    .Ip_Bytes         (All_Lanes_bus),
-    .Width_Degrade_reg(Width_Degrade_reg),
-    .Valid_Frame_Error(Chunk_Errored),
-    .Dete_Succ        (Chunk_Error_Free),
-    .Deser_Done       (Seq_Done),
-    .LTSM_State       (LTSM_State),
-    .pl_data          (pl_data),
-    .pl_error         (pl_error),
-    .pl_valid         (pl_valid),
-    .o_full           (Full),
-    .Valid_Detected   (Valid_Detected),
-    .MB_RX_Done       (mb_rx_done),
-    .o_empty          (Empty)
+    .CLK                 (CLK),
+    .LCLK                (LCLK),
+    .R_RST_n             (RST_n),
+    .L_RST_n             (LRST_n),
+    .Ip_Bytes            (All_Lanes_bus),
+    .width_degrade_update(Width_Degrade_Update),
+    .Width_Degrade_reg   (Width_Degrade_reg),
+    .Valid_Frame_Error   (Chunk_Errored),
+    .Dete_Succ           (Chunk_Error_Free),
+    .Deser_Done          (Seq_Done),
+    .LTSM_State          (LTSM_State),
+    .pl_data             (pl_data),
+    .pl_error            (pl_error),
+    .pl_valid            (pl_valid),
+    .o_full              (Full),
+    .Valid_Detected      (Valid_Detected),
+    .MB_RX_Done          (mb_rx_done),
+    .o_empty             (Empty)
   );
 
   All_Lanes_Deserializers_MBRX #(
     .FRAME_LENGTH(FRAME_LENGTH),
-    .NUM_LANES   (NUM_LANES),
-    .W_D_SIZE    (W_D_SIZE)
+    .NUM_LANES   (NUM_LANES)
   ) All_Lanes_Deserializers_U0 (
     .CLK             (CLK),
     .RST_n           (RST_n),

@@ -11,6 +11,9 @@ class mbrx_top_en_gen_sc_monitor extends Enable_Generator_MBRX_monitor;
   `uvm_component_utils(mbrx_top_en_gen_sc_monitor)
 
   Enable_Generator_MBRX_sequence_item sc_seqr_item;
+  Enable_Generator_MBRX_sequence_item pending_seqr_item;
+  event                               seqr_upd_ev;
+  event                               nba_done;
   uvm_analysis_imp_eg_sc_mon #(Enable_Generator_MBRX_sequence_item, mbrx_top_en_gen_sc_monitor) sc_mon_aimp;
 
   function new(string name = "mbrx_top_en_gen_sc_monitor", uvm_component parent = null);
@@ -33,11 +36,18 @@ class mbrx_top_en_gen_sc_monitor extends Enable_Generator_MBRX_monitor;
     tmp.Valid_Frame_Error    = t.Valid_Frame_Error;
     tmp.Detec_succ           = t.Detec_succ;
     tmp.Test_Resp            = t.Test_Resp;
-    sc_seqr_item <= tmp;
+    // Stage handle & commit in NBA region via ->> seqr_upd_ev (avoids QuestaSim 2021.1 SIGSEGV on handle NBA <=)
+    pending_seqr_item = tmp;
+    ->> seqr_upd_ev;
   endfunction
 
   virtual task run_phase(uvm_phase phase);
-    event nba_done;
+    fork
+      forever begin
+        @(seqr_upd_ev);
+        sc_seqr_item = pending_seqr_item;
+      end
+    join_none
     forever begin
       seq_item = Enable_Generator_MBRX_sequence_item::type_id::create("seq_item");
       @(cfg.Enable_Generator_MBRX_vif.mon_cb);

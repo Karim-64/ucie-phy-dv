@@ -6,9 +6,10 @@
 `uvm_analysis_imp_decl(_ds_lf_mon)
 `uvm_analysis_imp_decl(_ds_ds_mon)
 
-// Assembles all_lanes_deserializers_mbrx_sequence_item for all_lanes_deserializers_mbrx_scoreboard/subscriber.
-// Inputs : en_gen_seqr (RST_n), en_gen_mon (Deserializer_EN1/2), lfsr_mon (Data_Lanes)
-// Outputs: deser_mon (All_Lanes[127:0])
+// Assembles all_lanes_deserializers_mbrx_sequence_item every MBCLK cycle using a single
+// coalesced NBA event (->> mb_ev) matching mbrx_top_in_tlm_assembler's pattern.
+//   - Inputs : en_gen_seqr (RST_n), en_gen_mon (Deserializer_EN1/2), lfsr_mon (Data_Lanes)
+//   - Outputs: deser_mon (All_Lanes[127:0])
 class mbrx_deser_tlm_assembler extends uvm_component;
   `uvm_component_utils(mbrx_deser_tlm_assembler)
 
@@ -18,6 +19,19 @@ class mbrx_deser_tlm_assembler extends uvm_component;
   uvm_analysis_imp_ds_ds_mon  #(all_lanes_deserializers_mbrx_sequence_item, mbrx_deser_tlm_assembler) ds_mon_imp;
 
   uvm_analysis_port #(all_lanes_deserializers_mbrx_sequence_item) asm_aport;
+
+  // Staged sequencer inputs
+  logic cur_rst_n = 1'b0, next_rst_n = 1'b0;
+
+  // Cached Post-NBA monitor samples (edge k)
+  logic                 mon_deser_en1  = 1'b0;
+  logic                 mon_deser_en2  = 1'b0;
+  logic [NUM_LANES-1:0] mon_data_lanes = '0;
+  logic [W_D_SIZE-1:0]  mon_all_lanes  = '0;
+
+  // Coalesced NBA event barrier
+  event mb_ev;
+  bit   mb_ev_pending = 1'b0;
 
   function new(string name = "mbrx_deser_tlm_assembler", uvm_component parent = null);
     super.new(name, parent);
@@ -32,21 +46,60 @@ class mbrx_deser_tlm_assembler extends uvm_component;
     asm_aport   = new("asm_aport",   this);
   endfunction
 
+  protected function void schedule_mb_step();
+    if (!mb_ev_pending) begin
+      mb_ev_pending = 1'b1;
+      ->> mb_ev;
+    end
+  endfunction
+
   virtual function void write_ds_en_seqr(Enable_Generator_MBRX_sequence_item t);
-    // TODO: Capture RST_n
+    if (t == null) return;
+    next_rst_n = t.RST_n;
   endfunction
 
   virtual function void write_ds_en_mon(Enable_Generator_MBRX_sequence_item t);
-    // TODO: Capture Deserializer_EN1, Deserializer_EN2
+    if (t == null) return;
+    mon_deser_en1 = t.Deserializer_EN1;
+    mon_deser_en2 = t.Deserializer_EN2;
+    schedule_mb_step();
   endfunction
 
   virtual function void write_ds_lf_mon(All_Lanes_LFSR_MBRX_sequence_item t);
-    // TODO: Capture Data_Lanes (Descr_Data_Lanes)
+    if (t == null) return;
+    mon_data_lanes = t.Data_Out;
+    schedule_mb_step();
   endfunction
 
   virtual function void write_ds_ds_mon(all_lanes_deserializers_mbrx_sequence_item t);
-    // TODO: Capture All_Lanes and broadcast assembled item via asm_aport
+    if (t == null) return;
+    mon_all_lanes = t.All_Lanes;
+    schedule_mb_step();
   endfunction
+
+  protected function void emit_mb_cycle();
+    all_lanes_deserializers_mbrx_sequence_item item = all_lanes_deserializers_mbrx_sequence_item::type_id::create("ds_asm_item");
+
+    item.RST_n            = cur_rst_n;
+    item.Deserializer_EN1 = mon_deser_en1;
+    item.Deserializer_EN2 = mon_deser_en2;
+    item.Data_Lanes       = mon_data_lanes;
+    item.All_Lanes        = mon_all_lanes;
+
+    asm_aport.write(item);
+
+    // Advance staged sequencer inputs for next MBCLK edge
+    cur_rst_n = next_rst_n;
+  endfunction
+
+  virtual task run_phase(uvm_phase phase);
+    super.run_phase(phase);
+    forever begin
+      @(mb_ev);
+      mb_ev_pending = 1'b0;
+      emit_mb_cycle();
+    end
+  endtask
 endclass
 
 `endif // MBRX_DESER_TLM_ASSEMBLER_SVH
