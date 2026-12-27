@@ -133,11 +133,11 @@ class fsm_sbtx_scoreboard extends uvm_scoreboard;
     case (cs)
       IDLE: begin
         case (t.OPCODE)
-          OPCODE_RESET: begin
+          RESET: begin
             // In RESET (3'b000): stay quiescent (all 7 outputs remain 0; ignore Send_Pattern & FIFO)
           end
 
-          OPCODE_SBINIT: begin
+          SBINIT: begin
             if (patt_done) begin
               // Post-pattern priority in SBINIT: Send_Pattern preempts Empty_Flag
               // to send out_of_reset message
@@ -217,11 +217,11 @@ class fsm_sbtx_scoreboard extends uvm_scoreboard;
     case (cs)
       IDLE: begin
         case (t.OPCODE)
-          OPCODE_RESET: begin
+          RESET: begin
             ns = IDLE;
           end
 
-          OPCODE_SBINIT: begin
+          SBINIT: begin
             if (patt_done) begin
               if (t.Send_Pattern) begin
                 ns                  = SERIALIZE;
@@ -382,7 +382,7 @@ class fsm_sbtx_scoreboard extends uvm_scoreboard;
 
     // Spec Trap #1 & #2: leaving SBINIT (to RESET or MBINIT..TRAINERROR) clears pattern
     // bring-up history & timer_cnt so a subsequent soft re-bring-up starts fresh.
-    if (t.OPCODE != OPCODE_SBINIT) begin
+    if (t.OPCODE != SBINIT) begin
       patt_done     = 1'b0;
       patt_detected = 1'b0;
       timer_cnt     = 0;

@@ -97,7 +97,7 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
   bit            early_stop         = 1'b0;
   bit            saw_patt_alarm_win = 1'b0;
   bit            prev_send_pattern  = 1'b0;
-  logic [2:0]    prev_opcode        = OPCODE_RESET;
+  logic [2:0]    prev_opcode        = RESET;
 
   // Frame / FIFO tracking
   bit            frame_is_fifo      = 1'b0;
@@ -238,10 +238,10 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
   covergroup cg_fifo_serialize;
     option.per_instance = 1;
 
-    cp_fifo_rd_context: coverpoint (cov_tr.OPCODE == OPCODE_SBINIT)
+    cp_fifo_rd_context: coverpoint (cov_tr.OPCODE == SBINIT)
       iff (cov_tr.RST_n && cov_tr.FIFO_RD) {
       bins SBINIT_done = {1'b1} iff (patt_done && !cov_tr.Send_Pattern);
-      bins post_SBINIT = {1'b0} iff (cov_tr.OPCODE != OPCODE_RESET);
+      bins post_SBINIT = {1'b0} iff (cov_tr.OPCODE != RESET);
     }
 
     cp_data_marker_latched: coverpoint cov_tr.Data_Marker_Out
@@ -287,7 +287,7 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
 
     cp_idle_lockout: coverpoint lockout_ctx
       iff (cov_tr.RST_n && (cur_state == ST_IDLE) &&
-           ((cov_tr.OPCODE == OPCODE_RESET) || ((cov_tr.OPCODE == OPCODE_SBINIT) && !patt_done)) &&
+           ((cov_tr.OPCODE == RESET) || ((cov_tr.OPCODE == SBINIT) && !patt_done)) &&
            !cov_tr.Empty_Flag && !cov_tr.FIFO_RD) {
       bins standby_empty0      = {LOCK_STANDBY};
       bins post_timeout_empty0 = {LOCK_POST_TIMEOUT};
@@ -295,7 +295,7 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
     }
 
     cp_idle_prio_clash: coverpoint patt_done
-      iff (cov_tr.RST_n && (cur_state == ST_IDLE) && (cov_tr.OPCODE == OPCODE_SBINIT) &&
+      iff (cov_tr.RST_n && (cur_state == ST_IDLE) && (cov_tr.OPCODE == SBINIT) &&
            cov_tr.Send_Pattern && !cov_tr.Empty_Flag && !cov_tr.FIFO_RD) {
       bins PattDone_0_patt_wins      = {1'b0};
       bins PattDone_1_out_reset_wins = {1'b1};
@@ -303,7 +303,7 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
 
     // RESET (3'b000) quiescent verification (ignores Send_Pattern & non-empty FIFO)
     cp_reset_opcode_quiescent: coverpoint {cov_tr.Send_Pattern, !cov_tr.Empty_Flag}
-      iff (cov_tr.RST_n && (cur_state == ST_IDLE) && (cov_tr.OPCODE == OPCODE_RESET) &&
+      iff (cov_tr.RST_n && (cur_state == ST_IDLE) && (cov_tr.OPCODE == RESET) &&
            !cov_tr.FIFO_RD && !cov_tr.Out_Reset_Mess && !cov_tr.Start_1ms && !cov_tr.Patt_Gen_En) {
       bins quiet_idle         = {2'b00};
       bins quiet_with_fifo    = {2'b01};
@@ -313,15 +313,15 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
 
     // Universal_pkg 3-bit post-SBINIT LTSM_state OPCODE encodings (MBINIT..TRAINERROR)
     cp_non_sbinit_send_patt: coverpoint cov_tr.OPCODE
-      iff (cov_tr.RST_n && (cov_tr.OPCODE != OPCODE_RESET) && (cov_tr.OPCODE != OPCODE_SBINIT) &&
+      iff (cov_tr.RST_n && (cov_tr.OPCODE != RESET) && (cov_tr.OPCODE != SBINIT) &&
            cov_tr.Send_Pattern &&
            (cov_tr.FIFO_RD || ((cur_state == ST_SERIALIZE) && cov_tr.alarm_32 && cov_tr.Ser_Done))) {
-      bins mbinit_3b010     = {OPCODE_MBINIT};
-      bins mbtrain_3b011    = {OPCODE_MBTRAIN};
-      bins linkinit_3b100   = {OPCODE_LINKINIT};
-      bins active_3b101     = {OPCODE_ACTIVE};
-      bins phyretrain_3b110 = {OPCODE_PHYRETRAIN};
-      bins trainerror_3b111 = {OPCODE_TRAINERROR};
+      bins mbinit_3b010     = {MBINIT};
+      bins mbtrain_3b011    = {MBTRAIN};
+      bins linkinit_3b100   = {LINKINIT};
+      bins active_3b101     = {ACTIVE};
+      bins phyretrain_3b110 = {PHYRETRAIN};
+      bins trainerror_3b111 = {TRAINERROR};
     }
 
     cp_mid_ser_send_patt_drop: coverpoint frame_is_fifo
@@ -447,7 +447,7 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
     end
 
     // 2. Compute per-cycle coverage event flags BEFORE advancing state
-    first_patt_recev_evt = (t.OPCODE == OPCODE_SBINIT) && !patt_done &&
+    first_patt_recev_evt = (t.OPCODE == SBINIT) && !patt_done &&
                            !patt_detected && t.Patt_Recev &&
                            (cur_state inside {ST_IDLE, ST_PATTERN_OPERATIONAL, ST_PATTERN_OFF});
 
@@ -498,14 +498,14 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
 
     // Soft re-entry tracking (SBINIT -> post-SBINIT/RESET -> SBINIT without RST_n)
     soft_reentry_evt = REENTRY_NONE;
-    if ((prev_opcode == OPCODE_SBINIT) && (t.OPCODE != OPCODE_SBINIT)) begin
+    if ((prev_opcode == SBINIT) && (t.OPCODE != SBINIT)) begin
       left_reset_sbinit = 1'b1;
-    end else if (left_reset_sbinit && (prev_opcode != OPCODE_SBINIT) && (t.OPCODE == OPCODE_SBINIT)) begin
+    end else if (left_reset_sbinit && (prev_opcode != SBINIT) && (t.OPCODE == SBINIT)) begin
       soft_reentry_active = 1'b1;
       soft_reentry_evt    = REENTRY_RETURNED;
     end
 
-    if (soft_reentry_active && (cur_state == ST_IDLE) && (t.OPCODE == OPCODE_SBINIT)) begin
+    if (soft_reentry_active && (cur_state == ST_IDLE) && (t.OPCODE == SBINIT)) begin
       if (!patt_done && !t.Empty_Flag && !t.FIFO_RD && !t.Send_Pattern)
         soft_reentry_evt = REENTRY_LOCKOUT_OK;
       else if (!patt_done && t.Send_Pattern && !t.Patt_Recev && !patt_detected)
@@ -568,11 +568,11 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
           fifo_idle_cycles++;
 
         case (t.OPCODE)
-          OPCODE_RESET: begin
+          RESET: begin
             nxt_state = ST_IDLE;
           end
 
-          OPCODE_SBINIT: begin
+          SBINIT: begin
             if (patt_done) begin
               if (t.Send_Pattern) begin
                 nxt_state       = ST_SERIALIZE;
@@ -718,7 +718,7 @@ class fsm_sbtx_subscriber extends uvm_subscriber #(fsm_sbtx_sequence_item);
       default: nxt_state = ST_IDLE;
     endcase
 
-    if (t.OPCODE != OPCODE_SBINIT) begin
+    if (t.OPCODE != SBINIT) begin
       patt_done     = 1'b0;
       patt_detected = 1'b0;
       timer_cnt     = 0;

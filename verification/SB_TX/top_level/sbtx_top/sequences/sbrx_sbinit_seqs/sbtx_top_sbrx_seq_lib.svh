@@ -29,11 +29,11 @@ class sbtx_sbrx_reset_seq extends sbtx_top_sbrx_sbinit_base_seq;
   endfunction
 
   virtual task body();
-    // TODO 1: Drive SB_RST_n = 1'b0 for `rst_cycles` SBCLK cycles using
-    //         drive_sbrx_sbinit_item(.SB_RST_n(1'b0), .Pattern_Detected(pat_det_during_rst));
+    repeat (rst_cycles)
+      drive_sbrx_sbinit_item(.SB_RST_n(1'b0), .Pattern_Detected(pat_det_during_rst));
 
-    // TODO 2: Release SB_RST_n = 1'b1 for `post_rst_cycles` SBCLK cycles with
-    //         Pattern_Detected = 1'b0.
+    repeat (post_rst_cycles)
+      drive_sbrx_sbinit_item(.SB_RST_n(1'b1), .Pattern_Detected(1'b0));
   endtask
 endclass
 
@@ -55,8 +55,8 @@ class sbtx_sbrx_hold_seq extends sbtx_top_sbrx_sbinit_base_seq;
   endfunction
 
   virtual task body();
-    // TODO 1: Repeat `cycles` times calling:
-    //         drive_sbrx_sbinit_item(.SB_RST_n(1'b1), .Pattern_Detected(pattern_detected));
+    repeat (cycles)
+      drive_sbrx_sbinit_item(.SB_RST_n(1'b1), .Pattern_Detected(pattern_detected));
   endtask
 endclass
 
@@ -88,22 +88,33 @@ class sbtx_sbrx_detect_seq extends sbtx_top_sbrx_sbinit_base_seq;
     pat_done_seen = 1'b0;
     waited_cycles = 0;
 
-    // TODO 1: Wait `pre_wait_sbclk` cycles with SB_RST_n = 1'b1, Pattern_Detected = 1'b0.
+    repeat (pre_wait_sbclk)
+      drive_sbrx_sbinit_item(.SB_RST_n(1'b1), .Pattern_Detected(1'b0));
 
-    // TODO 2: Assert Pattern_Detected = 1'b1 for `pulse_sbclk` SBCLK cycles.
+    repeat (pulse_sbclk)
+      drive_sbrx_sbinit_item(.SB_RST_n(1'b1), .Pattern_Detected(1'b1));
 
-    // TODO 3: If (!wait_for_pat_done), return early.
+    if (!wait_for_pat_done)
+      return;
 
-    // TODO 4: Drain stale items from `p_sequencer.seqr_fifo` before waiting
-    //         (critical for 1.9 re-entry so you don't catch the 1st bring-up's pulse!).
+    // Drain stale pulses before waiting (critical for 1.9 re-entry!)
+    while (p_sequencer.seqr_fifo.try_get(mon_item)) ;
 
-    // TODO 5: Loop `while (!pat_done_seen && waited_cycles < timeout_cycles)`:
-    //   a) Drive SB_RST_n = 1'b1, Pattern_Detected = 1'b0 (1 SBCLK cycle).
-    //   b) Inner loop: `while (p_sequencer.seqr_fifo.try_get(mon_item))`
-    //      if (mon_item.Pattern_Done === 1'b1) pat_done_seen = 1'b1;
-    //   c) Increment `waited_cycles++`.
+    while (!pat_done_seen && waited_cycles < timeout_cycles) begin
+      drive_sbrx_sbinit_item(.SB_RST_n(1'b1), .Pattern_Detected(1'b0));
+      while (p_sequencer.seqr_fifo.try_get(mon_item)) begin
+        if (mon_item.Pattern_Done === 1'b1)
+          pat_done_seen = 1'b1;
+      end
+      waited_cycles++;
+    end
 
-    // TODO 6: Report `uvm_error` if (!pat_done_seen), else `uvm_info` with `waited_cycles`.
+    if (!pat_done_seen)
+      `uvm_error("SBRX_DETECT_SEQ",
+        $sformatf("Timed out waiting for Pattern_Done after %0d SBCLK cycles", timeout_cycles))
+    else
+      `uvm_info("SBRX_DETECT_SEQ",
+        $sformatf("Observed Pattern_Done after %0d SBCLK cycles", waited_cycles), UVM_LOW)
   endtask
 endclass
 

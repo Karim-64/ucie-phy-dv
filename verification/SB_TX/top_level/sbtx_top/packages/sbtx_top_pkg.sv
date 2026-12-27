@@ -215,6 +215,7 @@ package sbtx_top_pkg;
   `include "sequences/phy_seqs/sbtx_top_phy_seq_lib.svh"
   `include "sequences/phy_seqs/sbtx_top_phy_cfg_seq.svh"
   `include "sequences/sbtx_top_vseq.svh"
+  `include "sequences/sbtx_sbinit_full_flow_vseq.svh"
   `include "sequences/sbtx_top_sanity_vseq.svh"
 
   // ---------------------------------------------------------------------------

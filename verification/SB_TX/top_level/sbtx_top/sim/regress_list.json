@@ -33,6 +33,16 @@
       "plusargs": [
         "+UVM_VERBOSITY=UVM_MEDIUM"
       ]
+    },
+    {
+      "name": "sbtx_sbinit_full_flow_test",
+      "seeds": [
+        101
+      ],
+      "num_random_seeds": 0,
+      "plusargs": [
+        "+UVM_VERBOSITY=UVM_MEDIUM"
+      ]
     }
   ]
 }

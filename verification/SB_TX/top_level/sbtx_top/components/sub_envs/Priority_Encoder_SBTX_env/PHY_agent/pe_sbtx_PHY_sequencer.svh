@@ -11,6 +11,8 @@ class pe_sbtx_PHY_sequencer extends uvm_sequencer #(pe_sbtx_PHY_sequence_item);
   uvm_tlm_analysis_fifo#(pe_sbtx_PHY_sequence_item) seqr_fifo;
 
   pe_sbtx_PHY_sequence_item pending_sb_item;
+  bit arm_hdr;
+  bit arm_data;
 
   function new(string name = "pe_sbtx_PHY_sequencer", uvm_component parent = null);
     super.new(name, parent);
@@ -24,6 +26,8 @@ class pe_sbtx_PHY_sequencer extends uvm_sequencer #(pe_sbtx_PHY_sequence_item);
     mon_resp_imp = new("mon_resp_imp", this);
     seqr_fifo = new("seqr_fifo", this);
     pending_sb_item = null;
+    arm_hdr  = 1'b0;
+    arm_data = 1'b0;
   endfunction
 
   function void connect_phase(uvm_phase phase);
@@ -31,31 +35,58 @@ class pe_sbtx_PHY_sequencer extends uvm_sequencer #(pe_sbtx_PHY_sequence_item);
     seqr_aexport.connect(seqr_fifo.analysis_export);
   endfunction
 
-  // Automatically confirms acceptance of the previous en==1 beat using PHY_Resend_Req
-  // (1-cycle latency from Priority_Encoder_SBTX): resend_req==0 -> accepted, forward to SB.
+  // Tracks Priority_Encoder_SBTX 1-cycle grant latency & 2-cycle Priority_Lock:
+  //   Cycle N   : en == 1 arms header capture (arm_hdr = 1)
+  //   Cycle N+1 : if resend_req == 0, forward t.data as header (and arm_data if data_marker == 1)
+  //   Cycle N+2 : if arm_data == 1, forward t.data as payload (data_marker = 0)
   function void write(pe_sbtx_PHY_sequence_item t);
+    pe_sbtx_PHY_sequence_item out_item;
+
     if (t == null)
       return;
 
     if (!t.rst_n) begin
       pending_sb_item = null;
+      arm_hdr  = 1'b0;
+      arm_data = 1'b0;
       return;
     end
 
-    if (pending_sb_item != null) begin
-      if (t.resend_req === 1'b0)
-        seqr_sb_aport.write(pending_sb_item);
-      pending_sb_item = null;
+    // 1. Cycle N+2: forward 2nd word (payload) of a locked 2-phase PHY message
+    if (arm_data) begin
+      out_item = pe_sbtx_PHY_sequence_item::type_id::create("phy_sb_data");
+      out_item.rst_n       = t.rst_n;
+      out_item.en          = 1'b1;
+      out_item.data_marker = 1'b0;
+      out_item.comp_marker = 1'b0;
+      out_item.data        = t.data;
+      seqr_sb_aport.write(out_item);
+      arm_data = 1'b0;
+      arm_hdr  = 1'b0;
+      return;
     end
 
+    // 2. Cycle N+1: confirm grant via resend_req == 0 and forward header word (live t.data)
+    if (arm_hdr) begin
+      arm_hdr = 1'b0;
+      if (t.resend_req === 1'b0) begin
+        out_item = pe_sbtx_PHY_sequence_item::type_id::create("phy_sb_hdr");
+        out_item.rst_n       = t.rst_n;
+        out_item.en          = 1'b1;
+        out_item.data_marker = t.data_marker;
+        out_item.comp_marker = 1'b0;
+        out_item.data        = t.data;
+        seqr_sb_aport.write(out_item);
+        if (t.data_marker === 1'b1) begin
+          arm_data = 1'b1;
+          return;
+        end
+      end
+    end
+
+    // 3. Cycle N: arm next grant when en == 1
     if (t.en === 1'b1) begin
-      pe_sbtx_PHY_sequence_item tmp = pe_sbtx_PHY_sequence_item::type_id::create("pending_sb_item");
-      tmp.rst_n       = t.rst_n;
-      tmp.en          = t.en;
-      tmp.data_marker = t.data_marker;
-      tmp.comp_marker = t.comp_marker;
-      tmp.data        = t.data;
-      pending_sb_item = tmp;
+      arm_hdr = 1'b1;
     end
   endfunction
 
